@@ -1,1 +1,16 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pointe du Raz – Passé composé</title><style>body{background:#ede3cf;color:#353b3d;font:18px Georgia;max-width:760px;margin:auto;padding:24px}section{background:#fffaf0;padding:24px;border-radius:12px;margin:20px 0}button,input{font:inherit;padding:10px;margin:6px}button{background:#365c61;color:white;border:0;border-radius:6px}label{display:block;margin:12px 0}a{color:#365c61}</style><small>PROF MANUEL · LÉO DÉCOUVRE LA FRANCE</small><h1>Pointe du Raz · Passé composé</h1><section id="learn"><h2>1 · Lernphase</h2><p>Das passé composé besteht hier aus avoir im Präsens und dem Partizip. Bei regelmäßigen Verben auf -er wird -er zu -é.</p><p>avoir au présent : ai, as, a, avons, avez, ont</p><p>Participe passé : regarder → regardé ; prendre → pris ; faire → fait ; lire → lu</p><button onclick="start()">Jetzt üben →</button></section><section id="practice" hidden><h2>2 · Complète les phrases</h2><button onclick="learn.hidden=false;practice.hidden=true">Hilfe: Formen ansehen</button><div id="qs"></div><button onclick="check()">Vérifier</button><p id="feedback" role="status"></p></section><a href="missions.html">Toutes les stations</a><script>const data=[["J’ ___ (regarder) la carte.","ai regardé"],["Tu ___ (prendre) le bateau.","as pris"],["Il ___ (faire) des photos.","a fait"],["Nous ___ (lire) une lettre.","avons lu"],["Vous ___ (manger) du poisson.","avez mangé"],["Elles ___ (chercher) une clé.","ont cherché"],["J’ ___ (trouver) un indice.","ai trouvé"],["Elle ___ (admirer) les falaises.","a admiré"],["Nous ___ (préparer) nos sacs.","avons préparé"],["Ils ___ (regarder) les vagues.","ont regardé"]];const learn=document.getElementById('learn'),practice=document.getElementById('practice');function start(){learn.hidden=true;practice.hidden=false}data.forEach(([q],i)=>{const l=document.createElement('label');l.textContent=(i+1)+'. '+q+' ';const a=document.createElement('input');a.id='q'+i;a.autocomplete='off';l.append(a,document.createElement('span'));document.getElementById('qs').append(l)});function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ')}function check(){let score=0;data.forEach(([q,a],i)=>{const e=document.getElementById('q'+i),ok=norm(e.value)===norm(a);score+=+ok;e.nextElementSibling.textContent=ok?' ✓':' À revoir'});document.getElementById('feedback').textContent=score+'/10 '+(score===10?'Bravo !':'Réessaie !')}</script></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aventure en Bretagne · Léo découvre la France</title>
+  <link rel="stylesheet" href="carnet.css">
+  <script defer src="aventures.js"></script>
+  <script defer src="carnet.js"></script>
+</head>
+<body data-page="6">
+<header><strong lang="fr">PROF MANUEL · LÉO DÉCOUVRE LA FRANCE</strong><nav class="links" aria-label="Bretagne"><a href="index.html">Start</a><a href="missions.html">Stationen</a><a href="vocabulaire.html">Wortbank</a></nav></header>
+<main><noscript>Aktiviere JavaScript, um die Übungen zu bearbeiten.</noscript></main>
+<footer><a href="../" lang="fr">Toutes les régions</a></footer>
+</body>
+</html>
