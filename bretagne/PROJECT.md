@@ -1,12 +1,15 @@
-# Aventure en Bretagne — Le mystère du gardien disparu
+# Aventure en Bretagne — Le trésor du vieux phare
 
 Unité A2 pour les classes 7 à 9, prévue pour environ 90 minutes. Travail individuel ou en binôme.
 
-- 01 Rennes : introduction, situation de la Bretagne et découverte de l’enquête.
-- 02–09 : huit stations dans un ordre libre. Elles mêlent lecture, écoute, apprentissage des expressions, mémoire, conjugaison et logique.
-- 10 Vannes : les huit mots-indices ouvrent la lettre de Gabriel. Le texte est aussi sur la fiche papier. La production finale demande trois à cinq phrases et deux verbes au passé composé.
-- 11–13 : trois bonus indépendants, consacrés au vocabulaire, à la grammaire et aux devinettes.
+- Rennes introduit la région, Léo et la lettre du gardien de phare.
+- Saint-Malo, le cap Fréhel et la Côte de Granit Rose proposent chacun six expressions à associer à six illustrations. Ces 18 expressions figurent dans la banque de vocabulaire.
+- Brest, la pointe du Raz, Quimper, Brocéliande et Carnac mêlent écoute, conjugaison, lecture et logique. Les deux stations de conjugaison présentent les formes avant huit phrases à compléter.
+- À Vannes, le gardien raconte l’histoire du trésor. Cinq questions de lecture donnent le dernier chiffre. Les élèves peuvent reporter les chiffres de la fiche dans le formulaire GPS.
+- Dinan, Concarneau et Belle-Île forment trois bonus indépendants, consacrés au dialogue, aux temps du récit et aux devinettes illustrées.
 
-Les marqueurs sur la fiche papier et les mots-indices notés par les élèves font le lien entre les QR-codes et le dénouement. Le vocabulaire se trouve au verso. Les stations de grammaire proposent d’abord les formes, puis un texte à trous et une aide facultative. L’écoute à Brest utilise la voix française du navigateur quand elle est disponible. Le texte de secours est accessible depuis la station.
+Les huit stations obligatoires sont indépendantes de leur ordre. Le formulaire GPS identifie chaque case par le nom du lieu, y compris Vannes pour le dernier chiffre. Les bonus ne sont pas utilisés pour les coordonnées. Les élèves découvrent le phare depuis une carte en ligne.
 
-Les illustrations de Léo sont indiquées dans ART-DIRECTION.md. Les deux photos de paysage indiquent leur auteur, leur source et la licence CC BY-SA 4.0 sous l’image. Pour la géographie de la Pointe du Raz, voir https://www.tourismebretagne.com/destinations/les-10-destinations/quimper-cornouaille/la-pointe-du-raz-cap-sizun/.
+Les courtes aides lexicales se trouvent sous chaque texte d’introduction. Pour Brest, l’élève peut écouter le texte avec la voix française du navigateur ou ouvrir la transcription. La banque de vocabulaire présente le français en contexte, la traduction allemande et l’infinitif.
+
+Les photos comportent une attribution et un lien de licence. Le portrait original fourni par Prof Manuel est affiché à Rennes. Les illustrations pédagogiques des trois exercices de vocabulaire sont des planches à l’encre et à l’aquarelle.

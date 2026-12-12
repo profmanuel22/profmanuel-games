@@ -1,6 +1,6 @@
 const main = document.querySelector("main");
 const page = document.body.dataset.page;
-const completedKey = id => "leo-bretagne-v2-" + id;
+const completedKey = id => "leo-bretagne-gps-" + id;
 const missionHref = id => id === 1 ? "index.html" : `mission-${String(id).padStart(2, "0")}.html`;
 const normalize = value => value.trim().toLocaleLowerCase("fr").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/[.!?…]+$/u, "")
@@ -39,23 +39,101 @@ function complete(id) {
   catch { /* QR-Arbeitsblatt bleibt der analoge Fortschrittsnachweis. */ }
 }
 
-function showText(parent, data) {
-  const article = add(parent, "article", "", {lang: "fr"});
-  data.text.forEach(paragraph => add(article, "p", paragraph));
-  if (data.photo) {
-    const [file, alt, credit, url] = data.photo;
-    const figure = add(article, "figure");
-    add(figure, "img", "", {src: "media/" + file, alt, class: url ? "" : "leo", lang: "de"});
-    const caption = add(figure, "figcaption");
-    if (url) {
-      add(caption, "a", credit.split(" · ")[0], {href: url});
-      caption.append(" · ");
-      add(caption, "a", "CC BY-SA 4.0", {href: "https://creativecommons.org/licenses/by-sa/4.0/"});
-      caption.append(" · version redimensionnée");
-    } else {
-      caption.textContent = credit;
+function showPhoto(parent, photo) {
+  const [file, alt, credit, url, license] = photo;
+  const figure = add(parent, "figure", "", {class: "place-photo", lang: "fr"});
+  add(figure, "img", "", {src: "media/" + file, alt, decoding: "async"});
+  const caption = add(figure, "figcaption");
+  add(caption, "a", credit, {href: url});
+  const [type, version] = license.toLowerCase().split(" ");
+  caption.append(" · ");
+  add(caption, "a", "CC " + license, {href: "https://creativecommons.org/licenses/" + type + "/" + version + "/"});
+  caption.append(" · photo redimensionnée");
+}
+
+function showText(parent, data, intro = false) {
+  const article = add(parent, "article", "", {lang: "fr", class: intro ? "intro-story" : ""});
+  const body = add(article, "div");
+  data.text.forEach(paragraph => add(body, "p", paragraph));
+  if (data.glossary?.length) {
+    const words = add(body, "dl", "", {class: "glossaire", "aria-label": "Aide de vocabulaire"});
+    for (const [fr, de] of data.glossary) {
+      add(words, "dt", fr);
+      add(words, "dd", de, {lang: "de"});
     }
   }
+  if (intro) {
+    const figure = add(article, "figure", "", {class: "leo-portrait"});
+    const img = add(figure, "img", "", {src: "media/leo-portrait.webp", alt: "Portrait de Léo", decoding: "async"});
+    img.addEventListener("error", () => { figure.hidden = true; }, {once: true});
+  }
+}
+
+function showVocabularyImage(parent, file, alt) {
+  const [, sheet, cell] = file.match(/vocab-(\d)-(\d)\.webp/);
+  const position = Number(cell) - 1;
+  const picture = add(parent, "span", "", {role: "img", class: "vocab-picture", "aria-label": alt, lang: "de"});
+  picture.style.backgroundImage = 'url("media/vocab-' + sheet + '.webp")';
+  picture.style.backgroundPosition = (position % 3) * 50 + "% " + Math.floor(position / 3) * 100 + "%";
+}
+
+function showVisualQuiz(parent, items, onSuccess) {
+  add(parent, "p", "Wähle zu jedem Bild den passenden französischen Ausdruck.");
+  const form = add(parent, "form", "", {class: "visual-quiz"});
+  const cards = add(form, "div", "", {class: "vocab-grid"});
+  const entries = items.map((item, index) => {
+    const label = add(cards, "label", "", {class: "vocab-card"});
+    showVocabularyImage(label, item.image, item.alt);
+    const select = add(label, "select", "", {lang: "fr", "aria-label": "Bild " + (index + 1) + " · " + item.alt});
+    add(select, "option", "— Choisir —", {value: ""});
+    const options = [item.answer, ...shuffle(items.filter(x => x !== item).map(x => x.answer)).slice(0, 3)];
+    shuffle(options).forEach(option => add(select, "option", option));
+    return [select, item.answer];
+  });
+  const button = add(form, "button", "Vérifier mes réponses", {type: "submit", lang: "fr"});
+  const feedback = add(form, "p", "", {role: "status", lang: "fr"});
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    let score = 0;
+    for (const [select, answer] of entries) {
+      const match = select.value === answer;
+      select.setAttribute("aria-invalid", String(!match));
+      if (match) score++;
+    }
+    feedback.textContent = score + "/" + entries.length + (score === entries.length ? " · Bravo !" : " · Vérifie les images marquées.");
+    if (score === entries.length) {
+      onSuccess();
+      button.blur();
+    }
+  });
+}
+
+function showImageRiddles(parent, data, onSuccess) {
+  const form = add(parent, "form", "", {lang: "fr"});
+  const fields = data.imageChoices.map(([question, answer], index) => {
+    const field = add(form, "fieldset");
+    add(field, "legend", question);
+    const grid = add(field, "div", "", {class: "vocab-grid"});
+    for (const [picture, alt] of shuffle(data.choices)) {
+      const label = add(grid, "label", "", {class: "vocab-card"});
+      showVocabularyImage(label, picture, alt);
+      add(label, "input", "", {type: "radio", value: picture, name: "riddle-" + index, "aria-label": alt});
+    }
+    return [field, answer];
+  });
+  add(form, "button", "Vérifier mes réponses", {type: "submit"});
+  const status = add(form, "p", "", {role: "status"});
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    let score = 0;
+    for (const [field, answer] of fields) {
+      const correct = field.querySelector(":checked")?.value === answer;
+      field.setAttribute("aria-invalid", String(!correct));
+      if (correct) score++;
+    }
+    status.textContent = score + "/" + fields.length + (score === fields.length ? " · Bravo !" : " · Vérifie les énigmes marquées.");
+    if (score === fields.length) onSuccess();
+  });
 }
 
 function addQuestionForm(parent, questions, onSuccess) {
@@ -92,50 +170,6 @@ function addQuestionForm(parent, questions, onSuccess) {
   });
 }
 
-function addMemory(parent, pairs, onSuccess) {
-  const grid = add(parent, "div", "", {class: "memory"});
-  const status = add(parent, "p", "0 / " + pairs.length + " paires", {role: "status", lang: "fr"});
-  let first = null;
-  let locked = false;
-  let matches = 0;
-  const cards = shuffle(pairs.flatMap(([fr, de], index) => [[fr, index, "fr"], [de, index, "de"]]));
-  cards.forEach(([word, pair, language], index) => {
-    const button = add(grid, "button", String(index + 1), {type: "button", "aria-label": "Carte " + (index + 1)});
-    const reveal = () => {
-      button.textContent = word;
-      button.lang = language;
-      button.setAttribute("aria-label", word);
-      button.className = "revealed";
-    };
-    const close = () => {
-      button.textContent = String(index + 1);
-      button.lang = "fr";
-      button.setAttribute("aria-label", "Carte " + (index + 1));
-      button.className = "";
-    };
-    button.addEventListener("click", () => {
-      if (locked || first?.button === button || button.disabled) return;
-      reveal();
-      if (!first) { first = {button, pair, close}; return; }
-      const previous = first;
-      first = null;
-      if (previous.pair === pair) {
-        for (const card of [previous.button, button]) {
-          card.disabled = true;
-          card.className = "matched";
-        }
-        matches++;
-        status.textContent = matches + " / " + pairs.length + " paires";
-        if (matches === pairs.length) onSuccess();
-        else grid.querySelector("button:not(:disabled)")?.focus();
-      } else {
-        locked = true;
-        setTimeout(() => { previous.close(); close(); locked = false; }, 950);
-      }
-    });
-  });
-}
-
 function addAudio(parent, transcript) {
   const player = add(parent, "div");
   const button = add(player, "button", "Écouter Alain", {type: "button", lang: "fr"});
@@ -168,10 +202,10 @@ function addAudio(parent, transcript) {
 
 function showMission(id) {
   const data = missions[id];
-  add(main, "small", `MISSION ${String(id).padStart(2, "0")} · ${data.city} · ${data.skill}`);
+  add(main, "small", data.city + " · " + data.type + (data.bonus ? " ★" : ""));
   add(main, "h1", data.title, {lang: "fr"});
-  if (id === 1) add(main, "p", "Aventure en Bretagne · Le mystère du gardien disparu", {lang: "fr"});
-  showText(main, data);
+  showPhoto(main, data.photo);
+  showText(main, data, id === 1);
   const section = add(main, "section");
   add(section, "h2", id === 1 ? "Au départ" : data.forms ? "1. Formen ansehen" : "À toi de jouer", {lang: data.forms ? "de" : "fr"});
   if (data.audio) addAudio(section, data.audio);
@@ -188,18 +222,13 @@ function showMission(id) {
     review.append(formList.cloneNode(true));
     advance.addEventListener("click", () => { formList.hidden = true; advance.hidden = true; practice.hidden = false; heading.focus(); });
   }
-  if (data.pairs) {
-    const memory = add(section, "div");
-    section.append(practice);
-    practice.hidden = true;
-    const recall = add(practice, "h3", "Complète de mémoire", {lang: "fr", tabindex: "-1"});
-    addMemory(memory, data.pairs, () => { practice.hidden = false; recall.focus(); });
-  }
   const done = () => { complete(id); result.hidden = false; };
-  addQuestionForm(practice, data.questions, done);
+  if (data.visual) showVisualQuiz(practice, data.visual, done);
+  else if (data.imageChoices) showImageRiddles(practice, data, done);
+  else addQuestionForm(practice, data.questions, done);
   const result = add(section, "div", "", {class: "result", role: "status"});
   result.hidden = !isCompleted(id);
-  if (data.clue) add(result, "strong", `Mot-indice ${String(id).padStart(2, "0")} : ${data.clue}`, {lang: "fr"});
+  if (data.digit) add(result, "strong", "GPS-Ziffer für " + data.city + " · " + data.digit);
   else add(result, "strong", data.bonus ? "Mission bonus réussie !" : "Ton enquête peut commencer !", {lang: "fr"});
   if (data.paper) add(result, "p", data.paper);
   add(result, "a", "Zu den Stationen", {href: "missions.html"});
@@ -207,55 +236,69 @@ function showMission(id) {
 
 function showHub() {
   add(main, "h1", "Aventure en Bretagne", {lang: "fr"});
-  add(main, "p", "Beginne in Rennes. Löse die acht Pflichtstationen in beliebiger Reihenfolge und notiere die Hinweiswörter bei der jeweiligen Nummer auf deinem Blatt. Zum Schluss geht es nach Vannes.");
-  const tiles = [[1, "Start", "Introduction"], [2, "Saint-Malo", "Lesen"], [3, "Cap Fréhel", "Chunks"], [4, "Côte de Granit Rose", "Memory & Schreiben"], [5, "Brest", "Hörverstehen"], [6, "Pointe du Raz", "Passé composé"], [7, "Quimper", "Présent"], [8, "Brocéliande", "Lesen & Belegen"], [9, "Carnac", "Logik"], [10, "Vannes", "Finale"], [11, "Dinan", "Chunks"], [12, "Concarneau", "Grammatik"], [13, "Belle-Île", "Rätsel"]];
-  for (const [heading, locations] of [["Les stations", tiles.slice(0, 10)], ["Bonus · freiwillig", tiles.slice(10)]]) {
+  add(main, "p", "Starte in Rennes. Bearbeite die Pflichtstationen in beliebiger Reihenfolge und trage jede GPS-Ziffer beim passenden Ortsnamen auf deinem Blatt ein. Vannes liefert die letzte Ziffer.");
+  const all = {...missions, 10: finale};
+  for (const [heading, selection] of [
+    ["Les stations", [1,2,3,4,5,6,7,8,9,10]],
+    ["★ Bonus · freiwillig", [11,12,13]]
+  ]) {
     add(main, "h2", heading);
     const grid = add(main, "div", "", {class: "grid"});
-    for (const [id, city, skill] of locations) {
+    for (const id of selection) {
+      const data = all[id];
       const link = add(grid, "a", "", {class: id > 10 ? "tile bonus" : "tile", href: missionHref(id)});
-      add(link, "strong", `${String(id).padStart(2, "0")} · ${city === "Start" ? "Rennes" : city}`);
-      add(link, "small", skill + (isCompleted(id) ? " · ✓ erledigt" : ""));
+      add(link, "strong", data.city + (data.bonus ? " ★" : ""));
+      add(link, "small", data.type + (isCompleted(id) ? " · ✓ erledigt" : ""));
     }
   }
 }
 
 function showFinale() {
-  add(main, "small", "MISSION 10 · VANNES · " + finale.skill);
+  add(main, "small", "Vannes · Finale · Lecture");
   add(main, "h1", finale.title, {lang: "fr"});
-  const gate = add(main, "section");
-  add(gate, "p", "Setze die acht Wörter aus den Stationen 02–09 in Nummernreihenfolge zusammen. Auf dem Arbeitsblatt kannst du den Text und die Schreibaufgabe ebenfalls bearbeiten.");
-  const form = add(gate, "form");
-  const label = add(form, "label", "Deine geheime Nachricht");
-  const code = add(label, "input", "", {autocomplete: "off"});
-  add(form, "button", "Ouvrir l’enveloppe", {type: "submit", lang: "fr"});
-  const status = add(form, "p", "", {role: "status"});
-  const content = add(main, "div");
-  content.hidden = true;
-  const heading = add(content, "h2", "La lettre de Gabriel", {lang: "fr", tabindex: "-1"});
-  showText(content, finale);
-  const section = add(content, "section");
-  add(details(section, "Wortschatzhilfe"), "p", finale.hint);
-  const writing = add(section, "div", "", {class: "writing", lang: "fr"});
-  writing.hidden = true;
-  const practice = add(section, "div");
-  addQuestionForm(practice, finale.questions, () => { writing.hidden = false; });
-  section.append(writing);
-  add(writing, "h3", "Ta page de carnet");
-  add(writing, "p", finale.writing);
-  const finish = add(writing, "button", "J’ai rédigé mon texte", {type: "button"});
-  const done = add(writing, "p", "", {role: "status"});
-  finish.addEventListener("click", () => { complete(10); done.textContent = "Enquête terminée ! Compare ton texte avec ton partenaire."; });
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const sentence = Object.values(missions).filter(mission => mission.clue).map(mission => mission.clue).join(" ");
-    if (normalize(code.value) !== normalize(sentence)) {
-      status.textContent = "Prüfe, ob du alle acht Wörter in der richtigen Reihenfolge hast.";
-      return;
+  showPhoto(main, finale.photo);
+  showText(main, finale);
+  const section = add(main, "section");
+  add(section, "h2", "Compréhension écrite", {lang: "fr"});
+  const result = add(section, "div", "", {class: "result", role: "status"});
+  result.hidden = !isCompleted(10);
+  let lastDigit;
+  addQuestionForm(section, finale.questions, () => {
+    complete(10);
+    lastDigit.value = finale.digit;
+    result.hidden = false;
+  });
+  section.append(result);
+  add(result, "strong", "GPS-Ziffer für Vannes · " + finale.digit);
+  add(result, "p", "Übertrage die Ziffern von deinem Blatt oder trage sie hier ein. Die Ortsnamen zeigen dir die Reihenfolge.");
+  const gpsForm = add(result, "form");
+  const values = [];
+  for (const [row, ids] of [gps.north, gps.west].entries()) {
+    const group = add(gpsForm, "fieldset");
+    add(group, "legend", (row === 0 ? "Nord " : "West ") + "· " + gps.prefixes[row]);
+    const grid = add(group, "div", "", {class: "gps-grid"});
+    for (const id of ids) {
+      const mission = id === 10 ? finale : missions[id];
+      const label = add(grid, "label", mission.city);
+      const input = add(label, "input", "", {maxlength: "1", inputmode: "numeric", pattern: "[0-9]", autocomplete: "off", required: ""});
+      if (isCompleted(id)) input.value = mission.digit;
+      if (id === 10) lastDigit = input;
+      values.push([input, mission.digit]);
     }
-    gate.hidden = true;
-    content.hidden = false;
-    heading.focus();
+  }
+  add(gpsForm, "button", "GPS prüfen", {type: "submit"});
+  const status = add(gpsForm, "p", "", {role: "status"});
+  const map = add(result, "div");
+  map.hidden = true;
+  add(map, "p", gps.answer + " · " + gps.target);
+  add(map, "a", "Auf der Karte ansehen", {href: "https://www.openstreetmap.org/?mlat=48.0406&mlon=-4.75645#map=17/48.0406/-4.75645"});
+  add(map, "p", "Der Leuchtturm liegt im Meer. Ihr entdeckt ihn auf der Karte.");
+  add(map, "a", "Koordinaten der französischen Seegebietsverwaltung", {href: gps.source});
+  gpsForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const okay = values.every(([input, digit]) => input.value === digit);
+    status.textContent = okay ? "Der Leuchtturm ist gefunden!" : "Prüfe, ob jede Ziffer beim richtigen Ort steht.";
+    map.hidden = !okay;
   });
 }
 
