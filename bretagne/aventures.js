@@ -129,10 +129,10 @@ const missions = {
       "Au cap Fréhel, Léo marche près de la mer. Il voit des falaises et un phare. Il ouvre son carnet pour noter ce qu’on peut faire sur la côte."
     ],
     "photo": [
-      "cap-frehel.jpg",
-      "L’ancien phare du cap Fréhel",
-      "Georges Seguin (Okki)",
-      "https://commons.wikimedia.org/wiki/File:Cap_Frehel_20220409_28.jpg",
+      "cap-frehel-vue.jpg",
+      "Les deux phares du cap Fréhel vus depuis la lande",
+      "Max83910",
+      "https://commons.wikimedia.org/wiki/File:Phare_du_cap_Fr%C3%A9hel.jpg",
       "BY-SA 4.0"
     ],
     "paper": "Kreuze den Ort an und trage die Ziffer in das nach ihm benannte GPS-Feld ein.",
@@ -249,11 +249,11 @@ const missions = {
       "Brest est un grand port. Voici les notes d’Alain sur sa journée. Relie chaque début à la fin qui convient pour reconstituer son récit."
     ],
     "photo": [
-      "brest.jpg",
-      "Le port de commerce de Brest",
-      "Édouard Hue",
-      "https://commons.wikimedia.org/wiki/File:Port_de_commerce%2C_Brest%2C_France.jpg",
-      "BY-SA 3.0"
+      "brest-vue.jpg",
+      "La Penfeld, le port et le pont de Recouvrance à Brest",
+      "Stephane DENIEL",
+      "https://commons.wikimedia.org/wiki/File:15-09-2018_-_Panorama_du_Chateau_de_Brest.jpg",
+      "BY-SA 4.0"
     ],
     "type": "Phrases à relier",
     "digit": "6",
@@ -525,11 +525,11 @@ const missions = {
     ],
     "paper": "Spielt zwei kurze Fragen aus dem Dialog nach. Antwortet jedes Mal mit einem ganzen Satz.",
     "photo": [
-      "quimper.jpg",
-      "La cathédrale Saint-Corentin à Quimper",
-      "Vincent.gestin",
-      "https://commons.wikimedia.org/wiki/File:Cathedrale-quimper.jpg",
-      "BY 3.0"
+      "quimper-vue.jpg",
+      "La cathédrale Saint-Corentin et les maisons à pans de bois de Quimper",
+      "Cloclo2803",
+      "https://commons.wikimedia.org/wiki/File:Vue_sur_la_cath%C3%A9drale_de_Quimper.jpg",
+      "BY-SA 4.0"
     ],
     "type": "Conjugaison · présent",
     "digit": "5",
@@ -704,11 +704,11 @@ const missions = {
     "digit": "4",
     "logic": "../logique/regions/carnac.json",
     "photo": [
-      "carnac.jpg",
-      "Les menhirs de Carnac",
-      "Vanbasten 23",
-      "https://commons.wikimedia.org/wiki/File:Alignements_de_Carnac.JPG",
-      "BY-SA 4.0"
+      "carnac-vue.jpg",
+      "Les alignements du Ménec, à Carnac",
+      "Stevage",
+      "https://commons.wikimedia.org/wiki/File:Carnac_M%C3%A9nec_alignments.jpg",
+      "BY-SA 2.5"
     ],
     "paper": "Kreuze Carnac auf deiner Karte an und trage die GPS-Ziffer beim Ortsnamen ein."
   },
@@ -789,11 +789,11 @@ const missions = {
     ],
     "paper": "Erfinde selbst ein Satzpaar mit demselben Verb in beiden Zeiten.",
     "photo": [
-      "concarneau.jpg",
-      "Le quartier face à la Ville Close de Concarneau",
-      "René Hourdry",
-      "https://commons.wikimedia.org/wiki/File:Concarneau-_Quartier_face_%C3%A0_la_ville_close.jpg",
-      "BY-SA 4.0"
+      "concarneau-vue.jpg",
+      "L’entrée de la Ville Close de Concarneau",
+      "chisloup",
+      "https://commons.wikimedia.org/wiki/File:Concarneau_%2C_l'entr%C3%A9e_de_la_ville_close_-_panoramio.jpg",
+      "BY 3.0"
     ],
     "type": "Conjugaison",
     "glossary": [
