@@ -1,6 +1,6 @@
 const main = document.querySelector("main");
 const page = document.body.dataset.page;
-const completedKey = id => "leo-bretagne-gps-" + id + ([9, 10, 11].includes(Number(id)) ? "-v2" : "");
+const completedKey = id => "leo-bretagne-gps-" + id + ([5, 9, 10, 11].includes(Number(id)) ? "-v2" : "");
 const missionHref = id => id === 1 ? "index.html" : `mission-${String(id).padStart(2, "0")}.html`;
 const normalize = value => value.trim().toLocaleLowerCase("fr").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/[.!?…]+$/u, "")
@@ -235,34 +235,25 @@ function addQuestionForm(parent, questions, onSuccess) {
   });
 }
 
-function addAudio(parent, transcript) {
-  const player = add(parent, "div");
-  const button = add(player, "button", "Écouter Alain", {type: "button", lang: "fr"});
-  const status = add(player, "p", "", {role: "status"});
-  const script = details(player, "Transkript bei Bedarf");
-  add(script, "p", transcript, {lang: "fr"});
-  button.addEventListener("click", () => {
-    if (!window.speechSynthesis) {
-      status.textContent = "Auf diesem Gerät kannst du das Transkript verwenden.";
-      return;
+function showPairs(parent, pairs, onSuccess) {
+  add(parent, "p", "Wähle zu jedem Satzanfang das passende Ende. Jedes Ende passt genau einmal.");
+  addQuestionForm(parent, pairs.map(([start, end]) => [start, end, pairs.filter(([, other]) => other !== end).map(([, other]) => other)]), onSuccess);
+}
+
+function showStudyTables(container, tables) {
+  for (const {title, heads, rows} of tables) {
+    const scroll = add(container, "div", "", {class: "study-scroll", tabindex: "0", "aria-label": title, lang: "fr"});
+    const table = add(scroll, "table", "", {class: "study-table"});
+    add(table, "caption", title);
+    const header = add(add(table, "thead"), "tr");
+    heads.forEach(label => add(header, "th", label, {scope: "col"}));
+    const body = add(table, "tbody");
+    for (const [label, ...cells] of rows) {
+      const row = add(body, "tr");
+      add(row, "th", label, {scope: "row"});
+      cells.forEach(value => add(row, "td", value));
     }
-    const voice = speechSynthesis.getVoices().find(item => item.lang.toLowerCase().startsWith("fr"));
-    if (!voice) {
-      status.textContent = "Falls keine französische Stimme verfügbar ist, nutze das Transkript.";
-    }
-    speechSynthesis.cancel();
-    const audio = new SpeechSynthesisUtterance(transcript);
-    audio.lang = "fr-FR";
-    audio.rate = .82;
-    if (voice) audio.voice = voice;
-    audio.onend = () => { status.textContent = ""; };
-    audio.onerror = event => {
-      if (!["interrupted", "canceled"].includes(event.error)) {
-        status.textContent = "Die Wiedergabe ist auf diesem Gerät nicht verfügbar. Öffne das Transkript.";
-      }
-    };
-    speechSynthesis.speak(audio);
-  });
+  }
 }
 
 function showMission(id) {
@@ -272,13 +263,12 @@ function showMission(id) {
   showPhoto(main, data.photo);
   if (!data.logic) showText(main, data, id === 1);
   const section = add(main, "section");
-  if (!data.logic) add(section, "h2", id === 1 ? "Au départ" : data.forms ? "1. Formen ansehen" : "À toi de jouer", {lang: data.forms ? "de" : "fr"});
-  if (data.audio) addAudio(section, data.audio);
+  if (!data.logic) add(section, "h2", id === 1 ? "Au départ" : data.studyTables ? "1. Formen ansehen" : "À toi de jouer", {lang: data.studyTables ? "de" : "fr"});
   if (data.hint) add(details(section, "Tipp öffnen"), "p", data.hint);
   const practice = add(section, "div");
-  if (data.forms) {
-    const formList = add(section, "dl", "", {lang: "fr"});
-    data.forms.forEach(([verb, examples]) => { add(formList, "dt", verb); add(formList, "dd", examples); });
+  if (data.studyTables) {
+    const formList = add(section, "div", "", {class: "study-tables"});
+    showStudyTables(formList, data.studyTables);
     const advance = add(section, "button", "Weiter zu den Lücken", {type: "button"});
     practice.hidden = true;
     section.append(practice);
@@ -292,7 +282,8 @@ function showMission(id) {
     import("../logique/carnet-logique.mjs")
       .then(({mountLogic}) => mountLogic(practice, data.logic, {onSuccess: done, expectedGps: data.digit}))
       .catch(() => { add(practice, "p", "Cette énigme est indisponible.", {lang: "fr", role: "status"}); });
-  } else if (data.dialog) showDialogue(practice, data.dialog, done);
+  } else if (data.pairs) showPairs(practice, data.pairs, done);
+  else if (data.dialog) showDialogue(practice, data.dialog, done);
   else if (data.visual) showVisualQuiz(practice, data.visual, done);
   else if (data.imageChoices) showImageRiddles(practice, data, done);
   else addQuestionForm(practice, data.questions, done);
@@ -306,6 +297,7 @@ function showMission(id) {
 
 function showHub() {
   add(main, "h1", "Aventure en Bretagne", {lang: "fr"});
+  add(main, "a", "Extra · Associer les 18 régions de France", {href: "../regions-france/", lang: "fr"});
   add(main, "p", "Starte in Rennes. Bearbeite die Pflichtstationen in beliebiger Reihenfolge und trage jede GPS-Ziffer beim passenden Ortsnamen auf deinem Blatt ein. Vannes liefert die letzte Ziffer.");
   const all = {...missions, 10: finale};
   for (const [heading, selection] of [
@@ -362,7 +354,8 @@ function showFinale() {
   map.hidden = true;
   add(map, "h3", "Le trésor est dans le phare !", {lang: "fr"});
   add(map, "p", gps.answer + " · " + gps.target);
-  add(map, "a", "Auf der Karte ansehen", {href: "https://www.openstreetmap.org/?mlat=48.0406&mlon=-4.75645#map=17/48.0406/-4.75645"});
+  add(map, "a", "In Google Maps ansehen", {href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(gps.target)});
+  add(map, "p", finale.gpsInstruction);
   add(map, "p", "Der Leuchtturm liegt im Meer. Ihr entdeckt ihn auf der Karte.");
   add(map, "a", "Koordinaten der französischen Seegebietsverwaltung", {href: gps.source});
   gpsForm.addEventListener("submit", event => {

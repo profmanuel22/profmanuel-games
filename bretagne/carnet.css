@@ -72,3 +72,13 @@ fieldset{min-width:0;margin:1rem 0;padding:.6rem 1rem;border:1px solid var(--lig
 .dialog-buttons button[aria-disabled=true]{opacity:.45}
 .dialog-dragging{outline:2px solid var(--petrole);outline-offset:-2px}
 @media(max-width:450px){.dialog-list li{padding-right:.55rem;padding-bottom:3rem}.dialog-buttons{top:auto;bottom:.4rem}}
+.study-scroll{overflow-x:auto;margin:1rem 0 1.4rem}
+.study-table{min-width:max-content;border-collapse:collapse}
+.study-table caption{text-align:left;font:700 1.18rem Georgia,serif;color:var(--petrole);padding:.15rem 0 .45rem}
+.study-table thead th{background:var(--petrole);color:#fff}
+.study-table tbody th{background:var(--papier)}
+.study-table th,.study-table td{padding:.43rem .63rem;white-space:nowrap}
+.study-tables + button{margin-bottom:1rem}
+.word-bank tbody td:first-child{width:34%;font-weight:400}
+.word-bank tbody td:nth-child(2){width:33%}
+.vocab-note{white-space:normal;color:var(--petrole)}

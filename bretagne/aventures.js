@@ -243,37 +243,10 @@ const missions = {
   },
   "5": {
     "city": "Brest",
-    "title": "Le témoignage d’Alain",
-    "skill": "Hören · Reihenfolge · 8 min",
+    "title": "Une journée au port de Brest",
+    "skill": "Lecture · 7 min",
     "text": [
-      "Brest est un grand port. Alain raconte sa visite. Écoute deux fois. Au premier passage, écoute pour comprendre de quoi il parle."
-    ],
-    "audio": "Salut, c’est Alain. Hier matin, je suis arrivé à Brest en train. J’ai d’abord marché jusqu’au port. Sur le quai, j’ai regardé les bateaux de pêche. À midi, j’ai mangé du poisson avec mon amie Nora. Après le repas, nous avons pris des photos. Le lendemain, nous avons visité le musée de la Marine.",
-    "questions": [
-      [
-        "Quel moyen de transport Alain prend-il pour arriver à Brest ?",
-        "Le train",
-        [
-          "Le bus",
-          "Le bateau"
-        ]
-      ],
-      [
-        "Que fait-il sur le quai ?",
-        "Il regarde les bateaux de pêche",
-        [
-          "Il mange du poisson",
-          "Il visite un musée"
-        ]
-      ],
-      [
-        "Quand visite-t-il le musée ?",
-        "Le lendemain",
-        [
-          "Le premier matin",
-          "À midi le premier jour"
-        ]
-      ]
+      "Brest est un grand port. Voici les notes d’Alain sur sa journée. Relie chaque début à la fin qui convient pour reconstituer son récit."
     ],
     "photo": [
       "brest.jpg",
@@ -282,7 +255,7 @@ const missions = {
       "https://commons.wikimedia.org/wiki/File:Port_de_commerce%2C_Brest%2C_France.jpg",
       "BY-SA 3.0"
     ],
-    "type": "Écoute",
+    "type": "Phrases à relier",
     "digit": "6",
     "glossary": [
       [
@@ -297,7 +270,30 @@ const missions = {
         "un bateau de pêche",
         "ein Fischerboot"
       ]
-    ]
+    ],
+    "pairs": [
+      [
+        "J’arrive à Brest en…",
+        "train."
+      ],
+      [
+        "Sur le quai, je regarde…",
+        "les bateaux de pêche."
+      ],
+      [
+        "À midi, au restaurant, je mange…",
+        "du poisson."
+      ],
+      [
+        "Avec mon appareil, je prends…",
+        "des photos du port."
+      ],
+      [
+        "Le lendemain, je visite…",
+        "le musée de la Marine."
+      ]
+    ],
+    "paper": "Kreuze Brest an und trage die GPS-Ziffer beim Ortsnamen ein."
   },
   "6": {
     "city": "Pointe du Raz",
@@ -312,32 +308,6 @@ const missions = {
       "Foudebassans",
       "https://commons.wikimedia.org/wiki/File:Pointe_du_Raz%2C_La_Vieille%2C_Sein.jpg",
       "BY-SA 4.0"
-    ],
-    "forms": [
-      [
-        "avoir au présent",
-        "j’ai · tu as · il/elle a · nous avons · vous avez · ils/elles ont"
-      ],
-      [
-        "Participe passé régulier",
-        "regarder → regardé · chercher → cherché · arriver → arrivé"
-      ],
-      [
-        "Participe passé irrégulier",
-        "prendre → pris · faire → fait · lire → lu · écrire → écrit"
-      ],
-      [
-        "Aller",
-        "aller → allé"
-      ],
-      [
-        "Deux verbes avec être",
-        "Léo est allé / est arrivé. · Anna est allée / est arrivée."
-      ],
-      [
-        "être au présent",
-        "je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont"
-      ]
     ],
     "hint": "Bei aller und arriver brauchst du hier être. Bei Anna kommt beim Partizip ein -e dazu.",
     "questions": [
@@ -402,6 +372,98 @@ const missions = {
         "frapper",
         "schlagen, hier: gegen die Felsen schlagen"
       ]
+    ],
+    "studyTables": [
+      {
+        "title": "Les auxiliaires au présent",
+        "heads": [
+          "Sujet",
+          "avoir",
+          "être"
+        ],
+        "rows": [
+          [
+            "je / j’",
+            "ai",
+            "suis"
+          ],
+          [
+            "tu",
+            "as",
+            "es"
+          ],
+          [
+            "il / elle",
+            "a",
+            "est"
+          ],
+          [
+            "nous",
+            "avons",
+            "sommes"
+          ],
+          [
+            "vous",
+            "avez",
+            "êtes"
+          ],
+          [
+            "ils / elles",
+            "ont",
+            "sont"
+          ]
+        ]
+      },
+      {
+        "title": "Le participe passé",
+        "heads": [
+          "Infinitif",
+          "Participe passé",
+          "Auxiliaire dans la mission"
+        ],
+        "rows": [
+          [
+            "regarder",
+            "regardé",
+            "avoir"
+          ],
+          [
+            "chercher",
+            "cherché",
+            "avoir"
+          ],
+          [
+            "prendre",
+            "pris",
+            "avoir"
+          ],
+          [
+            "faire",
+            "fait",
+            "avoir"
+          ],
+          [
+            "lire",
+            "lu",
+            "avoir"
+          ],
+          [
+            "écrire",
+            "écrit",
+            "avoir"
+          ],
+          [
+            "aller",
+            "allé / allée",
+            "être"
+          ],
+          [
+            "arriver",
+            "arrivé / arrivée",
+            "être"
+          ]
+        ]
+      }
     ]
   },
   "7": {
@@ -410,32 +472,6 @@ const missions = {
     "skill": "Présent · 9 min",
     "text": [
       "À Quimper, Léo se promène dans le centre ancien. Il voit des maisons à pans de bois et la cathédrale Saint-Corentin. Il envoie un message à ses amis."
-    ],
-    "forms": [
-      [
-        "Pronoms",
-        "je · tu · il/elle · nous · vous · ils/elles"
-      ],
-      [
-        "aller",
-        "vais · vas · va · allons · allez · vont"
-      ],
-      [
-        "prendre",
-        "prends · prends · prend · prenons · prenez · prennent"
-      ],
-      [
-        "faire",
-        "fais · fais · fait · faisons · faites · font"
-      ],
-      [
-        "être",
-        "suis · es · est · sommes · êtes · sont"
-      ],
-      [
-        "avoir",
-        "ai · as · a · avons · avez · ont"
-      ]
     ],
     "questions": [
       [
@@ -510,6 +546,95 @@ const missions = {
         "envoyer un message",
         "eine Nachricht schicken"
       ]
+    ],
+    "studyTables": [
+      {
+        "title": "Les verbes au présent",
+        "heads": [
+          "Sujet",
+          "aller",
+          "prendre",
+          "faire"
+        ],
+        "rows": [
+          [
+            "je / j’",
+            "vais",
+            "prends",
+            "fais"
+          ],
+          [
+            "tu",
+            "vas",
+            "prends",
+            "fais"
+          ],
+          [
+            "il / elle",
+            "va",
+            "prend",
+            "fait"
+          ],
+          [
+            "nous",
+            "allons",
+            "prenons",
+            "faisons"
+          ],
+          [
+            "vous",
+            "allez",
+            "prenez",
+            "faites"
+          ],
+          [
+            "ils / elles",
+            "vont",
+            "prennent",
+            "font"
+          ]
+        ]
+      },
+      {
+        "title": "Les auxiliaires au présent",
+        "heads": [
+          "Sujet",
+          "être",
+          "avoir"
+        ],
+        "rows": [
+          [
+            "je / j’",
+            "suis",
+            "ai"
+          ],
+          [
+            "tu",
+            "es",
+            "as"
+          ],
+          [
+            "il / elle",
+            "est",
+            "a"
+          ],
+          [
+            "nous",
+            "sommes",
+            "avons"
+          ],
+          [
+            "vous",
+            "êtes",
+            "avez"
+          ],
+          [
+            "ils / elles",
+            "sont",
+            "ont"
+          ]
+        ]
+      }
     ]
   },
   "8": {
@@ -680,6 +805,115 @@ const missions = {
         "les remparts",
         "die Stadtmauer"
       ]
+    ],
+    "studyTables": [
+      {
+        "title": "Les verbes au présent",
+        "heads": [
+          "Sujet",
+          "aller",
+          "prendre",
+          "faire"
+        ],
+        "rows": [
+          [
+            "je / j’",
+            "vais",
+            "prends",
+            "fais"
+          ],
+          [
+            "tu",
+            "vas",
+            "prends",
+            "fais"
+          ],
+          [
+            "il / elle",
+            "va",
+            "prend",
+            "fait"
+          ],
+          [
+            "nous",
+            "allons",
+            "prenons",
+            "faisons"
+          ],
+          [
+            "vous",
+            "allez",
+            "prenez",
+            "faites"
+          ],
+          [
+            "ils / elles",
+            "vont",
+            "prennent",
+            "font"
+          ]
+        ]
+      },
+      {
+        "title": "Les auxiliaires au présent",
+        "heads": [
+          "Sujet",
+          "être",
+          "avoir"
+        ],
+        "rows": [
+          [
+            "je / j’",
+            "suis",
+            "ai"
+          ],
+          [
+            "tu",
+            "es",
+            "as"
+          ],
+          [
+            "il / elle",
+            "est",
+            "a"
+          ],
+          [
+            "nous",
+            "sommes",
+            "avons"
+          ],
+          [
+            "vous",
+            "êtes",
+            "avez"
+          ],
+          [
+            "ils / elles",
+            "sont",
+            "ont"
+          ]
+        ]
+      },
+      {
+        "title": "Le participe passé",
+        "heads": [
+          "Infinitif",
+          "Participe passé",
+          "Auxiliaire dans la mission"
+        ],
+        "rows": [
+          [
+            "faire",
+            "fait",
+            "avoir"
+          ],
+          [
+            "lire",
+            "lu",
+            "avoir"
+          ]
+        ]
+      }
     ]
   },
   "13": {
@@ -825,7 +1059,8 @@ const finale = {
       "protéger",
       "schützen"
     ]
-  ]
+  ],
+  "gpsInstruction": "Gib die Koordinaten bei Google Maps ein. Schreib den Namen des Leuchtturms auf und markiere seinen Standort auf deiner Bretagne-Karte."
 };
 
 const gps = {

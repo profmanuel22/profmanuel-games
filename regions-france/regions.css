@@ -1,0 +1,16 @@
+.region-map{position:relative;width:min(100%,42rem);margin:auto}
+.region-map svg,.region-insets svg{display:block;width:100%;height:auto}
+.region-map path,.region-insets path{fill:#dfd3ba;stroke:#6f6a58;stroke-width:1.55;stroke-linejoin:round}
+.region-map path.current,.region-insets path.current{stroke:#365c61;stroke-width:3}
+.region-map path.correct,.region-insets path.correct{fill:#a7c7b6}
+.region-map path.incorrect,.region-insets path.incorrect{fill:#e3b4a1}
+.region-pin{position:absolute;transform:translate(-50%,-50%);width:clamp(1.45rem,6vw,2.1rem);height:clamp(1.45rem,6vw,2.1rem);padding:0;border-radius:50%;font-size:.84rem;line-height:1}
+.region-pin[aria-pressed=true],.region-insets button[aria-pressed=true]{background:#D1A04E;color:#292219}
+.region-insets{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem}
+.region-insets>div{background:#f1e7d6;text-align:center;padding:.3rem}
+.region-insets small{display:block;font-size:.78rem;margin:.25rem}
+.region-form{position:sticky;bottom:0;background:#fffaf0;border:1px solid #aa9b81;box-shadow:0 -1px 5px #353b3d25;padding:.65rem .8rem;z-index:2;display:grid;grid-template-columns:1fr auto;column-gap:.6rem;align-items:end}
+.region-form label{grid-column:1/-1;margin:0}
+.region-form select{width:100%;margin:.2rem 0;min-width:0}
+.region-form p{margin:.18rem 0;min-height:1.2rem;font-size:.88rem}
+.region-next{grid-column:2;grid-row:3/5}
