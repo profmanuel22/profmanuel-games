@@ -236,8 +236,63 @@ function addQuestionForm(parent, questions, onSuccess) {
 }
 
 function showPairs(parent, pairs, onSuccess) {
-  add(parent, "p", "Wähle zu jedem Satzanfang das passende Ende. Jedes Ende passt genau einmal.");
-  addQuestionForm(parent, pairs.map(([start, end]) => [start, end, pairs.filter(([, other]) => other !== end).map(([, other]) => other)]), onSuccess);
+  add(parent, "p", "Wähle einen Satzanfang und danach das passende Ende. Die Nummer und der Buchstabe zeigen dir, was verbunden ist.");
+  const grid = add(parent, "div", "", {class: "pair-grid", lang: "fr"});
+  const beginnings = add(grid, "div");
+  const endings = add(grid, "div");
+  add(beginnings, "h3", "Débuts");
+  add(endings, "h3", "Fins");
+  const connected = new Map();
+  const orderedEnds = shuffle(pairs.map((_, i) => i));
+  const letters = new Map(orderedEnds.map((i, index) => [i, String.fromCharCode(65 + index)]));
+  let active = null;
+  let graded = false;
+  const starts = pairs.map(([text], index) => {
+    const button = add(beginnings, "button", "", {type: "button", class: "pair-option"});
+    button.addEventListener("click", () => { active = index; refresh(); });
+    return {button, text};
+  });
+  const ends = orderedEnds.map(index => {
+    const button = add(endings, "button", "", {type: "button", class: "pair-option"});
+    button.addEventListener("click", () => {
+      if (active === null) {
+        feedback.textContent = "Wähle zuerst einen Satzanfang.";
+        return;
+      }
+      const start = active;
+      for (const [otherStart, end] of connected) if (end === index) connected.delete(otherStart);
+      connected.set(start, index);
+      active = null;
+      graded = false;
+      refresh();
+      feedback.textContent = (start + 1) + " ↔ " + letters.get(index);
+    });
+    return {button, index};
+  });
+  const check = add(parent, "button", "Vérifier mes réponses", {type: "button", lang: "fr"});
+  const feedback = add(parent, "p", "", {role: "status"});
+  function refresh() {
+    for (const [index, {button, text}] of starts.entries()) {
+      const pair = connected.get(index);
+      const mark = pair === undefined ? "" : " ↔ " + letters.get(pair);
+      const result = graded && pair !== undefined ? pair === index ? " ✓" : " · À revoir" : "";
+      button.setAttribute("aria-pressed", String(active === index));
+      button.dataset.pairState = graded && pair !== undefined ? pair === index ? "correct" : "wrong" : "";
+      button.textContent = (index + 1) + ". " + text + mark + result;
+    }
+    for (const {button, index} of ends) {
+      const link = [...connected].find(([, end]) => end === index);
+      button.textContent = letters.get(index) + ". " + pairs[index][1] + (link ? " ↔ " + (link[0] + 1) : "");
+    }
+  }
+  check.addEventListener("click", () => {
+    graded = true;
+    refresh();
+    const correct = [...connected].filter(([start, end]) => start === end).length;
+    feedback.textContent = correct + "/" + pairs.length + (correct === pairs.length ? " · Bravo !" : " · Vérifie les paires et réessaie.");
+    if (correct === pairs.length) onSuccess();
+  });
+  refresh();
 }
 
 function showStudyTables(container, tables) {

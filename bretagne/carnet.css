@@ -82,3 +82,9 @@ fieldset{min-width:0;margin:1rem 0;padding:.6rem 1rem;border:1px solid var(--lig
 .word-bank tbody td:first-child{width:34%;font-weight:400}
 .word-bank tbody td:nth-child(2){width:33%}
 .vocab-note{white-space:normal;color:var(--petrole)}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.5rem 0 1rem}
+.pair-grid h3{margin:.5rem 0;color:var(--petrole)}
+.pair-option{display:block;width:100%;min-height:3.2rem;margin:.45rem 0;background:#fff;color:var(--encre);text-align:left;font-weight:550}
+.pair-option[aria-pressed=true]{background:var(--petrole);color:#fff}
+.pair-option[data-pair-state=correct]{border:2px solid #306049}
+.pair-option[data-pair-state=wrong]{border:2px solid var(--terre)}
