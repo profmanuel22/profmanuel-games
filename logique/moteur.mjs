@@ -8,7 +8,7 @@ function indexed(items, count, label) {
   require(Array.isArray(items) && items.length === count, `${label} : ${count} entrées attendues.`);
   const result = new Map();
   items.forEach((item, index) => {
-    require(item && ID.test(item.id) && present(item.label) && !result.has(item.id), `${label} : identifiant ou libellé invalide.`);
+    require(item && typeof item.id === "string" && ID.test(item.id) && present(item.label) && !result.has(item.id), `${label} : identifiant ou libellé invalide.`);
     result.set(item.id, index);
   });
   require(new Set(items.map(item => item.label.trim())).size === count, `${label} : les libellés doivent être distincts.`);
@@ -28,6 +28,7 @@ export function analyzePuzzle(puzzle) {
   require(puzzle.gpsDigit === undefined || /^[0-9]$/.test(puzzle.gpsDigit) && typeof puzzle.gpsDigit === "string", "La récompense GPS doit être un chiffre écrit entre guillemets.");
   const people = indexed(puzzle.people, 4, "Personnes");
   const categories = indexed(puzzle.categories, 3, "Catégories");
+  require(!categories.has("person"), "L’identifiant de catégorie person est réservé.");
   const values = puzzle.categories.map(category => {
     require(present(category.verb), `${category.label} : verbe manquant.`);
     const valueIndex = indexed(category.values, 4, category.label);

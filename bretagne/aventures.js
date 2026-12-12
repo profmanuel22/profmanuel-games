@@ -4,9 +4,8 @@ const missions = {
     "title": "Bienvenue en Bretagne !",
     "skill": "Introduction · 8 min",
     "text": [
-      "Salut ! Moi, c’est Léo. J’ai quinze ans et j’habite à Lyon. Aujourd’hui, je suis à Rennes, la capitale de la Bretagne. La Bretagne est dans le nord-ouest de la France.",
-      "Dans un vieux livre, je trouve une lettre. Gabriel, un gardien de phare, écrit : « J’ai caché un trésor dans mon ancien phare. Pour le trouver, cherche les chiffres de mes coordonnées GPS. »",
-      "À chaque étape, note le chiffre dans la case qui porte le nom du lieu. À Vannes, lis la fin de la lettre pour trouver le dernier chiffre."
+      "Salut ! Moi, c’est Léo. Aujourd’hui, je suis à Rennes, la capitale de la Bretagne. La Bretagne est dans le nord-ouest de la France.",
+      "J’ai trouvé une lettre. Un gardien a caché un trésor dans un phare. À chaque mission, tu gagnes un chiffre. Note-le à côté du nom du lieu. À la fin, les coordonnées GPS te montrent le phare."
     ],
     "photo": [
       "rennes.jpg",
@@ -25,11 +24,11 @@ const missions = {
         ]
       ],
       [
-        "Qu’est-ce qu’il trouve ?",
-        "Une lettre.",
+        "Où est le trésor ?",
+        "Dans un phare.",
         [
-          "Un bateau.",
-          "Une carte postale."
+          "Dans une forêt.",
+          "Dans un musée."
         ]
       ],
       [
@@ -247,32 +246,32 @@ const missions = {
     "title": "Le témoignage d’Alain",
     "skill": "Hören · Reihenfolge · 8 min",
     "text": [
-      "Brest est un grand port. Alain, un ami de Gabriel, raconte l’histoire de la boîte. Écoute deux fois. Au premier passage, écoute pour comprendre de quoi il parle."
+      "Brest est un grand port. Alain raconte sa visite. Écoute deux fois. Au premier passage, écoute pour comprendre de quoi il parle."
     ],
-    "audio": "Je m’appelle Alain. Gabriel est mon ami. Un soir, il y a une tempête. Gabriel me téléphone. Un pêcheur a trouvé une vieille boîte dans son bateau. Il a donné la boîte à Gabriel. Le lendemain, Gabriel vient au port de Brest. Il apporte la boîte. Je l’aide à l’ouvrir. Dans la boîte, il y a des lettres et une photo.",
+    "audio": "Salut, c’est Alain. Hier matin, je suis arrivé à Brest en train. J’ai d’abord marché jusqu’au port. Sur le quai, j’ai regardé les bateaux de pêche. À midi, j’ai mangé du poisson avec mon amie Nora. Après le repas, nous avons pris des photos. Le lendemain, nous avons visité le musée de la Marine.",
     "questions": [
       [
-        "Qui téléphone à Alain ?",
-        "Gabriel",
+        "Quel moyen de transport Alain prend-il pour arriver à Brest ?",
+        "Le train",
         [
-          "Léo",
-          "Un pêcheur"
+          "Le bus",
+          "Le bateau"
         ]
       ],
       [
-        "Quand Gabriel vient-il au port ?",
+        "Que fait-il sur le quai ?",
+        "Il regarde les bateaux de pêche",
+        [
+          "Il mange du poisson",
+          "Il visite un musée"
+        ]
+      ],
+      [
+        "Quand visite-t-il le musée ?",
         "Le lendemain",
         [
-          "Le même soir",
-          "Une semaine plus tard"
-        ]
-      ],
-      [
-        "Qu’est-ce qu’Alain et Gabriel trouvent dans la boîte ?",
-        "Des lettres et une photo",
-        [
-          "Des pièces d’or",
-          "Une carte et une clé"
+          "Le premier matin",
+          "À midi le premier jour"
         ]
       ]
     ],
@@ -287,20 +286,16 @@ const missions = {
     "digit": "6",
     "glossary": [
       [
+        "le quai",
+        "der Kai / die Anlegestelle"
+      ],
+      [
         "le lendemain",
         "am nächsten Tag"
       ],
       [
-        "une tempête",
-        "ein Sturm"
-      ],
-      [
-        "une boîte",
-        "eine Schachtel"
-      ],
-      [
-        "ouvrir",
-        "öffnen"
+        "un bateau de pêche",
+        "ein Fischerboot"
       ]
     ]
   },
@@ -523,7 +518,7 @@ const missions = {
     "skill": "Lesen · Beleg finden · 6 min",
     "text": [
       "À Paimpont, une guide parle de la forêt de Brocéliande. Dans une légende, Merlin est un magicien et une fée le garde dans la forêt.",
-      "Dans le vieux livre de Gabriel, Léo trouve aussi un billet de bus. Sur le billet, il lit : « Destination : Vannes ». Le billet ne donne pas le nom du voyageur."
+      "À la sortie de la forêt, Léo regarde son billet de bus. Il lit : « Destination : Vannes ». C’est un vrai objet, mais le billet ne donne pas le nom du voyageur."
     ],
     "questions": [
       [
@@ -600,33 +595,7 @@ const missions = {
     "text": [
       "Au port de Dinan, une voyageuse veut aller au centre ancien. Reconstitue le dialogue. Ensuite, joue-le avec quelqu’un en changeant le lieu."
     ],
-    "questions": [
-      [
-        "Tu veux demander le chemin. Que dis-tu ?",
-        "Excusez-moi, où est le centre ancien ?",
-        [
-          "Excusez-moi, quelle heure est-il ?",
-          "Je n’ai pas de bateau."
-        ]
-      ],
-      [
-        "Indique le chemin : « Gehen Sie geradeaus und biegen Sie links ab. »",
-        "Allez tout droit, puis tournez à gauche.",
-        [
-          "Tournez à droite.",
-          "Le port est fermé."
-        ]
-      ],
-      [
-        "Tu as compris. Que réponds-tu ?",
-        "Merci, bonne journée !",
-        [
-          "Vous prenez des photos ?",
-          "Je ne trouve pas mon sac."
-        ]
-      ]
-    ],
-    "paper": "Spielt den Dialog nach. Eine Person fragt nach dem Weg zum Hafen, die andere antwortet mit zwei Weganweisungen.",
+    "paper": "Spielt den Dialog nach. Wechselt die Rollen und verändert eine Weganweisung.",
     "photo": [
       "dinan.jpg",
       "Le port de Dinan",
@@ -634,7 +603,7 @@ const missions = {
       "https://commons.wikimedia.org/wiki/File:Port_de_Dinan.jpg",
       "BY-SA 4.0"
     ],
-    "type": "Dialogue",
+    "type": "Dialogue à remettre en ordre",
     "glossary": [
       [
         "demander le chemin",
@@ -648,6 +617,14 @@ const missions = {
         "tourner à gauche",
         "links abbiegen"
       ]
+    ],
+    "dialog": [
+      "Léo : Bonjour, madame. Excusez-moi, où est le centre ancien ?",
+      "La dame : Bonjour ! Allez tout droit jusqu’au pont.",
+      "Léo : Et après le pont, je tourne à droite ?",
+      "La dame : Non, tournez à gauche. Le centre ancien est juste devant vous.",
+      "Léo : D’accord, à gauche après le pont. Merci beaucoup !",
+      "La dame : De rien. Bonne visite !"
     ]
   },
   "12": {
@@ -769,53 +746,52 @@ const missions = {
 
 const finale = {
   "city": "Vannes",
-  "title": "La dernière lettre",
+  "title": "Une journée à Vannes",
   "skill": "Finale · 20 min",
   "text": [
-    "À Vannes, Léo ouvre la dernière enveloppe. C’est la suite de la lettre de Gabriel, le gardien du phare.",
-    "« Quand j’étais jeune, je travaillais dans un phare, loin du port. Un soir, une tempête est arrivée. La mer était très forte. Le matin, un pêcheur a trouvé une vieille boîte dans son bateau. Il me l’a donnée. Le lendemain, je suis allé à Brest avec la boîte. Mon ami Alain m’a aidé à l’ouvrir.",
-    "Dans la boîte, nous avons trouvé des lettres et une photo. Les lettres parlaient d’un sauvetage en mer. Sur la photo, j’ai reconnu mon grand-père ! Il aidait les pêcheurs pendant la tempête, il y a longtemps. Ces souvenirs sont mon trésor.",
-    "J’ai mis les lettres et la photo dans une autre boîte pour les protéger. Puis j’ai caché la boîte dans mon ancien phare. Pour trouver le phare, complète les coordonnées GPS. Tu peux le voir sur la carte, au milieu de l’eau. »"
+    "Vannes se trouve dans le sud de la Bretagne, près du golfe du Morbihan. Léo commence sa visite au port. Il voit des bateaux et regarde sa carte. Il veut découvrir la vieille ville à pied.",
+    "Il quitte le port et entre dans le centre par la porte Saint-Vincent. Dans les petites rues, il regarde les maisons à pans de bois. Sur la place Henri-IV, il prend une photo d’une maison colorée. Puis il va près des remparts. Ces vieux murs protégeaient la ville. Aujourd’hui, on peut se promener dans les jardins à côté des murs.",
+    "À midi, Léo s’assoit dans le jardin et mange un sandwich. Il pourrait retourner au port, mais il préfère rester un peu dans le centre. Dans son carnet, il dessine une maison de la place et écrit : « À Vannes, on peut voir le port, les vieux murs et les maisons colorées pendant la même promenade. »"
   ],
   "questions": [
     [
-      "Qui a trouvé la première boîte ?",
-      "Un pêcheur.",
+      "Où Léo commence-t-il sa visite ?",
+      "Au port.",
       [
-        "Le grand-père.",
-        "Léo."
+        "Dans les jardins.",
+        "Sur la place Henri-IV."
       ]
     ],
     [
-      "Où Gabriel ouvre-t-il la boîte avec Alain ?",
-      "À Brest.",
+      "Comment Léo entre-t-il dans le centre ?",
+      "Par la porte Saint-Vincent.",
       [
-        "Dans le phare.",
-        "À Rennes."
+        "En bateau.",
+        "Par le jardin."
       ]
     ],
     [
-      "Qu’est-ce qu’il y a dans la boîte ?",
-      "Des lettres et une photo.",
+      "Qu’est-ce que Léo photographie sur la place ?",
+      "Une maison colorée.",
       [
-        "De l’or et des bijoux.",
-        "Une carte et un carnet."
+        "Un bateau.",
+        "Les remparts."
       ]
     ],
     [
-      "Pourquoi la photo est-elle importante pour Gabriel ?",
-      "Il y reconnaît son grand-père.",
+      "À quoi servaient les remparts autrefois ?",
+      "À protéger la ville.",
       [
-        "Il voit Léo sur la photo.",
-        "Il apprend où est le port."
+        "À garer les bateaux.",
+        "À vendre des sandwichs."
       ]
     ],
     [
-      "Que fait Gabriel à la fin ?",
-      "Il cache les souvenirs dans son ancien phare.",
+      "Que fait Léo après avoir mangé ?",
+      "Il reste un peu dans le centre.",
       [
-        "Il vend les lettres.",
-        "Il laisse la boîte dans le bateau."
+        "Il repart tout de suite au port.",
+        "Il quitte Vannes en train."
       ]
     ]
   ],
@@ -830,20 +806,24 @@ const finale = {
   "digit": "5",
   "glossary": [
     [
-      "un pêcheur",
-      "ein Fischer"
+      "à pied",
+      "zu Fuß"
     ],
     [
-      "un sauvetage",
-      "eine Rettung"
+      "la vieille ville",
+      "die Altstadt"
     ],
     [
-      "reconnaître",
-      "wiedererkennen"
+      "une maison à pans de bois",
+      "ein Fachwerkhaus"
     ],
     [
-      "au milieu de",
-      "mitten in"
+      "les remparts",
+      "die Stadtmauer"
+    ],
+    [
+      "protéger",
+      "schützen"
     ]
   ]
 };

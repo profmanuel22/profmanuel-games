@@ -1,6 +1,6 @@
 const main = document.querySelector("main");
 const page = document.body.dataset.page;
-const completedKey = id => "leo-bretagne-gps-" + id;
+const completedKey = id => "leo-bretagne-gps-" + id + ([9, 10, 11].includes(Number(id)) ? "-v2" : "");
 const missionHref = id => id === 1 ? "index.html" : `mission-${String(id).padStart(2, "0")}.html`;
 const normalize = value => value.trim().toLocaleLowerCase("fr").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/[.!?…]+$/u, "")
@@ -136,6 +136,71 @@ function showImageRiddles(parent, data, onSuccess) {
   });
 }
 
+function showDialogue(parent, lines, onSuccess) {
+  add(parent, "p", "Bringe den Dialog in die richtige Reihenfolge. Ziehe die Zeilen an ihrem Griff oder nutze die Pfeile.");
+  const list = add(parent, "ol", "", {class: "dialog-list", lang: "fr"});
+  const status = add(parent, "p", "", {role: "status", lang: "fr"});
+  const rows = [];
+  let drag;
+  function refresh() {
+    rows.forEach((card, index) => {
+      card.up.setAttribute("aria-disabled", String(index === 0));
+      card.down.setAttribute("aria-disabled", String(index === rows.length - 1));
+      list.append(card.row);
+    });
+  }
+  function move(card, to) {
+    const from = rows.indexOf(card);
+    if (to < 0 || to >= rows.length || from === to) return;
+    rows.splice(from, 1);
+    rows.splice(to, 0, card);
+    refresh();
+    status.textContent = "Réplique déplacée à la position " + (to + 1) + ".";
+  }
+  const starting = shuffle(lines.map((line, index) => ({line, index})));
+  if (starting.every((item, index) => item.index === index)) starting.push(starting.shift());
+  for (const {line, index} of starting) {
+    const row = add(list, "li");
+    const handle = add(row, "span", "⠿", {class: "dialog-handle", "aria-hidden": "true"});
+    add(row, "span", line);
+    const buttons = add(row, "span", "", {class: "dialog-buttons"});
+    const up = add(buttons, "button", "↑", {type: "button", "aria-label": "Monter : " + line});
+    const down = add(buttons, "button", "↓", {type: "button", "aria-label": "Descendre : " + line});
+    const card = {row, index, up, down};
+    rows.push(card);
+    up.addEventListener("click", () => { move(card, rows.indexOf(card) - 1); up.focus(); });
+    down.addEventListener("click", () => { move(card, rows.indexOf(card) + 1); down.focus(); });
+    handle.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = card;
+      row.classList.add("dialog-dragging");
+      list.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+  }
+  list.addEventListener("pointermove", event => {
+    if (!drag || !event.isPrimary) return;
+    const target = rows.find(card => {
+      const area = card.row.getBoundingClientRect();
+      return event.clientY >= area.top && event.clientY <= area.bottom;
+    });
+    if (target && target !== drag) move(drag, rows.indexOf(target));
+  });
+  const stop = () => {
+    if (drag) drag.row.classList.remove("dialog-dragging");
+    drag = undefined;
+  };
+  window.addEventListener("pointerup", stop);
+  window.addEventListener("pointercancel", stop);
+  refresh();
+  const check = add(parent, "button", "Vérifier l’ordre", {type: "button", lang: "fr"});
+  check.addEventListener("click", () => {
+    const correct = rows.every((card, index) => card.index === index);
+    status.textContent = correct ? "Bravo ! Le dialogue est dans le bon ordre." : "Relis le dialogue. Quelle réplique répond à la précédente ?";
+    if (correct) onSuccess();
+  });
+}
+
 function addQuestionForm(parent, questions, onSuccess) {
   const form = add(parent, "form", "", {lang: "fr"});
   const inputs = questions.map(([question, answer, distractors], index) => {
@@ -227,7 +292,8 @@ function showMission(id) {
     import("../logique/carnet-logique.mjs")
       .then(({mountLogic}) => mountLogic(practice, data.logic, {onSuccess: done, expectedGps: data.digit}))
       .catch(() => { add(practice, "p", "Cette énigme est indisponible.", {lang: "fr", role: "status"}); });
-  } else if (data.visual) showVisualQuiz(practice, data.visual, done);
+  } else if (data.dialog) showDialogue(practice, data.dialog, done);
+  else if (data.visual) showVisualQuiz(practice, data.visual, done);
   else if (data.imageChoices) showImageRiddles(practice, data, done);
   else addQuestionForm(practice, data.questions, done);
   const result = add(section, "div", "", {class: "result", role: "status"});
@@ -294,6 +360,7 @@ function showFinale() {
   const status = add(gpsForm, "p", "", {role: "status"});
   const map = add(result, "div");
   map.hidden = true;
+  add(map, "h3", "Le trésor est dans le phare !", {lang: "fr"});
   add(map, "p", gps.answer + " · " + gps.target);
   add(map, "a", "Auf der Karte ansehen", {href: "https://www.openstreetmap.org/?mlat=48.0406&mlon=-4.75645#map=17/48.0406/-4.75645"});
   add(map, "p", "Der Leuchtturm liegt im Meer. Ihr entdeckt ihn auf der Karte.");

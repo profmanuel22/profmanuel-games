@@ -5,8 +5,8 @@ Unité A2 pour les classes 7 à 9, prévue pour environ 90 minutes. Travail indi
 - Rennes introduit la région, Léo et la lettre du gardien de phare.
 - Saint-Malo, le cap Fréhel et la Côte de Granit Rose proposent chacun six expressions à associer à six illustrations. Ces 18 expressions figurent dans la banque de vocabulaire.
 - Brest, la pointe du Raz, Quimper, Brocéliande et Carnac mêlent écoute, conjugaison, lecture et logique. Les deux stations de conjugaison présentent les formes avant huit phrases à compléter.
-- À Vannes, le gardien raconte l’histoire du trésor. Cinq questions de lecture donnent le dernier chiffre. Les élèves peuvent reporter les chiffres de la fiche dans le formulaire GPS.
-- Dinan, Concarneau et Belle-Île forment trois bonus indépendants, consacrés au dialogue, aux temps du récit et aux devinettes illustrées.
+- À Vannes, un texte indépendant présente le port, les remparts et la vieille ville. Cinq questions de lecture donnent le dernier chiffre. Les élèves peuvent reporter les chiffres de la fiche dans le formulaire GPS.
+- Dinan, Concarneau et Belle-Île forment trois bonus indépendants, consacrés à la remise en ordre d’un dialogue, aux temps du récit et aux devinettes illustrées.
 
 Les huit stations obligatoires sont indépendantes de leur ordre. Le formulaire GPS identifie chaque case par le nom du lieu, y compris Vannes pour le dernier chiffre. Les bonus ne sont pas utilisés pour les coordonnées. Les élèves découvrent le phare depuis une carte en ligne.
 
