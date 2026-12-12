@@ -1,0 +1,127 @@
+{
+  "groups": [
+    {
+      "title": "À la mer",
+      "type": "revision",
+      "chunks": [
+        [
+          "aller à la plage",
+          "an den Strand gehen"
+        ],
+        [
+          "nager dans la mer",
+          "im Meer schwimmen"
+        ],
+        [
+          "prendre le bateau",
+          "mit dem Boot fahren"
+        ],
+        [
+          "manger du poisson",
+          "Fisch essen"
+        ],
+        [
+          "marcher sur le sable",
+          "auf dem Sand laufen"
+        ],
+        [
+          "regarder les vagues",
+          "die Wellen beobachten"
+        ]
+      ]
+    },
+    {
+      "title": "Sur la côte",
+      "type": "new",
+      "chunks": [
+        [
+          "monter en haut du phare",
+          "auf den Leuchtturm steigen"
+        ],
+        [
+          "se promener le long de la côte",
+          "an der Küste spazieren gehen"
+        ],
+        [
+          "admirer les falaises",
+          "die Steilküste bewundern"
+        ],
+        [
+          "grimper sur les rochers",
+          "auf die Felsen klettern"
+        ],
+        [
+          "arriver au port",
+          "am Hafen ankommen"
+        ],
+        [
+          "prendre des photos",
+          "Fotos machen"
+        ]
+      ]
+    },
+    {
+      "title": "En voyage",
+      "type": "revision",
+      "chunks": [
+        [
+          "préparer son sac à dos",
+          "seinen Rucksack packen"
+        ],
+        [
+          "regarder la carte",
+          "auf die Karte schauen"
+        ],
+        [
+          "écrire dans son carnet",
+          "in sein Notizbuch schreiben"
+        ],
+        [
+          "demander le chemin",
+          "nach dem Weg fragen"
+        ],
+        [
+          "découvrir une région",
+          "eine Region entdecken"
+        ],
+        [
+          "rencontrer des gens",
+          "Leute kennenlernen"
+        ]
+      ]
+    },
+    {
+      "title": "Le mystère",
+      "type": "new",
+      "chunks": [
+        [
+          "trouver un indice",
+          "einen Hinweis finden"
+        ],
+        [
+          "chercher une clé",
+          "einen Schlüssel suchen"
+        ],
+        [
+          "lire une vieille lettre",
+          "einen alten Brief lesen"
+        ],
+        [
+          "parler au gardien du phare",
+          "mit dem Leuchtturmwärter sprechen"
+        ],
+        [
+          "se perdre dans le brouillard",
+          "sich im Nebel verirren"
+        ],
+        [
+          "résoudre une énigme",
+          "ein Rätsel lösen"
+        ]
+      ]
+    }
+  ],
+  "worksheetPage": 2,
+  "required": true,
+  "bonusRequiredForFinal": false
+}
