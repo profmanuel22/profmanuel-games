@@ -578,40 +578,11 @@ const missions = {
   },
   "9": {
     "city": "Carnac",
-    "title": "Le carnet, la carte et la clé",
-    "skill": "Logikrätsel · 7 min",
-    "text": [
-      "À Carnac, on voit de longues rangées de pierres dressées, les menhirs. Dans son carnet, Léo lit aussi une petite énigme. Anne, Bruno et Chloé sont chacun dans un lieu différent : au port, au musée ou au phare. Chacun a un objet différent : une carte, une clé ou un carnet.",
-      "Anne n’est pas au musée. Bruno est au phare. La personne au musée a la clé. Chloé n’a pas la carte. Bruno n’a pas le carnet."
-    ],
-    "hint": "Zeichne eine Tabelle mit drei Zeilen für die Personen. Beginne mit Brunos Ort und der Person mit dem Schlüssel.",
-    "questions": [
-      [
-        "Où est Anne ?",
-        "Au port.",
-        [
-          "Au musée.",
-          "Au phare."
-        ]
-      ],
-      [
-        "Quel objet Bruno a-t-il ?",
-        "La carte.",
-        [
-          "La clé.",
-          "Le carnet."
-        ]
-      ],
-      [
-        "Qui a la clé ?",
-        "Chloé.",
-        [
-          "Anne.",
-          "Bruno."
-        ]
-      ]
-    ],
-    "paper": "Zeichne die Lösungstabelle auf und begründe eine Antwort mündlich mit parce que.",
+    "title": "Énigme logique",
+    "skill": "Logique · 10 min",
+    "type": "Logique",
+    "digit": "4",
+    "logic": "../logique/regions/carnac.json",
     "photo": [
       "carnac.jpg",
       "Les menhirs de Carnac",
@@ -619,22 +590,7 @@ const missions = {
       "https://commons.wikimedia.org/wiki/File:Alignements_de_Carnac.JPG",
       "BY-SA 4.0"
     ],
-    "type": "Logique",
-    "digit": "4",
-    "glossary": [
-      [
-        "des pierres dressées",
-        "aufgerichtete Steine"
-      ],
-      [
-        "chacun",
-        "jede Person"
-      ],
-      [
-        "un lieu différent",
-        "ein anderer Ort"
-      ]
-    ]
+    "paper": "Kreuze Carnac auf deiner Karte an und trage die GPS-Ziffer beim Ortsnamen ein."
   },
   "11": {
     "city": "Dinan",

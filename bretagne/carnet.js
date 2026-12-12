@@ -205,9 +205,9 @@ function showMission(id) {
   add(main, "small", data.city + " · " + data.type + (data.bonus ? " ★" : ""));
   add(main, "h1", data.title, {lang: "fr"});
   showPhoto(main, data.photo);
-  showText(main, data, id === 1);
+  if (!data.logic) showText(main, data, id === 1);
   const section = add(main, "section");
-  add(section, "h2", id === 1 ? "Au départ" : data.forms ? "1. Formen ansehen" : "À toi de jouer", {lang: data.forms ? "de" : "fr"});
+  if (!data.logic) add(section, "h2", id === 1 ? "Au départ" : data.forms ? "1. Formen ansehen" : "À toi de jouer", {lang: data.forms ? "de" : "fr"});
   if (data.audio) addAudio(section, data.audio);
   if (data.hint) add(details(section, "Tipp öffnen"), "p", data.hint);
   const practice = add(section, "div");
@@ -223,7 +223,11 @@ function showMission(id) {
     advance.addEventListener("click", () => { formList.hidden = true; advance.hidden = true; practice.hidden = false; heading.focus(); });
   }
   const done = () => { complete(id); result.hidden = false; };
-  if (data.visual) showVisualQuiz(practice, data.visual, done);
+  if (data.logic) {
+    import("../logique/carnet-logique.mjs")
+      .then(({mountLogic}) => mountLogic(practice, data.logic, {onSuccess: done, expectedGps: data.digit}))
+      .catch(() => { add(practice, "p", "Cette énigme est indisponible.", {lang: "fr", role: "status"}); });
+  } else if (data.visual) showVisualQuiz(practice, data.visual, done);
   else if (data.imageChoices) showImageRiddles(practice, data, done);
   else addQuestionForm(practice, data.questions, done);
   const result = add(section, "div", "", {class: "result", role: "status"});
