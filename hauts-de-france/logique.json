@@ -1,0 +1,318 @@
+{
+  "title": "Quatre carnets au bord de la mer",
+  "intro": "Chaque personne a visité un lieu à une heure différente et a pris un objet différent.",
+  "people": [
+    {
+      "id": "anne",
+      "label": "Anne",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 0,
+        "row": 0
+      }
+    },
+    {
+      "id": "bruno",
+      "label": "Bruno",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 1,
+        "row": 0
+      }
+    },
+    {
+      "id": "chloe",
+      "label": "Chloé",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 0,
+        "row": 1
+      }
+    },
+    {
+      "id": "david",
+      "label": "David",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 1,
+        "row": 1
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "lieu",
+      "label": "Lieu",
+      "icon": "pin",
+      "verb": "a visité",
+      "negativeVerb": "n’a visité",
+      "values": [
+        {
+          "id": "phare",
+          "label": "La plage",
+          "subject": "La personne qui a visité la plage",
+          "complement": "la plage"
+        },
+        {
+          "id": "musee",
+          "label": "Le musée",
+          "subject": "La personne qui a visité le musée",
+          "complement": "le musée"
+        },
+        {
+          "id": "port",
+          "label": "Le parc",
+          "subject": "La personne qui a visité le parc",
+          "complement": "le parc"
+        },
+        {
+          "id": "foret",
+          "label": "Le marché",
+          "subject": "La personne qui a visité le marché",
+          "complement": "le marché"
+        }
+      ]
+    },
+    {
+      "id": "heure",
+      "label": "Heure",
+      "icon": "clock",
+      "verb": "a commencé sa visite",
+      "orderVerb": "a commencé sa visite",
+      "values": [
+        {
+          "id": "huit",
+          "label": "8 h",
+          "subject": "La personne de 8 h",
+          "complement": "à 8 h",
+          "order": 8
+        },
+        {
+          "id": "dix",
+          "label": "10 h",
+          "subject": "La personne de 10 h",
+          "complement": "à 10 h",
+          "order": 10
+        },
+        {
+          "id": "midi",
+          "label": "12 h",
+          "subject": "La personne de midi",
+          "complement": "à midi",
+          "order": 12
+        },
+        {
+          "id": "quatorze",
+          "label": "14 h",
+          "subject": "La personne de 14 h",
+          "complement": "à 14 h",
+          "order": 14
+        }
+      ]
+    },
+    {
+      "id": "objet",
+      "label": "Objet",
+      "icon": "bag",
+      "verb": "a pris",
+      "negativeVerb": "n’a",
+      "values": [
+        {
+          "id": "carnet",
+          "label": "Le carnet",
+          "subject": "La personne qui a pris le carnet",
+          "complement": "le carnet"
+        },
+        {
+          "id": "carte",
+          "label": "La carte postale",
+          "subject": "La personne qui a pris la carte postale",
+          "complement": "la carte postale"
+        },
+        {
+          "id": "lettre",
+          "label": "Le billet",
+          "subject": "La personne qui a pris le billet",
+          "complement": "le billet"
+        },
+        {
+          "id": "cle",
+          "label": "La clé",
+          "subject": "La personne qui a pris la clé",
+          "complement": "la clé"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "type": "first",
+      "left": [
+        "person",
+        "anne"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "musee"
+      ],
+      "right": [
+        "heure",
+        "dix"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "bruno"
+      ],
+      "right": [
+        "lieu",
+        "musee"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "musee"
+      ],
+      "right": [
+        "objet",
+        "carte"
+      ]
+    },
+    {
+      "type": "offset",
+      "left": [
+        "person",
+        "chloe"
+      ],
+      "right": [
+        "person",
+        "bruno"
+      ],
+      "category": "heure",
+      "hours": 2
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "port"
+      ],
+      "right": [
+        "heure",
+        "midi"
+      ]
+    },
+    {
+      "type": "after",
+      "left": [
+        "person",
+        "david"
+      ],
+      "right": [
+        "person",
+        "chloe"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "port"
+      ],
+      "right": [
+        "objet",
+        "lettre"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "anne"
+      ],
+      "right": [
+        "lieu",
+        "phare"
+      ]
+    },
+    {
+      "type": "different",
+      "left": [
+        "objet",
+        "cle"
+      ],
+      "right": [
+        [
+          "lieu",
+          "musee"
+        ],
+        [
+          "lieu",
+          "phare"
+        ]
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "phare"
+      ],
+      "right": [
+        "objet",
+        "carnet"
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "un témoin / une témoin",
+      "ein Zeuge / eine Zeugin"
+    ],
+    [
+      "arriver avant / après",
+      "vorher / nachher ankommen"
+    ],
+    [
+      "ni … ni …",
+      "weder … noch …"
+    ],
+    [
+      "à midi",
+      "um zwölf Uhr mittags"
+    ]
+  ],
+  "tip": "Commence par le musée : qui l’a visité et à quelle heure ?",
+  "success": "Bravo ! Tu as reconstitué les visites.",
+  "solution": {
+    "anne": {
+      "lieu": "phare",
+      "heure": "huit",
+      "objet": "carnet"
+    },
+    "bruno": {
+      "lieu": "musee",
+      "heure": "dix",
+      "objet": "carte"
+    },
+    "chloe": {
+      "lieu": "port",
+      "heure": "midi",
+      "objet": "lettre"
+    },
+    "david": {
+      "lieu": "foret",
+      "heure": "quatorze",
+      "objet": "cle"
+    }
+  }
+}
