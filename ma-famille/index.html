@@ -39,6 +39,13 @@
     .tree h3{margin:0;color:var(--dark);font-size:1.04rem}
     .tree p{font-size:.92rem;margin:.4rem 0 .65rem}
     .tree-row{display:flex;justify-content:center;gap:.45rem}
+    .tree-generation{display:block;text-align:center;color:var(--green);font-size:.77rem;font-weight:700;margin:.3rem 0}
+    .tree-adults{position:relative;padding-bottom:.45rem}
+    .tree-adults:has(.person:nth-child(2))::after{content:"";position:absolute;bottom:0;left:max(25%, calc(50% - 5.225rem));right:max(25%, calc(50% - 5.225rem));border-bottom:2px solid var(--green)}
+    .tree-children .person{position:relative}
+    .tree-children .person::before{content:"";position:absolute;bottom:100%;left:50%;height:.45rem;border-left:2px solid var(--green)}
+    .tree-children .person:only-child::before{display:none}
+    .progress{display:block;color:var(--green);font-size:.9rem;margin:.5rem 0}
     .person,.seat{display:grid;align-content:start;justify-items:center;gap:.25rem;text-align:center;padding:.5rem .3rem;border:1px solid var(--border);border-radius:.45rem;background:white;min-width:0}
     .person{flex:1;max-width:10rem}
     .person-leo{background:#f8ecd0}
@@ -46,7 +53,7 @@
     .person select,.seat select{width:100%;font-size:.87rem;padding:.25rem .15rem}
     .tree-stem{margin:auto;height:.8rem;border-left:2px solid var(--green);width:1px}
     .tree-children{position:relative;padding-top:.45rem}
-    .tree-children::before{content:"";position:absolute;top:0;left:calc(50% / var(--children));right:calc(50% / var(--children));border-top:2px solid var(--green)}
+    .tree-children::before{content:"";position:absolute;top:0;left:max(calc(50% / var(--children)), calc(50% - (var(--children) - 1) * 5.225rem));right:max(calc(50% / var(--children)), calc(50% - (var(--children) - 1) * 5.225rem));border-top:2px solid var(--green)}
     .row input{border:1px solid var(--green);border-radius:.35rem;padding:.45rem;min-width:0;width:min(50%,14rem)}
     .row input[aria-invalid="true"],.person select[aria-invalid="true"],.seat select[aria-invalid="true"]{border:2px solid var(--error)}
     .scrambled{letter-spacing:.11em}
@@ -66,8 +73,9 @@
   <main>
     <p class="kicker">Ma famille · Escape game</p>
     <h1 lang="fr">Léo cherche son cadeau</h1>
-    <p>Schau auf das Familienbild. Löse die sechs Aufgaben. Nach jeder Aufgabe bekommst du einen Hinweis. Streiche die passende Nummer auf dem Blatt.</p>
+    <p>Halte das nummerierte Familienbild bereit. Löse die sechs Aufgaben und streiche nach jedem Hinweis die passende Nummer auf dem Blatt.</p>
     <nav id="nav" class="station-nav" aria-label="Aufgaben"></nav>
+    <p id="progress" class="progress"></p>
     <div id="mission" class="panel"></div>
     <noscript>Aktiviere JavaScript, um die Aufgaben zu öffnen.</noscript>
   </main>
@@ -140,6 +148,7 @@
     const seatWords = ["la mère","le père","la grand-mère","la sœur"];
     const mission = document.getElementById("mission");
     const nav = document.getElementById("nav");
+    const progress = document.getElementById("progress");
     const storageKey = "profmanuel-ma-famille-v2";
     let completed = new Set();
     try {
@@ -157,6 +166,7 @@
       target.classList.toggle("error",error);
     }
     function drawNav(current){
+      progress.textContent = completed.size + " von " + titles.length + " Aufgaben gelöst";
       nav.innerHTML = titles.map((title,i)=>'<a href="#mission-'+(i+1)+'" aria-label="Aufgabe '+(i+1)+' · '+title+(completed.has(i)?' · gelöst':'')+'"'+(i===current?' aria-current="page"':'')+(completed.has(i)?' class="done"':'')+'>'+(i+1)+'</a>').join("")+'<a href="#finale"'+(current===6?' aria-current="page"':'')+'>Finale</a>';
     }
     function solved(index){
@@ -179,20 +189,21 @@
         .replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/\s*'\s*/g,"'");
     }
     function verify(form,index){
-      let missing = false;
-      let wrong = false;
+      let firstMissing = null;
+      let firstWrong = null;
       for(const field of form.querySelectorAll("[data-answer]")){
         const value = field.tagName === "SELECT" ? field.value : normalizeFrench(field.value);
         const answer = field.tagName === "SELECT" ? field.dataset.answer : normalizeFrench(field.dataset.answer);
         const incorrect = value !== "" && value !== answer;
-        missing ||= value === "";
-        wrong ||= incorrect;
+        if (value === "") firstMissing ??= field;
+        if (incorrect) firstWrong ??= field;
         if(incorrect) field.setAttribute("aria-invalid","true");
         else field.removeAttribute("aria-invalid");
       }
-      if(missing || wrong){
+      if(firstMissing || firstWrong){
         document.getElementById("next")?.remove();
-        showFeedback(missing ? "Fülle alle Felder aus." : "Schau dir die markierten Antworten noch einmal an.",true);
+        showFeedback(firstMissing ? "Fülle alle Felder aus." : "Schau dir die markierten Antworten noch einmal an.",true);
+        (firstMissing ?? firstWrong).focus();
         return;
       }
       for(const field of form.querySelectorAll("input[data-answer]")) field.value = field.dataset.answer;
@@ -205,12 +216,12 @@
     }
     function familyTree({title,note,adults,children,couple,familyOf}){
       return '<section class="tree"><h3>'+title+'</h3>'+(note?'<p>'+note+'</p>':'')+
-        '<div class="tree-row">'+adults.map(personCard).join("")+'</div><div class="tree-stem" aria-hidden="true"></div>'+
-        '<div class="tree-row tree-children" style="--children:'+children.length+'">'+children.map(personCard).join("")+'</div>'+
+        '<span class="tree-generation">Eltern</span><div class="tree-row tree-adults">'+adults.map(personCard).join("")+'</div><div class="tree-stem" aria-hidden="true"></div>'+
+        '<div class="tree-row tree-children" style="--children:'+children.length+'">'+children.map(personCard).join("")+'</div><span class="tree-generation">Kinder</span>'+
         (familyOf?'<p>'+familyOf+'</p>':'')+(couple?'<div class="tree-row">'+couple.map(personCard).join("")+'</div>':'')+'</section>';
     }
     function visualVocabulary(trees,extra=""){
-      return '<p>Schau auf den Stammbaum. Wähle unter jeder Person das passende Familienwort.</p>'+trees.map(familyTree).join("")+extra;
+      return '<p>Schau auf den Stammbaum. Wähle in jedem Auswahlfeld direkt unter der Person das passende Familienwort. Achte darauf, aus wessen Sicht du antwortest.</p>'+trees.map(familyTree).join("")+extra;
     }
     function groupCards(){
       return '<section class="tree"><h3>Eine Gruppe, ein Familienwort</h3>'+groups.map(([names,perspective,answer,options])=>
@@ -229,7 +240,7 @@
         '<div class="seats">'+seatWords.map((_,i)=>'<label class="seat"><strong>Platz '+String.fromCharCode(65+i)+'</strong><select lang="fr" data-answer="'+i+'">'+optionMarkup(seatWords)+'</select></label>').join("")+'</div>';
     }
     function final(){
-      mission.innerHTML = '<h2>Wer hat das Geschenk versteckt?</h2><p>Welche Nummer bleibt nach den sechs Aufgaben übrig?</p><div class="numbers" role="group" aria-label="Nummern der Personen"></div>'+footer;
+      mission.innerHTML = '<h2>Wer hat das Geschenk versteckt?</h2><p>Welche Nummer bleibt nach den sechs Aufgaben übrig? Wähle sie aus und vergleiche mit deinem Arbeitsblatt.</p><div class="numbers" role="group" aria-label="Nummern der Personen"></div>'+footer;
       const numbers = mission.querySelector(".numbers");
       for(let number=1;number<=7;number++){
         const button = document.createElement("button");
@@ -268,7 +279,12 @@
         showFeedback("");
       });
     }
-    window.addEventListener("hashchange",render);
+    window.addEventListener("hashchange",()=>{
+      render();
+      const heading = mission.querySelector("h2");
+      heading.setAttribute("tabindex","-1");
+      heading.focus();
+    });
     render();
   </script>
 </body>
