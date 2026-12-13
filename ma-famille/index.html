@@ -31,28 +31,34 @@
     .rows{display:grid;gap:.55rem;margin:1rem 0}
     .row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;background:var(--light);padding:.5rem .7rem;border-radius:.4rem}
     .row select{min-width:5rem}
-    .options{display:grid;gap:.45rem;margin:.75rem 0}
-    .options label{padding:.35rem .5rem;display:flex;gap:.5rem;align-items:center}
-    input[type="radio"]{width:1.15rem;height:1.15rem;accent-color:var(--green);flex-shrink:0}
-    fieldset{margin:.75rem 0;border:1px solid var(--border);border-radius:.5rem}
-    legend{font-weight:700;padding:0 .25rem}
     .feedback{margin-top:1rem}
     .feedback:not(:empty){border-left:.25rem solid var(--green);background:var(--light);padding:.7rem .85rem}
     .feedback.error{border-color:var(--error)}
-    .grid{width:min(100%,25rem);display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:1rem auto}
-    .grid button{min-width:0;border-color:var(--border);color:var(--ink);background:white;padding:.35rem 0;aspect-ratio:1;border-radius:.25rem;font-family:ui-monospace,monospace}
-    .grid button[aria-pressed="true"],.grid button.found{background:var(--green);color:white}
-    .grid button.extract{background:var(--gold);color:var(--ink)}
-    .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-    .logic-grid label{display:grid;gap:.2rem;margin:.45rem 0}
-    .logic-grid fieldset{min-width:0;margin:0}
+    .tree{border:1px solid var(--border);border-radius:.7rem;padding:.75rem;margin:.9rem 0;background:#f7faf6}
+    .family-group{margin-top:.65rem}.family-group .row{margin-top:.35rem}
+    .tree h3{margin:0;color:var(--dark);font-size:1.04rem}
+    .tree p{font-size:.92rem;margin:.4rem 0 .65rem}
+    .tree-row{display:flex;justify-content:center;gap:.45rem}
+    .person,.seat{display:grid;align-content:start;justify-items:center;gap:.25rem;text-align:center;padding:.5rem .3rem;border:1px solid var(--border);border-radius:.45rem;background:white;min-width:0}
+    .person{flex:1;max-width:10rem}
+    .person-leo{background:#f8ecd0}
+    .person .person-avatar{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--light);color:var(--dark);font-size:.85rem;font-weight:700}
+    .person select,.seat select{width:100%;font-size:.87rem;padding:.25rem .15rem}
+    .tree-stem{margin:auto;height:.8rem;border-left:2px solid var(--green);width:1px}
+    .tree-children{position:relative;padding-top:.45rem}
+    .tree-children::before{content:"";position:absolute;top:0;left:calc(50% / var(--children));right:calc(50% / var(--children));border-top:2px solid var(--green)}
+    .row input{border:1px solid var(--green);border-radius:.35rem;padding:.45rem;min-width:0;width:min(50%,14rem)}
+    .row input[aria-invalid="true"],.person select[aria-invalid="true"],.seat select[aria-invalid="true"]{border:2px solid var(--error)}
+    .scrambled{letter-spacing:.11em}
+    .prefix{color:var(--green);white-space:nowrap}
+    .seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0}
     .tips{padding-left:1.5rem}
     .numbers{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
     .numbers button{min-width:2.6rem}
     .screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .next{display:block;margin-top:1rem}
     [hidden]{display:none!important}
-    @media(max-width:35rem){.logic-grid{grid-template-columns:1fr}}
+    @media(max-width:35rem){.seats{grid-template-columns:repeat(2,minmax(0,1fr))}.tree-children{gap:.25rem}.tree-children .person select{font-size:.8rem}}
   </style>
 </head>
 <body>
@@ -68,54 +74,73 @@
   <footer>© Prof Manuel</footer>
   <script>
     "use strict";
-    const titles = ["Le, la ou l’ ?", "Moi, mon, ma ou mes ?", "Les mots cachés", "Qui suis-je ?", "Une petite conversation", "Quatre personnes, neuf indices"];
+    const titles = ["La famille de Léo", "Les liens de famille", "Le, la ou l’ ?", "Mon, ma ou mes ?", "Les lettres en désordre", "Quatre places"];
     const clues = [
-      "RAYÉES. Wer trägt rote Streifen an den Ärmeln?",
-      "JAUNE. Wer trägt ein gelbes Oberteil?",
-      "SOMBRE. Wer hat einen dunklen Bart?",
-      "Le grand-père. Wer hat einen weißen Bart?",
-      "Tom ist Milas Bruder. Er sitzt auf dem Boden und trägt ein blaues Oberteil.",
-      "Die Oma war auf der Terrasse. Auf dem Bild trägt sie eine runde Brille."
+      "Auf dem Familienbild trägt Léos Schwester ein Oberteil mit roten Streifen.",
+      "Auf dem Familienbild trägt Léos Mutter ein gelbes Oberteil.",
+      "Auf dem Familienbild hat Léos Onkel einen dunklen Bart.",
+      "Auf dem Familienbild hat Léos Opa einen weißen Bart.",
+      "Streiche den Jungen im blauen Oberteil, der auf dem Boden sitzt.",
+      "Auf Platz C sitzt die Oma. Auf dem Familienbild trägt sie eine runde Brille."
+    ];
+    const treeBasics = [
+      {
+        title:"Léos Großeltern",
+        note:"Marcel und Mina sind die Eltern von Claire und Alain.",
+        adults:[["Marcel","le grand-père",["le père","le grand-père"]],["Mina","la grand-mère",["la grand-mère","la mère"]]],
+        children:[["Claire"],["Alain","l’oncle",["le frère","l’oncle","le père"]]],
+        couple:[["Alain"],["Sophie","la tante",["la sœur","la mère","la tante"]]],
+        familyOf:"Claire ist Léos Mutter. Alain und Sophie sind ein Paar."
+      },
+      {
+        title:"Léos Eltern und Geschwister",
+        adults:[["Claire","la mère",["la sœur","la mère","la tante"]],["Marc","le père",["le père","le grand-père","le frère"]]],
+        children:[["Tom","le frère",["le cousin","le frère"]],["Léo"],["Mila","la sœur",["la sœur","la cousine"]]]
+      }
+    ];
+    const treeMore = [
+      {
+        title:"Die Kinder von Alain und Sophie",
+        note:"Hier schaust du aus Léos Sicht. Alain ist der Bruder von Léos Mutter.",
+        adults:[["Alain"],["Sophie"]],
+        children:[["Jules","le cousin",["le frère","le cousin","le neveu"]],["Emma","la cousine",["la cousine","la nièce","la sœur"]]]
+      },
+      {
+        title:"Gleiche Mutter, verschiedene Väter",
+        note:"Léos Eltern sind Claire und Marc. Die Eltern von Noah und Léa sind Claire und David. Wähle aus Léos Sicht.",
+        adults:[["Claire"],["David"]],
+        children:[["Noah","le demi-frère",["le demi-frère","le frère","le cousin"]],["Léa","la demi-sœur",["la sœur","la cousine","la demi-sœur"]]]
+      },
+      {
+        title:"Die Kinder von Milas Bruder",
+        note:"Tom ist Milas Bruder. Wähle aus Milas Sicht.",
+        adults:[["Tom"]],
+        children:[["Hugo","le neveu",["le frère","le neveu","le cousin"]],["Zoé","la nièce",["la cousine","la nièce","la sœur"]]]
+      }
+    ];
+    const groups = [
+      [["Claire","Marc"],"Aus Léos Sicht","les parents",["les neveux","les parents"]],
+      [["Hugo","Zoé"],"Aus Milas Sicht","les neveux",["les neveux","les parents"]]
     ];
     const article = [
-      ["frère",["R","B","S"],0],["sœur",["P","A","V"],1],["oncle",["M","N","Y"],2],
-      ["tante",["K","É","I"],1],["père",["E","T","J"],0],["mère",["Q","S","O"],1]
-    ].map(([label,letters,answer]) => ({label, options:["le","la","l’"].map((item,i)=>item+" ("+letters[i]+")"),answer}));
+      ["frère",0],["sœur",1],["oncle",2],["tante",1],["cousin",0],["nièce",1]
+    ].map(([label,answer]) => ({label,options:["le","la","l’"],answer}));
     const possessive = [
-      {label:"____, j’adore les anniversaires !",options:["Moi (J)","Mon (R)","Ma (C)"],answer:0},
-      {label:"Je vous présente ____ mère.",options:["mon (I)","ma (A)","mes (P)"],answer:1},
-      {label:"Voici ____ père.",options:["mon (U)","ma (RO)","mes (LU)"],answer:0},
-      {label:"Et voilà ____ grands-parents !",options:["mon (VE)","ma (IN)","mes (NE)"],answer:2}
+      {label:"____ grand-mère",options:["mon","ma","mes"],answer:1},
+      {label:"____ grand-père",options:["mon","ma","mes"],answer:0},
+      {label:"____ parents",options:["mon","ma","mes"],answer:2},
+      {label:"____ demi-sœur",options:["mon","ma","mes"],answer:1},
+      {label:"____ neveux",options:["mon","ma","mes"],answer:2},
+      {label:"____ oncle",options:["mon","ma","mes"],answer:0}
     ];
-    const rows = ["XMERESTB","PEREOZAN","JFREREMC","ISOEURBM","ONCLERVB","PTANTEEY"];
-    const words = ["MERE","PERE","FRERE","SOEUR","ONCLE","TANTE"];
-    const starts = rows.map((row,i)=>row.indexOf(words[i]));
-    const riddles = [
-      {label:"Qui est-ce ?",options:["Son oncle","Son grand-père","Son frère"],answer:1}
+    const scrambled = [
+      ["RÈFRE","le","le frère"],["CLONE","l’","l’oncle"],["EATNT","la","la tante"],
+      ["ÈMRE","ma","ma mère"],["SŒRU","ma","ma sœur"],["UVENE","mon","mon neveu"]
     ];
-    const dialogue = [
-      {label:"Qui est Tom pour Mila ?",options:["Son cousin","Son père","Son frère"],answer:2},
-      {label:"Où est-il sur la photo ?",options:["Debout derrière le banc","Assis par terre","Assis sur le banc"],answer:1},
-      {label:"De quelle couleur est son haut ?",options:["Vert","Bleu","Jaune"],answer:1}
-    ];
-    const logicHints = [
-      "La grand-mère arrive à 16 h.","À 16 h, la personne porte des lunettes rondes.",
-      "La mère arrive une heure avant la grand-mère.","La sœur arrive après la grand-mère.",
-      "À 14 h, la personne porte une veste bleu foncé.","La première personne est près de la porte.",
-      "La mère est près de la table.","La sœur est sous le pommier.",
-      "Près de la table, la personne porte un haut jaune."
-    ];
-    const categories = [
-      ["Heure",["14 h","15 h","16 h","17 h"]],
-      ["Lieu",["la table","la porte","le pommier","la terrasse"]],
-      ["Sur la photo",["un haut jaune","une veste bleu foncé","un haut à rayures rouges","des lunettes rondes"]]
-    ];
-    const relatives = [
-      ["La mère",[1,0,0]],["Le père",[0,1,1]],["La sœur",[3,2,2]],["La grand-mère",[2,3,3]]
-    ];
+    const seatWords = ["la mère","le père","la grand-mère","la sœur"];
     const mission = document.getElementById("mission");
     const nav = document.getElementById("nav");
-    const storageKey = "profmanuel-ma-famille-v1";
+    const storageKey = "profmanuel-ma-famille-v2";
     let completed = new Set();
     try {
       const prior = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -125,10 +150,6 @@
     const selectRows = (items) => '<div class="rows">'+items.map((item,i)=>
       '<label class="row"><span lang="fr">'+item.label+'</span><select data-answer="'+item.answer+'" name="item-'+i+'">'+optionMarkup(item.options)+'</select></label>'
     ).join("")+'</div>';
-    const radioRows = (items) => items.map((item,i)=>
-      '<fieldset lang="fr" data-correct="'+item.answer+'"><legend>'+item.label+'</legend><div class="options">'+
-      item.options.map((label,j)=>'<label><input type="radio" name="question-'+i+'" value="'+j+'">'+label+'</label>').join("")+'</div></fieldset>'
-    ).join("");
     const footer = '<div id="feedback" class="feedback" role="status" aria-live="polite"></div>';
     function showFeedback(message,error=false){
       const target = document.getElementById("feedback");
@@ -153,82 +174,59 @@
         mission.append(link);
       }
     }
+    function normalizeFrench(value){
+      return value.trim().toLowerCase().replace(/œ/g,"oe").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/\s*'\s*/g,"'");
+    }
     function verify(form,index){
-      const controls = [...form.querySelectorAll("select")];
-      const groups = [...form.querySelectorAll("[data-correct]")];
       let missing = false;
       let wrong = false;
-      for(const field of controls){
-        const answered = field.value !== "";
-        const incorrect = answered && field.value !== field.dataset.answer;
-        missing ||= !answered;
+      for(const field of form.querySelectorAll("[data-answer]")){
+        const value = field.tagName === "SELECT" ? field.value : normalizeFrench(field.value);
+        const answer = field.tagName === "SELECT" ? field.dataset.answer : normalizeFrench(field.dataset.answer);
+        const incorrect = value !== "" && value !== answer;
+        missing ||= value === "";
         wrong ||= incorrect;
         if(incorrect) field.setAttribute("aria-invalid","true");
         else field.removeAttribute("aria-invalid");
       }
-      for(const group of groups){
-        const selected = group.querySelector("input:checked");
-        missing ||= !selected;
-        wrong ||= !!selected && selected.value !== group.dataset.correct;
-      }
       if(missing || wrong){
         document.getElementById("next")?.remove();
-        showFeedback(missing ? "Wähle für jede Zeile eine Antwort." : "Schau noch einmal nach. Mindestens eine Antwort ist falsch.",true);
+        showFeedback(missing ? "Fülle alle Felder aus." : "Schau dir die markierten Antworten noch einmal an.",true);
         return;
       }
+      for(const field of form.querySelectorAll("input[data-answer]")) field.value = field.dataset.answer;
       solved(index);
     }
-    function wordGrid(){
-      const found = new Set();
-      let first = null;
-      mission.insertAdjacentHTML("beforeend",'<p>Finde die sechs Wörter. Tippe bei jedem Wort zuerst auf den ersten und dann auf den letzten Buchstaben. Alle Wörter stehen waagerecht.</p><p><strong>MÈRE · PÈRE · FRÈRE · SŒUR · ONCLE · TANTE</strong></p><div class="grid" role="group" aria-label="Wortgitter"></div>'+footer);
-      const grid = mission.querySelector(".grid");
-      rows.forEach((row,r)=>[...row].forEach((letter,col)=>{
-        const cell = document.createElement("button");
-        cell.type = "button";
-        cell.textContent = letter;
-        cell.dataset.row = r;
-        cell.dataset.col = col;
-        cell.setAttribute("aria-label",letter+", Zeile "+(r+1)+", Spalte "+(col+1));
-        cell.setAttribute("aria-pressed","false");
-        grid.append(cell);
-      }));
-      grid.addEventListener("click",event=>{
-        const cell = event.target.closest("button");
-        if(!cell) return;
-        const row = Number(cell.dataset.row), col = Number(cell.dataset.col);
-        if(found.has(row)){
-          if(found.size<rows.length) showFeedback("Dieses Wort hast du schon gefunden.");
-          return;
-        }
-        if(!first){
-          first = cell;
-          cell.setAttribute("aria-pressed","true");
-          if(found.size<rows.length) showFeedback("Tippe jetzt auf den letzten Buchstaben.");
-          return;
-        }
-        const start = Number(first.dataset.col), fromRow = Number(first.dataset.row);
-        first.setAttribute("aria-pressed","false");
-        first = null;
-        if(fromRow!==row || start!==starts[row] || col!==starts[row]+words[row].length-1){
-          showFeedback("Das ist keines der gesuchten Wörter. Versuch es noch einmal.",true);
-          return;
-        }
-        found.add(row);
-        grid.querySelectorAll('[data-row="'+row+'"]').forEach(button=>{
-          const i = Number(button.dataset.col);
-          button.classList.toggle("found",i>=start && i<=col);
-          button.classList.toggle("extract",i===col+1);
-        });
-        if(found.size===rows.length) solved(2);
-        else showFeedback(found.size+" von "+rows.length+" Wörtern gefunden.");
-      });
+    function personCard([name, answer, options]){
+      const isLeo = name === "Léo";
+      return '<div class="person'+(isLeo?' person-leo':'')+'"><span class="person-avatar" aria-hidden="true">'+name[0]+'</span><strong>'+name+'</strong>'+
+        (answer ? '<label><span class="screen-reader">Familienwort für '+name+'</span><select lang="fr" data-answer="'+options.indexOf(answer)+'">'+optionMarkup(options)+'</select></label>' : '')+'</div>';
     }
-    function logic(){
-      return '<p>Fülle die Tabelle aus. Jede Uhrzeit, jeder Ort und jedes Merkmal kommt nur einmal vor.</p><ol class="tips" lang="fr">'+logicHints.map(h=>'<li>'+h+'</li>').join("")+'</ol><div class="logic-grid">'+
-      relatives.map(([name,answers],person)=>'<fieldset><legend>'+name+'</legend>'+categories.map(([label,options],i)=>
-        '<label>'+label+'<select name="person-'+person+'-'+i+'" data-answer="'+answers[i]+'">'+optionMarkup(options)+'</select></label>'
-      ).join("")+'</fieldset>').join("")+'</div>'+radioRows([{label:"Qui est sur la terrasse ?",options:relatives.map(([name])=>name),answer:3}]);
+    function familyTree({title,note,adults,children,couple,familyOf}){
+      return '<section class="tree"><h3>'+title+'</h3>'+(note?'<p>'+note+'</p>':'')+
+        '<div class="tree-row">'+adults.map(personCard).join("")+'</div><div class="tree-stem" aria-hidden="true"></div>'+
+        '<div class="tree-row tree-children" style="--children:'+children.length+'">'+children.map(personCard).join("")+'</div>'+
+        (familyOf?'<p>'+familyOf+'</p>':'')+(couple?'<div class="tree-row">'+couple.map(personCard).join("")+'</div>':'')+'</section>';
+    }
+    function visualVocabulary(trees,extra=""){
+      return '<p>Schau auf den Stammbaum. Wähle unter jeder Person das passende Familienwort.</p>'+trees.map(familyTree).join("")+extra;
+    }
+    function groupCards(){
+      return '<section class="tree"><h3>Eine Gruppe, ein Familienwort</h3>'+groups.map(([names,perspective,answer,options])=>
+        '<div class="family-group"><div class="tree-row">'+names.map(name=>personCard([name])).join("")+'</div><label class="row">'+perspective+
+        '<select lang="fr" data-answer="'+options.indexOf(answer)+'">'+optionMarkup(options)+'</select></label></div>'
+      ).join("")+'</section>';
+    }
+    function wordScramble(){
+      return '<p>Bringe die Buchstaben in die richtige Reihenfolge. Schreib das ganze Wort mit dem Begleiter. Beispiel: <span lang="fr">RÈPE + le → le père</span>.</p>'+
+        '<div class="rows">'+scrambled.map(([letters,prefix,answer])=>'<label class="row"><span lang="fr"><strong class="scrambled">'+letters+'</strong> <span class="prefix">+ '+prefix+'</span></span><input lang="fr" type="text" data-answer="'+answer+'" placeholder="Antwort" autocomplete="off" spellcheck="false" aria-label="Wort aus '+letters+' mit '+prefix+'"></label>').join("")+'</div>';
+    }
+    function simpleLogic(){
+      const hints = ["Der Vater sitzt direkt rechts neben der Mutter.","Die Schwester sitzt ganz rechts.","Die Oma sitzt zwischen dem Vater und der Schwester."];
+      return '<p>Vier Personen sitzen nebeneinander. Lies die drei Hinweise und wähle für jeden Platz eine Person.</p>'+
+        '<ul class="tips">'+hints.map(hint=>'<li>'+hint+'</li>').join("")+'</ul>'+
+        '<div class="seats">'+seatWords.map((_,i)=>'<label class="seat"><strong>Platz '+String.fromCharCode(65+i)+'</strong><select lang="fr" data-answer="'+i+'">'+optionMarkup(seatWords)+'</select></label>').join("")+'</div>';
     }
     function final(){
       mission.innerHTML = '<h2>Wer hat das Geschenk versteckt?</h2><p>Welche Nummer bleibt nach den sechs Aufgaben übrig?</p><div class="numbers" role="group" aria-label="Nummern der Personen"></div>'+footer;
@@ -253,14 +251,13 @@
       drawNav(index);
       if(index===6){ final(); return; }
       mission.innerHTML = '<p class="kicker">Aufgabe '+(index+1)+' / 6</p><h2 lang="fr">'+titles[index]+'</h2>';
-      if(index===2){ wordGrid(); return; }
       const forms = [
+        ()=>visualVocabulary(treeBasics),
+        ()=>visualVocabulary(treeMore,groupCards()),
         ()=>'<p>Wähle zu jedem Wort den passenden Artikel le, la oder l’.</p>'+selectRows(article),
-        ()=>'<p>Wähle für jede Lücke das passende Wort.</p>'+selectRows(possessive),
-        null,
-        ()=>'<p>Lies das Rätsel und wähle eine Antwort.</p><p lang="fr">« Je suis le père de la mère de Léo. Qui suis-je ? »</p>'+radioRows(riddles),
-        ()=>'<p>Lies den Dialog und beantworte die drei Fragen.</p><p lang="fr"><strong>Léo</strong> « Tu as un frère ? »<br><strong>Mila</strong> « Oui, il s’appelle Tom. Il est assis par terre. Il porte un haut bleu. »</p>'+radioRows(dialogue),
-        logic
+        ()=>'<p>Wähle für jede Lücke mon, ma oder mes.</p>'+selectRows(possessive),
+        wordScramble,
+        simpleLogic
       ];
       mission.insertAdjacentHTML("beforeend",'<form>'+forms[index]()+'<button type="submit">Prüfen</button></form>'+footer);
       const form = mission.querySelector("form");
