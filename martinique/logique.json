@@ -1,0 +1,289 @@
+{
+  "title": "Quatre carnets d’observation",
+  "intro": "Chaque personne a observé depuis un lieu différent, à une heure différente, avec un objet différent.",
+  "people": [
+    {
+      "id": "ines",
+      "label": "Inès",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 0,
+        "row": 0
+      }
+    },
+    {
+      "id": "paul",
+      "label": "Paul",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 1,
+        "row": 0
+      }
+    },
+    {
+      "id": "nora",
+      "label": "Nora",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 0,
+        "row": 1
+      }
+    },
+    {
+      "id": "sami",
+      "label": "Sami",
+      "portrait": {
+        "file": "media/voyageurs.webp",
+        "col": 1,
+        "row": 1
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "lieu",
+      "label": "Lieu",
+      "icon": "pin",
+      "verb": "a visité",
+      "negativeVerb": "n’a visité",
+      "values": [
+        {
+          "id": "plage",
+          "label": "La plage",
+          "complement": "la plage",
+          "subject": "La personne qui a visité la plage"
+        },
+        {
+          "id": "ponton",
+          "label": "Le ponton",
+          "complement": "le ponton",
+          "subject": "La personne qui a visité le ponton"
+        },
+        {
+          "id": "jardin",
+          "label": "Le jardin",
+          "complement": "le jardin",
+          "subject": "La personne qui a visité le jardin"
+        },
+        {
+          "id": "port",
+          "label": "Le port",
+          "complement": "le port",
+          "subject": "La personne qui a visité le port"
+        }
+      ]
+    },
+    {
+      "id": "heure",
+      "label": "Heure",
+      "icon": "clock",
+      "verb": "a commencé",
+      "orderVerb": "a commencé",
+      "values": [
+        {
+          "id": "huit",
+          "label": "8 h",
+          "subject": "la personne de 8 h",
+          "complement": "à 8 h",
+          "order": 8
+        },
+        {
+          "id": "neuf",
+          "label": "9 h",
+          "subject": "la personne de 9 h",
+          "complement": "à 9 h",
+          "order": 9
+        },
+        {
+          "id": "dix",
+          "label": "10 h",
+          "subject": "la personne de 10 h",
+          "complement": "à 10 h",
+          "order": 10
+        },
+        {
+          "id": "onze",
+          "label": "11 h",
+          "subject": "la personne de 11 h",
+          "complement": "à 11 h",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": "objet",
+      "label": "Objet",
+      "icon": "bag",
+      "verb": "a pris",
+      "negativeVerb": "n’a pris",
+      "values": [
+        {
+          "id": "carnet",
+          "label": "Le carnet",
+          "complement": "le carnet",
+          "subject": "La personne qui a pris le carnet"
+        },
+        {
+          "id": "jumelles",
+          "label": "Les jumelles",
+          "complement": "les jumelles",
+          "subject": "La personne qui a pris les jumelles"
+        },
+        {
+          "id": "appareil",
+          "label": "L’appareil photo",
+          "complement": "l’appareil photo",
+          "subject": "La personne qui a pris l’appareil photo"
+        },
+        {
+          "id": "carte",
+          "label": "La carte",
+          "complement": "la carte",
+          "subject": "La personne qui a pris la carte"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "type": "first",
+      "left": [
+        "person",
+        "nora"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "port"
+      ],
+      "right": [
+        "heure",
+        "neuf"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "ines"
+      ],
+      "right": [
+        "lieu",
+        "port"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "port"
+      ],
+      "right": [
+        "objet",
+        "carte"
+      ]
+    },
+    {
+      "type": "offset",
+      "left": [
+        "person",
+        "sami"
+      ],
+      "right": [
+        "person",
+        "ines"
+      ],
+      "category": "heure",
+      "hours": 1
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "jardin"
+      ],
+      "right": [
+        "heure",
+        "dix"
+      ]
+    },
+    {
+      "type": "after",
+      "left": [
+        "person",
+        "paul"
+      ],
+      "right": [
+        "person",
+        "sami"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "jardin"
+      ],
+      "right": [
+        "objet",
+        "carnet"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "nora"
+      ],
+      "right": [
+        "lieu",
+        "ponton"
+      ]
+    },
+    {
+      "type": "different",
+      "left": [
+        "objet",
+        "jumelles"
+      ],
+      "right": [
+        [
+          "lieu",
+          "plage"
+        ],
+        [
+          "lieu",
+          "port"
+        ]
+      ]
+    }
+  ],
+  "tip": "Commence par le port et par la première personne.",
+  "success": "Bravo ! Tu as reconstitué les observations.",
+  "solution": {
+    "ines": {
+      "lieu": "port",
+      "heure": "neuf",
+      "objet": "carte"
+    },
+    "paul": {
+      "lieu": "plage",
+      "heure": "onze",
+      "objet": "appareil"
+    },
+    "nora": {
+      "lieu": "ponton",
+      "heure": "huit",
+      "objet": "jumelles"
+    },
+    "sami": {
+      "lieu": "jardin",
+      "heure": "dix",
+      "objet": "carnet"
+    }
+  }
+}
