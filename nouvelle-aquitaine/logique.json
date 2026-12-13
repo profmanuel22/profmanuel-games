@@ -1,0 +1,301 @@
+{
+  "title": "Les quatre carnets de Périgueux",
+  "intro": "Quatre personnes ont visité des lieux. Chacune a visité un lieu différent, à une heure différente, avec un objet différent.",
+  "people": [
+    {
+      "id": "a",
+      "label": "Lina",
+      "portrait": {
+        "file": "../leo-regions/media/voyageurs.webp",
+        "col": 0,
+        "row": 0
+      }
+    },
+    {
+      "id": "b",
+      "label": "Samir",
+      "portrait": {
+        "file": "../leo-regions/media/voyageurs.webp",
+        "col": 1,
+        "row": 0
+      }
+    },
+    {
+      "id": "c",
+      "label": "Maya",
+      "portrait": {
+        "file": "../leo-regions/media/voyageurs.webp",
+        "col": 0,
+        "row": 1
+      }
+    },
+    {
+      "id": "d",
+      "label": "Yanis",
+      "portrait": {
+        "file": "../leo-regions/media/voyageurs.webp",
+        "col": 1,
+        "row": 1
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "lieu",
+      "label": "Lieu",
+      "icon": "pin",
+      "verb": "a visité",
+      "negativeVerb": "n’a visité",
+      "values": [
+        {
+          "id": "p1",
+          "label": "le jardin",
+          "subject": "La personne qui a visité le jardin",
+          "complement": "le jardin"
+        },
+        {
+          "id": "p2",
+          "label": "le pont",
+          "subject": "La personne qui a visité le pont",
+          "complement": "le pont"
+        },
+        {
+          "id": "p3",
+          "label": "le musée",
+          "subject": "La personne qui a visité le musée",
+          "complement": "le musée"
+        },
+        {
+          "id": "p4",
+          "label": "la place",
+          "subject": "La personne qui a visité la place",
+          "complement": "la place"
+        }
+      ]
+    },
+    {
+      "id": "heure",
+      "label": "Heure",
+      "icon": "clock",
+      "verb": "a commencé sa visite",
+      "orderVerb": "a commencé sa visite",
+      "values": [
+        {
+          "id": "h1",
+          "label": "10 h 30",
+          "subject": "la personne de 10 h 30",
+          "complement": "à 10 h 30",
+          "order": 10
+        },
+        {
+          "id": "h2",
+          "label": "11 h 30",
+          "subject": "la personne de 11 h 30",
+          "complement": "à 11 h 30",
+          "order": 11
+        },
+        {
+          "id": "h3",
+          "label": "12 h 30",
+          "subject": "la personne de 12 h 30",
+          "complement": "à 12 h 30",
+          "order": 12
+        },
+        {
+          "id": "h4",
+          "label": "13 h 30",
+          "subject": "la personne de 13 h 30",
+          "complement": "à 13 h 30",
+          "order": 13
+        }
+      ]
+    },
+    {
+      "id": "objet",
+      "label": "Objet",
+      "icon": "bag",
+      "verb": "a pris",
+      "negativeVerb": "n’a pris",
+      "values": [
+        {
+          "id": "t1",
+          "label": "les jumelles",
+          "subject": "La personne qui a pris les jumelles",
+          "complement": "les jumelles"
+        },
+        {
+          "id": "t2",
+          "label": "la carte postale",
+          "subject": "La personne qui a pris la carte postale",
+          "complement": "la carte postale"
+        },
+        {
+          "id": "t3",
+          "label": "le billet",
+          "subject": "La personne qui a pris le billet",
+          "complement": "le billet"
+        },
+        {
+          "id": "t4",
+          "label": "le plan",
+          "subject": "La personne qui a pris le plan",
+          "complement": "le plan"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "p3"
+      ],
+      "right": [
+        "objet",
+        "t3"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "p4"
+      ],
+      "right": [
+        "heure",
+        "h3"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "d"
+      ],
+      "right": [
+        "lieu",
+        "p2"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "person",
+        "a"
+      ],
+      "right": [
+        "lieu",
+        "p3"
+      ]
+    },
+    {
+      "type": "different",
+      "left": [
+        "objet",
+        "t1"
+      ],
+      "right": [
+        [
+          "lieu",
+          "p2"
+        ],
+        [
+          "lieu",
+          "p3"
+        ]
+      ]
+    },
+    {
+      "type": "after",
+      "left": [
+        "person",
+        "b"
+      ],
+      "right": [
+        "person",
+        "c"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "offset",
+      "left": [
+        "person",
+        "c"
+      ],
+      "right": [
+        "person",
+        "a"
+      ],
+      "category": "heure",
+      "hours": 1
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "p3"
+      ],
+      "right": [
+        "heure",
+        "h2"
+      ]
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "p2"
+      ],
+      "right": [
+        "objet",
+        "t4"
+      ]
+    },
+    {
+      "type": "first",
+      "left": [
+        "person",
+        "d"
+      ],
+      "category": "heure"
+    },
+    {
+      "type": "same",
+      "left": [
+        "lieu",
+        "p4"
+      ],
+      "right": [
+        "objet",
+        "t2"
+      ]
+    }
+  ],
+  "tip": "Commence par le lieu et l’heure indiqués ensemble, puis cherche la première personne.",
+  "gpsDigit": "7",
+  "success": "Bravo ! Le tableau est complet.",
+  "solution": {
+    "a": {
+      "lieu": "p3",
+      "heure": "h2",
+      "objet": "t3"
+    },
+    "b": {
+      "lieu": "p1",
+      "heure": "h4",
+      "objet": "t1"
+    },
+    "c": {
+      "lieu": "p4",
+      "heure": "h3",
+      "objet": "t2"
+    },
+    "d": {
+      "lieu": "p2",
+      "heure": "h1",
+      "objet": "t4"
+    }
+  }
+}
