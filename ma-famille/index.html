@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#365c61">
-  <title>Le cadeau disparu · Les aventures de Léo</title>
+  <title>Léo cherche son cadeau · Les aventures de Léo</title>
   <style>
     :root{color-scheme:light;--green:#365c61;--dark:#203b3d;--ink:#283733;--paper:#fbf8ef;--border:#b8c5ba;--light:#e8f0ea;--gold:#e5cd99;--error:#912d23}
     *,*::before,*::after{box-sizing:border-box}
@@ -59,30 +59,30 @@
   <header>PROF MANUEL · LES AVENTURES DE LÉO</header>
   <main>
     <p class="kicker">Ma famille · Escape game</p>
-    <h1>Le cadeau disparu</h1>
-    <p>Garde la photo de famille de ta fiche sous les yeux. Après chaque mission, barre le numéro de la personne décrite.</p>
-    <nav id="nav" class="station-nav" aria-label="Missions"></nav>
+    <h1 lang="fr">Léo cherche son cadeau</h1>
+    <p>Schau auf das Familienbild. Löse die sechs Aufgaben. Nach jeder Aufgabe bekommst du einen Hinweis. Streiche die passende Nummer auf dem Blatt.</p>
+    <nav id="nav" class="station-nav" aria-label="Aufgaben"></nav>
     <div id="mission" class="panel"></div>
-    <noscript>Active JavaScript pour faire les missions.</noscript>
+    <noscript>Aktiviere JavaScript, um die Aufgaben zu öffnen.</noscript>
   </main>
   <footer>© Prof Manuel</footer>
   <script>
     "use strict";
     const titles = ["Le, la ou l’ ?", "Moi, mon, ma ou mes ?", "Les mots cachés", "Qui suis-je ?", "Une petite conversation", "Quatre personnes, neuf indices"];
     const clues = [
-      "RAYÉES. Cherche les manches à rayures rouges sur la photo.",
-      "JAUNE. Cherche la personne qui porte un haut jaune.",
-      "SOMBRE. Cherche la personne qui a une barbe sombre.",
-      "Le grand-père. Cherche la personne qui a une barbe blanche.",
-      "Tom est le frère de Mila. Cherche le garçon assis par terre qui porte un haut bleu.",
-      "Sur la terrasse, c’est la grand-mère. Sur la photo, elle porte des lunettes rondes."
+      "RAYÉES. Wer trägt rote Streifen an den Ärmeln?",
+      "JAUNE. Wer trägt ein gelbes Oberteil?",
+      "SOMBRE. Wer hat einen dunklen Bart?",
+      "Le grand-père. Wer hat einen weißen Bart?",
+      "Tom ist Milas Bruder. Er sitzt auf dem Boden und trägt ein blaues Oberteil.",
+      "Die Oma war auf der Terrasse. Auf dem Bild trägt sie eine runde Brille."
     ];
     const article = [
       ["frère",["R","B","S"],0],["sœur",["P","A","V"],1],["oncle",["M","N","Y"],2],
       ["tante",["K","É","I"],1],["père",["E","T","J"],0],["mère",["Q","S","O"],1]
     ].map(([label,letters,answer]) => ({label, options:["le","la","l’"].map((item,i)=>item+" ("+letters[i]+")"),answer}));
     const possessive = [
-      {label:"____, c’est Léo !",options:["Moi (J)","Mon (R)","Ma (C)"],answer:0},
+      {label:"____, j’adore les anniversaires !",options:["Moi (J)","Mon (R)","Ma (C)"],answer:0},
       {label:"Je vous présente ____ mère.",options:["mon (I)","ma (A)","mes (P)"],answer:1},
       {label:"Voici ____ père.",options:["mon (U)","ma (RO)","mes (LU)"],answer:0},
       {label:"Et voilà ____ grands-parents !",options:["mon (VE)","ma (IN)","mes (NE)"],answer:2}
@@ -121,12 +121,12 @@
       const prior = JSON.parse(localStorage.getItem(storageKey) || "[]");
       if (Array.isArray(prior)) completed = new Set(prior.filter(i=>Number.isInteger(i)&&i>=0&&i<6));
     } catch { /* The individual stations still work without browser storage. */ }
-    const optionMarkup = (options) => '<option value="">Choisis…</option>'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join("");
+    const optionMarkup = (options) => '<option value="">Bitte wählen</option>'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join("");
     const selectRows = (items) => '<div class="rows">'+items.map((item,i)=>
-      '<label class="row"><span>'+item.label+'</span><select data-answer="'+item.answer+'" name="item-'+i+'">'+optionMarkup(item.options)+'</select></label>'
+      '<label class="row"><span lang="fr">'+item.label+'</span><select data-answer="'+item.answer+'" name="item-'+i+'">'+optionMarkup(item.options)+'</select></label>'
     ).join("")+'</div>';
     const radioRows = (items) => items.map((item,i)=>
-      '<fieldset data-correct="'+item.answer+'"><legend>'+item.label+'</legend><div class="options">'+
+      '<fieldset lang="fr" data-correct="'+item.answer+'"><legend>'+item.label+'</legend><div class="options">'+
       item.options.map((label,j)=>'<label><input type="radio" name="question-'+i+'" value="'+j+'">'+label+'</label>').join("")+'</div></fieldset>'
     ).join("");
     const footer = '<div id="feedback" class="feedback" role="status" aria-live="polite"></div>';
@@ -136,20 +136,20 @@
       target.classList.toggle("error",error);
     }
     function drawNav(current){
-      nav.innerHTML = titles.map((title,i)=>'<a href="#mission-'+(i+1)+'" aria-label="Mission '+(i+1)+' · '+title+(completed.has(i)?' · réussie':'')+'"'+(i===current?' aria-current="page"':'')+(completed.has(i)?' class="done"':'')+'>'+(i+1)+'</a>').join("")+'<a href="#finale"'+(current===6?' aria-current="page"':'')+'>Finale</a>';
+      nav.innerHTML = titles.map((title,i)=>'<a href="#mission-'+(i+1)+'" aria-label="Aufgabe '+(i+1)+' · '+title+(completed.has(i)?' · gelöst':'')+'"'+(i===current?' aria-current="page"':'')+(completed.has(i)?' class="done"':'')+'>'+(i+1)+'</a>').join("")+'<a href="#finale"'+(current===6?' aria-current="page"':'')+'>Finale</a>';
     }
     function solved(index){
       completed.add(index);
       try { localStorage.setItem(storageKey,JSON.stringify([...completed])); } catch {}
       drawNav(index);
-      showFeedback("Indice • "+clues[index]+" Barre son numéro sur la fiche.");
+      showFeedback("Hinweis · "+clues[index]+" Streiche die Nummer auf dem Blatt.");
       let link = document.getElementById("next");
       if(!link){
         link = document.createElement("a");
         link.id = "next";
         link.className = "next";
         link.href = index===5 ? "#finale" : "#mission-"+(index+2);
-        link.textContent = index===5 ? "Aller à la finale" : "Mission suivante";
+        link.textContent = index===5 ? "Zum Finale" : "Nächste Aufgabe";
         mission.append(link);
       }
     }
@@ -173,7 +173,7 @@
       }
       if(missing || wrong){
         document.getElementById("next")?.remove();
-        showFeedback(missing ? "Complète toutes les réponses." : "Il reste une erreur. Relis et réessaie.",true);
+        showFeedback(missing ? "Wähle für jede Zeile eine Antwort." : "Schau noch einmal nach. Mindestens eine Antwort ist falsch.",true);
         return;
       }
       solved(index);
@@ -181,7 +181,7 @@
     function wordGrid(){
       const found = new Set();
       let first = null;
-      mission.insertAdjacentHTML("beforeend",'<p>Trouve les six mots de gauche à droite. Choisis leur première puis leur dernière lettre.</p><p><strong>MÈRE · PÈRE · FRÈRE · SŒUR · ONCLE · TANTE</strong></p><div class="grid" role="group" aria-label="Grille de mots"></div>'+footer);
+      mission.insertAdjacentHTML("beforeend",'<p>Finde die sechs Wörter. Tippe bei jedem Wort zuerst auf den ersten und dann auf den letzten Buchstaben. Alle Wörter stehen waagerecht.</p><p><strong>MÈRE · PÈRE · FRÈRE · SŒUR · ONCLE · TANTE</strong></p><div class="grid" role="group" aria-label="Wortgitter"></div>'+footer);
       const grid = mission.querySelector(".grid");
       rows.forEach((row,r)=>[...row].forEach((letter,col)=>{
         const cell = document.createElement("button");
@@ -189,7 +189,7 @@
         cell.textContent = letter;
         cell.dataset.row = r;
         cell.dataset.col = col;
-        cell.setAttribute("aria-label",letter+", ligne "+(r+1)+", colonne "+(col+1));
+        cell.setAttribute("aria-label",letter+", Zeile "+(r+1)+", Spalte "+(col+1));
         cell.setAttribute("aria-pressed","false");
         grid.append(cell);
       }));
@@ -198,20 +198,20 @@
         if(!cell) return;
         const row = Number(cell.dataset.row), col = Number(cell.dataset.col);
         if(found.has(row)){
-          if(found.size<rows.length) showFeedback("Ce mot est déjà trouvé.");
+          if(found.size<rows.length) showFeedback("Dieses Wort hast du schon gefunden.");
           return;
         }
         if(!first){
           first = cell;
           cell.setAttribute("aria-pressed","true");
-          if(found.size<rows.length) showFeedback("Choisis maintenant la dernière lettre du mot.");
+          if(found.size<rows.length) showFeedback("Tippe jetzt auf den letzten Buchstaben.");
           return;
         }
         const start = Number(first.dataset.col), fromRow = Number(first.dataset.row);
         first.setAttribute("aria-pressed","false");
         first = null;
         if(fromRow!==row || start!==starts[row] || col!==starts[row]+words[row].length-1){
-          showFeedback("Ce mot ne correspond pas à la liste. Réessaie.",true);
+          showFeedback("Das ist keines der gesuchten Wörter. Versuch es noch einmal.",true);
           return;
         }
         found.add(row);
@@ -221,27 +221,27 @@
           button.classList.toggle("extract",i===col+1);
         });
         if(found.size===rows.length) solved(2);
-        else showFeedback(found.size+" mot"+(found.size>1?"s":"")+" sur "+rows.length+".");
+        else showFeedback(found.size+" von "+rows.length+" Wörtern gefunden.");
       });
     }
     function logic(){
-      return '<p>Chaque heure, chaque lieu et chaque détail apparaît une seule fois.</p><ol class="tips">'+logicHints.map(h=>'<li>'+h+'</li>').join("")+'</ol><div class="logic-grid">'+
+      return '<p>Fülle die Tabelle aus. Jede Uhrzeit, jeder Ort und jedes Merkmal kommt nur einmal vor.</p><ol class="tips" lang="fr">'+logicHints.map(h=>'<li>'+h+'</li>').join("")+'</ol><div class="logic-grid">'+
       relatives.map(([name,answers],person)=>'<fieldset><legend>'+name+'</legend>'+categories.map(([label,options],i)=>
         '<label>'+label+'<select name="person-'+person+'-'+i+'" data-answer="'+answers[i]+'">'+optionMarkup(options)+'</select></label>'
       ).join("")+'</fieldset>').join("")+'</div>'+radioRows([{label:"Qui est sur la terrasse ?",options:relatives.map(([name])=>name),answer:3}]);
     }
     function final(){
-      mission.innerHTML = '<h2>Qui a caché le cadeau ?</h2><p>Après les six missions, choisis le seul numéro qui reste sur ta fiche.</p><div class="numbers" role="group" aria-label="Numéros des personnes"></div>'+footer;
+      mission.innerHTML = '<h2>Wer hat das Geschenk versteckt?</h2><p>Welche Nummer bleibt nach den sechs Aufgaben übrig?</p><div class="numbers" role="group" aria-label="Nummern der Personen"></div>'+footer;
       const numbers = mission.querySelector(".numbers");
       for(let number=1;number<=7;number++){
         const button = document.createElement("button");
         button.className = "secondary";
         button.type = "button";
         button.textContent = number;
-        button.setAttribute("aria-label","Personne numéro "+number);
+        button.setAttribute("aria-label","Person Nummer "+number);
         button.addEventListener("click",()=>{
           const answer = number===7;
-          showFeedback(answer ? "Bravo ! C’est le père de Léo. Il a caché le cadeau derrière la porte du jardin." : "Ce numéro correspond à une personne à barrer. Reprends tes six indices.",!answer);
+          showFeedback(answer ? "Richtig! Léos Vater hat das Geschenk hinter dem Gartentor versteckt." : "Diese Nummer kannst du streichen. Prüfe deine sechs Hinweise.",!answer);
         });
         numbers.append(button);
       }
@@ -252,17 +252,17 @@
       const index = hash==="#finale" ? 6 : match ? Number(match[1])-1 : 0;
       drawNav(index);
       if(index===6){ final(); return; }
-      mission.innerHTML = '<p class="kicker">Mission '+(index+1)+' / 6</p><h2>'+titles[index]+'</h2>';
+      mission.innerHTML = '<p class="kicker">Aufgabe '+(index+1)+' / 6</p><h2 lang="fr">'+titles[index]+'</h2>';
       if(index===2){ wordGrid(); return; }
       const forms = [
-        ()=>'<p>Choisis le bon article. Copie les lettres correspondantes de haut en bas.</p>'+selectRows(article),
-        ()=>'<p>Complète les phrases. Assemble les morceaux entre parenthèses.</p>'+selectRows(possessive),
+        ()=>'<p>Wähle zu jedem Wort den passenden Artikel le, la oder l’.</p>'+selectRows(article),
+        ()=>'<p>Wähle für jede Lücke das passende Wort.</p>'+selectRows(possessive),
         null,
-        ()=>'<p>« Je suis le père de la mère de Léo. Qui suis-je ? »</p>'+radioRows(riddles),
-        ()=>'<p><strong>Léo</strong> « Tu as un frère ? »<br><strong>Mila</strong> « Oui, il s’appelle Tom. Il est assis par terre. Il porte un haut bleu. »</p>'+radioRows(dialogue),
+        ()=>'<p>Lies das Rätsel und wähle eine Antwort.</p><p lang="fr">« Je suis le père de la mère de Léo. Qui suis-je ? »</p>'+radioRows(riddles),
+        ()=>'<p>Lies den Dialog und beantworte die drei Fragen.</p><p lang="fr"><strong>Léo</strong> « Tu as un frère ? »<br><strong>Mila</strong> « Oui, il s’appelle Tom. Il est assis par terre. Il porte un haut bleu. »</p>'+radioRows(dialogue),
         logic
       ];
-      mission.insertAdjacentHTML("beforeend",'<form>'+forms[index]()+'<button type="submit">Vérifier</button></form>'+footer);
+      mission.insertAdjacentHTML("beforeend",'<form>'+forms[index]()+'<button type="submit">Prüfen</button></form>'+footer);
       const form = mission.querySelector("form");
       form.addEventListener("submit",event=>{ event.preventDefault(); verify(form,index); });
       form.addEventListener("change",event=>{
