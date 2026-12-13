@@ -45,7 +45,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "On va prendre le train. Je vais préparer mon sac. Tu vas monter au sommet. Nous allons regarder les nuages."
@@ -118,6 +117,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Riom",
     "digit": "7",
@@ -252,7 +253,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Le futur proche",
     "text": [
       "Tu vas monter au sommet. Nous allons regarder les nuages. Ils vont suivre un sentier."
@@ -304,6 +304,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Vienne",
     "digit": "9",
@@ -311,7 +313,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -330,6 +331,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Chambéry",
     "digit": "6",
@@ -337,7 +340,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "Ils vont suivre un sentier. Elle va visiter les théâtres. Vous allez marcher autour du lac. On va prendre une photo du paysage."
@@ -377,6 +379,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Grenoble",
     "digit": "4",
@@ -384,7 +388,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -395,6 +398,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Valence",
     "digit": "4",
@@ -402,7 +407,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/auvergne-rhone-alpes-cover.webp",
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
     "title": "Le programme de Maya",
     "text": [
       "Nous allons partir tôt. Au pied de la montagne, nous allons prendre un train. Il va monter lentement sur un rail spécial. Il n’y a pas de lac au sommet, mais nous allons voir des anciens volcans autour de nous. Enfin, nous allons faire une photo du paysage avant de reprendre le train."
@@ -433,6 +438,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Issoire",
     "digit": "7",
@@ -440,7 +446,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -521,13 +526,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Le Puy-en-Velay",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -572,13 +578,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Moulins",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -609,6 +616,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/auvergne-rhone-alpes-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Aix-les-Bains",
     "gloss": []

@@ -49,7 +49,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Je lis le nombre à voix haute. La flèche mesure cent quarante-deux mètres. Le musée reçoit trois cents personnes. J’ai payé quatre-vingts euros."
@@ -122,6 +121,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Metz",
     "digit": "5",
@@ -274,7 +275,6 @@ export const missions = [
   },
   {
     "label": "Zahlen · Formen",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Les nombres jusqu’à 1 000",
     "text": [
       "Le musée reçoit trois cents personnes. J’ai payé quatre-vingts euros. Le train parcourt cent vingt kilomètres."
@@ -338,6 +338,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Épinal",
     "digit": "7",
@@ -345,7 +347,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -364,6 +365,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Troyes",
     "digit": "5",
@@ -371,7 +374,6 @@ export const missions = [
   },
   {
     "label": "Zahlen im Alltag",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Lis les nombres dans leur contexte",
     "text": [
       "Le train parcourt cent vingt kilomètres. Le total est de mille. Je note le prix dans mon carnet. Je compare les deux nombres."
@@ -449,6 +451,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Mulhouse",
     "digit": "0",
@@ -456,7 +460,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -467,6 +470,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Verdun",
     "digit": "8",
@@ -474,7 +479,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/grand-est-cover.webp",
+    "art": "../leo-regions/media/grand-est-stations.webp",
     "title": "La note de l’architecte",
     "text": [
       "La note décrit trois dessins. Le premier montre un canal et deux maisons. Le deuxième montre une statue qui sourit. Le troisième montre une grande église de grès. Le carnet indique que sa flèche mesure environ cent quarante-deux mètres. À l’intérieur, une horloge montre le temps et le mouvement des astres. C’est le troisième dessin que Léo doit placer sur la carte."
@@ -505,6 +510,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Sélestat",
     "digit": "0",
@@ -525,7 +531,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -617,13 +622,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Sedan",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -668,13 +674,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Obernai",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -705,6 +712,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/grand-est-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Saverne",
     "gloss": []

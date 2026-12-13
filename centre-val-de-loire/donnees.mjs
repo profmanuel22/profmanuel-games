@@ -45,7 +45,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Je vois un escalier large. La galerie est longue. Il y a deux tours rondes. Les murs sont blancs."
@@ -118,6 +117,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Tours",
     "digit": "6",
@@ -251,7 +252,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "L’accord des adjectifs",
     "text": [
       "Il y a deux tours rondes. Les murs sont blancs. La porte est petite."
@@ -303,6 +303,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Orléans",
     "digit": "5",
@@ -310,7 +312,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -329,6 +330,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Amboise",
     "digit": "1",
@@ -336,7 +339,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "La porte est petite. Nous regardons les vitraux colorés. Les salles sont froides. Je monte sans croiser mon ami."
@@ -376,6 +378,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Chartres",
     "digit": "7",
@@ -383,7 +387,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -394,6 +397,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Vendôme",
     "digit": "1",
@@ -401,7 +406,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/centre-val-de-loire-cover.webp",
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
     "title": "Le dessin oublié",
     "text": [
       "J’ai ouvert une petite porte blanche. Derrière, j’ai vu un escalier au milieu d’une salle très haute. Avec Inès, nous avons pris deux chemins différents qui tournent autour du même axe. Je l’ai entendue rire, mais je ne l’ai pas croisée. En haut, nous avons regardé les tours et le grand parc."
@@ -432,6 +437,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Cheverny",
     "digit": "5",
@@ -444,7 +450,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -518,13 +523,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Loches",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -569,13 +575,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Châteauroux",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -606,6 +613,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/centre-val-de-loire-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Chinon",
     "gloss": []

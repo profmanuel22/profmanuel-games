@@ -49,7 +49,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Je prends du pain. On ajoute de la moutarde. Elle boit de l’eau. Ils achètent des pommes."
@@ -122,6 +121,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Chalon-sur-Saône",
     "digit": "0",
@@ -256,7 +257,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Les articles partitifs",
     "text": [
       "Elle boit de l’eau. Ils achètent des pommes. Je ne prends pas de sel."
@@ -308,6 +308,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Dole",
     "digit": "8",
@@ -315,7 +317,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -334,6 +335,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Nuits-Saint-Georges",
     "digit": "3",
@@ -341,7 +344,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "Je ne prends pas de sel. On met un peu de farine. Il demande un morceau de fromage. Le toit a des tuiles colorées."
@@ -381,6 +383,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Mâcon",
     "digit": "7",
@@ -388,7 +392,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -399,6 +402,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Auxerre",
     "digit": "6",
@@ -406,7 +411,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/bourgogne-franche-comte-cover.webp",
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
     "title": "Le dessin sur la liste",
     "text": [
       "Noémie a acheté du pain et de la moutarde au marché. Puis elle a traversé une cour. Au-dessus d’elle, des tuiles rouges, vertes et jaunes formaient des motifs. Elle a lu sur un panneau que le bâtiment accueillait des malades autrefois. Elle a dessiné le toit sur sa liste pour retrouver la cour plus tard."
@@ -437,6 +442,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Nolay",
     "digit": "3",
@@ -449,7 +455,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -530,13 +535,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Nevers",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -581,13 +587,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Pontarlier",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -618,6 +625,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/bourgogne-franche-comte-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Lons-le-Saunier",
     "gloss": []

@@ -49,7 +49,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "D’abord, nous sommes arrivés au port. Puis, j’ai traversé la place. Enfin, elle est revenue au quai. Ils ont pris une photo des tours."
@@ -122,6 +121,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Saintes",
     "digit": "1",
@@ -256,7 +257,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Raconter au passé composé",
     "text": [
       "Enfin, elle est revenue au quai. Ils ont pris une photo des tours. L’eau reflète les façades."
@@ -302,6 +302,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Libourne",
     "digit": "1",
@@ -314,7 +316,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -333,6 +334,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Royan",
     "digit": "5",
@@ -340,7 +343,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "L’eau reflète les façades. Nous avons marché sur le sable. Une chaîne fermait le port. On voit l’entrée du port."
@@ -380,6 +382,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Niort",
     "digit": "3",
@@ -392,7 +396,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -403,6 +406,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Périgueux",
     "digit": "7",
@@ -410,7 +415,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/nouvelle-aquitaine-cover.webp",
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
     "title": "Le carnet remis en ordre",
     "text": [
       "D’abord, je suis arrivée au Vieux Port. À l’entrée, j’ai vu deux tours de pierre de chaque côté de l’eau. Puis j’ai lu un panneau : autrefois, on fermait le passage avec une chaîne. J’ai pris une photo de la tour qui porte le nom de cette chaîne. Enfin, je suis revenue au quai, où les bateaux étaient déjà rentrés."
@@ -441,6 +446,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Marans",
     "digit": "2",
@@ -457,7 +463,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -531,13 +536,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Angoulême",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -582,13 +588,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Poitiers",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -619,6 +626,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/nouvelle-aquitaine-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Limoges",
     "gloss": []

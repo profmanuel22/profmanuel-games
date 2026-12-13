@@ -45,7 +45,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Demain, je regarderai le paysage. Nous verrons le volcan de loin. Tu prendras une photo. Ils suivront le chemin."
@@ -118,6 +117,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Saint-André",
     "digit": "2",
@@ -243,7 +244,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Le futur simple",
     "text": [
       "Tu prendras une photo. Ils suivront le chemin. Vous serez au point de vue."
@@ -295,6 +295,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Saint-Benoît",
     "digit": "6",
@@ -302,7 +304,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -321,6 +322,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Saint-Paul",
     "digit": "8",
@@ -328,7 +331,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "Vous serez au point de vue. On aura une carte. La roche vient d’une coulée de lave. Le point de vue est au bord de l’enclos."
@@ -368,6 +370,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Saint-Pierre",
     "digit": "6",
@@ -375,7 +379,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -386,6 +389,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Le Tampon",
     "digit": "0",
@@ -393,7 +398,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/la-reunion-cover.webp",
+    "art": "../leo-regions/media/la-reunion-stations.webp",
     "title": "La page pour demain",
     "text": [
       "Nous serons au point de vue. Nous regarderons le grand enclos du volcan d’en haut. Nous verrons de la roche sombre et des traces de lave ancienne. Je prendrai mon carnet. Je dessinerai le relief en face de moi. Sur l’ancienne carte, on a noté que le point de vue est sur le bord de l’enclos."
@@ -424,6 +429,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Sainte-Rose",
     "digit": "5",
@@ -436,7 +442,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -517,13 +522,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Saint-Leu",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -568,13 +574,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "L’Étang-Salé",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -605,6 +612,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/la-reunion-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "La Possession",
     "gloss": []

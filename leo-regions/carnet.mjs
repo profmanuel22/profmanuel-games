@@ -1,4 +1,4 @@
-const {chapter, missions, vocabulary, mapsUrl} = await import(new URL("./donnees.mjs",location.href));
+const {chapter, missions, vocabulary, mapsUrl} = await import(new URL("./donnees.mjs?v=2",location.href));
 import {analyzePuzzle} from "../logique/moteur.mjs";
 
 const main = document.querySelector("main");
@@ -215,9 +215,19 @@ function conjugation(parent) {
   });
 }
 
-function photo(parent, art, label) {
+function stationPicture(parent, mission, label) {
+  if (mission.artCell === undefined) {
+    add(parent,"img","",{src:mission.art,alt:label,loading:"lazy",decoding:"async"});
+    return;
+  }
+  const attrs=label?{class:"station-picture",role:"img","aria-label":label}:{class:"station-picture","aria-hidden":"true"};
+  const picture=add(parent,"span","",attrs);
+  picture.style.backgroundImage=`url("${mission.art}")`;
+  picture.style.backgroundPosition=`${(mission.artCell%3)*50}% ${Math.floor(mission.artCell/3)*50}%`;
+}
+function photo(parent, mission, label) {
   const figure=add(parent,"figure","",{class:"landscape"});
-  add(figure,"img","",{src:art,alt:`Illustration aquarelle · ${label}`,decoding:"async"});
+  stationPicture(figure,mission,`Illustration aquarelle · ${label}`);
   add(figure,"figcaption",`${label} · illustration`);
 }
 function hub() {
@@ -226,7 +236,7 @@ function hub() {
   const grid=add(main,"div","",{class:"hub-grid"});
   missions.forEach(mission=>{
     const card=add(grid,"a","",{class:"hub-card",href:missionHref(mission)});
-    add(card,"img","",{src:mission.art,alt:"",loading:"lazy"});
+    stationPicture(card,mission,"");
     add(card,"strong",mission.place);
     add(card,"span",`${remembered(mission.id)?"✓ ":""}${mission.label}`);
   });
@@ -251,9 +261,9 @@ function renderMission(mission) {
   add(main,"p",`${mission.place} · ${mission.label}`,{class:"eyebrow"});
   add(main,"h1",mission.title);
   if (mission.id === 1) {
-    photo(main,mission.art,"Léo "+chapter.area);
+    photo(main,mission,"Léo "+chapter.area);
   } else {
-    photo(main,mission.art,mission.source?mission.place:"Carnet de voyage");
+    photo(main,mission,mission.place);
   }
   const reading=add(main,"article");
   mission.text.forEach(paragraph=>add(reading,"p",paragraph));

@@ -45,7 +45,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Tu vois la porte ? Je la vois. Tu cherches le pont ? Je le cherche. Tu connais l’entrée ? Je la connais. Tu ouvres la porte ? Je l’ouvre."
@@ -118,6 +117,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Béziers",
     "digit": "2",
@@ -252,7 +253,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Les pronoms COD",
     "text": [
       "Tu connais l’entrée ? Je la connais. Tu ouvres la porte ? Je l’ouvre. Tu vois les tours ? Je les vois."
@@ -298,6 +298,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Albi",
     "digit": "3",
@@ -305,7 +307,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -324,6 +325,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Nîmes",
     "digit": "6",
@@ -331,7 +334,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "Tu vois les tours ? Je les vois. Nous traversons le pont. La porte est entre deux tours. Je vais la photographier."
@@ -371,6 +373,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Montpellier",
     "digit": "7",
@@ -378,7 +382,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -389,6 +392,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Castres",
     "digit": "2",
@@ -396,7 +401,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/occitanie-cover.webp",
+    "art": "../leo-regions/media/occitanie-stations.webp",
     "title": "La porte sur l’image",
     "text": [
       "Léo a regardé les deux tours. Sur son dessin, il les a colorées en gris. Puis il a montré la grande porte entre les deux tours à Mila. Elle l’a photographiée avant de la traverser. De l’autre côté, ils ont vu les rues à l’intérieur des remparts. Le nom de la porte reste à ajouter."
@@ -427,6 +432,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Trèbes",
     "digit": "5",
@@ -439,7 +445,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -520,13 +525,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Sète",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -571,13 +577,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Montauban",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -608,6 +615,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/occitanie-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Perpignan",
     "gloss": []

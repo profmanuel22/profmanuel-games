@@ -49,7 +49,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Il est huit heures et quart. Il est neuf heures et demie. Il est dix heures moins le quart. Le bateau part à midi."
@@ -122,6 +121,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Saint-Denis",
     "digit": "8",
@@ -260,7 +261,6 @@ export const missions = [
   },
   {
     "label": "Uhrzeiten · Formen",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "L’heure et les horaires",
     "text": [
       "Il est dix heures moins le quart. Le bateau part à midi. Le musée ouvre à dix heures."
@@ -312,6 +312,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Vincennes",
     "digit": "3",
@@ -319,7 +321,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -338,6 +339,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Meaux",
     "digit": "4",
@@ -345,7 +348,6 @@ export const missions = [
   },
   {
     "label": "Fahrpläne und Wartezeiten",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Regarde les horaires",
     "text": [
       "Le musée ouvre à dix heures. Je regarde l’heure de départ. J’ai rendez-vous sur le pont. On se retrouve à l’heure."
@@ -397,6 +399,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Créteil",
     "digit": "1",
@@ -404,7 +408,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -415,6 +418,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Saint-Germain-en-Laye",
     "digit": "3",
@@ -422,7 +427,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/ile-de-france-cover.webp",
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
     "title": "Le message effacé",
     "text": [
       "Mila a quitté son quartier à neuf heures et quart. Elle est arrivée au bord de la Seine à dix heures moins le quart. Le bateau n’est parti qu’à dix heures et quart. Pendant l’attente, elle a écrit les détails du rendez-vous. Le pont est en pierre. Au milieu, on arrive près de la pointe d’une île. Depuis le pont, Mila a vu passer les bateaux. Elle a ajouté un dessin à l’invitation, mais le nom du pont a disparu."
@@ -453,6 +458,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Fontainebleau",
     "digit": "0",
@@ -465,7 +471,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -557,13 +562,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Rambouillet",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -608,13 +614,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Cergy",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -645,6 +652,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/ile-de-france-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Provins",
     "gloss": []

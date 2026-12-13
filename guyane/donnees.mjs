@@ -45,7 +45,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "Où se trouve le centre ? Quand ouvre le musée ? Qui accompagne la classe ? Comment va-t-on au centre ?"
@@ -118,6 +117,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Rémire-Montjoly",
     "digit": "1",
@@ -243,7 +244,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Les questions",
     "text": [
       "Qui accompagne la classe ? Comment va-t-on au centre ? Combien de personnes participent ?"
@@ -295,6 +295,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Macouria",
     "digit": "6",
@@ -302,7 +304,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -321,6 +322,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "Sinnamary",
     "digit": "8",
@@ -328,7 +331,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "Combien de personnes participent ? Qu’est-ce qu’on voit là-bas ? Je note la réponse. La fusée décolle."
@@ -368,6 +370,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Iracoubo",
     "digit": "3",
@@ -375,7 +379,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -386,6 +389,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Roura",
     "digit": "6",
@@ -393,7 +398,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/guyane-cover.webp",
+    "art": "../leo-regions/media/guyane-stations.webp",
     "title": "Trois réponses dans le carnet",
     "text": [
       "Qui nous a accueillis ? Une guide. Qu’est-ce qu’on voit près du centre ? Des installations où des fusées décollent. Pourquoi envoie-t-on des fusées ? Pour placer des satellites dans l’espace. Quand avons-nous visité le lieu ? À neuf heures et demie. Le nom de la ville a disparu, mais les réponses sont encore lisibles."
@@ -424,6 +429,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Montsinéry",
     "digit": "6",
@@ -436,7 +442,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -517,13 +522,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Mana",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -568,13 +574,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Régina",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -605,6 +612,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/guyane-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Saint-Georges",
     "gloss": []

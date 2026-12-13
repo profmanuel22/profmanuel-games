@@ -49,7 +49,6 @@ export const missions = [
   },
   {
     "label": "Vocabulaire",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les mots du carnet",
     "text": [
       "La falaise est plus haute que le quai. Le chemin est moins large que la route. La tour est aussi haute que le mur. La ville est au-dessus de la mer."
@@ -122,6 +121,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 0,
     "id": 2,
     "place": "Sartène",
     "digit": "3",
@@ -251,7 +252,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Les formes",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Le comparatif",
     "text": [
       "La tour est aussi haute que le mur. La ville est au-dessus de la mer. On voit la citadelle de loin."
@@ -291,6 +291,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 1,
     "id": 6,
     "place": "Bastia",
     "digit": "1",
@@ -298,7 +300,6 @@ export const missions = [
   },
   {
     "label": "Dialogue à remettre en ordre",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "La conversation de Léo",
     "text": [
       "Lis les répliques. Qui parle ? À quelle question chaque personne répond-elle ?"
@@ -317,6 +318,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 2,
     "id": 7,
     "place": "L’Île-Rousse",
     "digit": "5",
@@ -324,7 +327,6 @@ export const missions = [
   },
   {
     "label": "Grammaire · Dans le récit",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Utilise les formes dans une situation",
     "text": [
       "On voit la citadelle de loin. L’eau de la baie est claire. Le port est en bas. Je compare les deux images."
@@ -364,6 +366,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 3,
     "id": 8,
     "place": "Saint-Florent",
     "digit": "6",
@@ -376,7 +380,6 @@ export const missions = [
   },
   {
     "label": "Logique",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Les quatre carnets",
     "text": [
       "Quatre personnes ont visité chacune un lieu à une heure différente et avec un objet différent. Utilise chaque lieu, chaque heure et chaque objet une seule fois."
@@ -387,6 +390,8 @@ export const missions = [
         "title": "Lis les indices et complète le tableau"
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 4,
     "id": 9,
     "place": "Porto-Vecchio",
     "digit": "2",
@@ -394,7 +399,7 @@ export const missions = [
   },
   {
     "label": "Finale · Lecture",
-    "art": "../leo-regions/media/corse-cover.webp",
+    "art": "../leo-regions/media/corse-stations.webp",
     "title": "La photo de la ville haute",
     "text": [
       "Sur la photo, on voit des maisons en haut d’une falaise blanche. Les bateaux sont beaucoup plus bas. La roche paraît claire à côté de la mer bleue. J’ai comparé les deux images : la première montre une citadelle autour d’une baie, mais la deuxième montre la ville au bord de grandes falaises de calcaire. C’est la deuxième image qu’il faut placer."
@@ -425,6 +430,7 @@ export const missions = [
         ]
       }
     ],
+    "artCell": 5,
     "id": 10,
     "place": "Figari",
     "digit": "5",
@@ -441,7 +447,6 @@ export const missions = [
   },
   {
     "label": "★ Mots croisés",
-    "art": "../leo-regions/media/vignette-billet.webp",
     "title": "Les mots retrouvés",
     "text": [
       "Il manque des mots dans le carnet. Chaque mot apparaît dans l’un des thèmes de la région."
@@ -522,13 +527,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 6,
     "id": 11,
     "place": "Porto",
     "gloss": []
   },
   {
     "label": "★ Expressions",
-    "art": "../leo-regions/media/vignette-carnet.webp",
     "title": "Une expression pour chaque idée",
     "text": [
       "Combinaison inverse : retrouve l’expression du carnet qui correspond à l’idée en allemand."
@@ -573,13 +579,14 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 7,
     "id": 12,
     "place": "Cargèse",
     "gloss": []
   },
   {
     "label": "★ Défi grammaire",
-    "art": "../leo-regions/media/vignette-train.webp",
     "title": "Trois dernières phrases",
     "text": [
       "Réutilise le point de langue du chapitre dans ces phrases."
@@ -610,6 +617,8 @@ export const missions = [
         ]
       }
     ],
+    "art": "../leo-regions/media/corse-stations.webp",
+    "artCell": 8,
     "id": 13,
     "place": "Propriano",
     "gloss": []
