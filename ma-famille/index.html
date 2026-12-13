@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#365c61">
+  <title>Le cadeau disparu · Les aventures de Léo</title>
+  <style>
+    :root{color-scheme:light;--green:#365c61;--dark:#203b3d;--ink:#283733;--paper:#fbf8ef;--border:#b8c5ba;--light:#e8f0ea;--gold:#e5cd99;--error:#912d23}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    header{background:var(--green);color:white;padding:.8rem max(1rem,calc((100vw - 56rem)/2));font-weight:700}
+    main,footer{max-width:56rem;margin:auto;padding:1.2rem}
+    h1,h2{color:var(--dark);font-family:Georgia,serif;line-height:1.1}
+    h1{font-size:clamp(2rem,7vw,3.55rem);margin:.65rem 0}
+    h2{font-size:clamp(1.45rem,4vw,2.1rem);margin:.2rem 0 .75rem}
+    p{margin:.75rem 0}
+    a{color:var(--dark);text-underline-offset:.18em}
+    .station-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.15rem 0}
+    .station-nav a{min-width:2.55rem;text-align:center;border:1px solid var(--border);border-radius:.5rem;padding:.45rem .65rem;background:white;text-decoration:none}
+    .station-nav a[aria-current="page"]{background:var(--green);border-color:var(--green);color:white;font-weight:700}
+    .station-nav a.done::after{content:" ✓"}
+    .panel{background:#fffefb;border:1px solid var(--border);border-radius:.85rem;padding:clamp(.9rem,4vw,1.8rem)}
+    .kicker{font-size:.9rem;font-weight:700;color:var(--green);margin:0 0 .35rem}
+    button,select,input{font:inherit}
+    button{cursor:pointer;border:1px solid var(--green);border-radius:.45rem;padding:.55rem .85rem;color:white;background:var(--green);font-weight:700}
+    button.secondary{background:white;color:var(--dark)}
+    select{color:var(--ink);background:white;border:1px solid var(--green);border-radius:.35rem;min-height:2.55rem;max-width:100%;padding:.35rem}
+    [aria-invalid="true"]{border:2px solid var(--error)}
+    :focus-visible{outline:3px solid #9a5c1e;outline-offset:3px}
+    .rows{display:grid;gap:.55rem;margin:1rem 0}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;background:var(--light);padding:.5rem .7rem;border-radius:.4rem}
+    .row select{min-width:5rem}
+    .options{display:grid;gap:.45rem;margin:.75rem 0}
+    .options label{padding:.35rem .5rem;display:flex;gap:.5rem;align-items:center}
+    input[type="radio"]{width:1.15rem;height:1.15rem;accent-color:var(--green);flex-shrink:0}
+    fieldset{margin:.75rem 0;border:1px solid var(--border);border-radius:.5rem}
+    legend{font-weight:700;padding:0 .25rem}
+    .feedback{margin-top:1rem}
+    .feedback:not(:empty){border-left:.25rem solid var(--green);background:var(--light);padding:.7rem .85rem}
+    .feedback.error{border-color:var(--error)}
+    .grid{width:min(100%,25rem);display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:1rem auto}
+    .grid button{min-width:0;border-color:var(--border);color:var(--ink);background:white;padding:.35rem 0;aspect-ratio:1;border-radius:.25rem;font-family:ui-monospace,monospace}
+    .grid button[aria-pressed="true"],.grid button.found{background:var(--green);color:white}
+    .grid button.extract{background:var(--gold);color:var(--ink)}
+    .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+    .logic-grid label{display:grid;gap:.2rem;margin:.45rem 0}
+    .logic-grid fieldset{min-width:0;margin:0}
+    .tips{padding-left:1.5rem}
+    .numbers{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+    .numbers button{min-width:2.6rem}
+    .screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .next{display:block;margin-top:1rem}
+    [hidden]{display:none!important}
+    @media(max-width:35rem){.logic-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>PROF MANUEL · LES AVENTURES DE LÉO</header>
+  <main>
+    <p class="kicker">Ma famille · Escape game</p>
+    <h1>Le cadeau disparu</h1>
+    <p>Garde la photo de famille de ta fiche sous les yeux. Après chaque mission, barre le numéro de la personne décrite.</p>
+    <nav id="nav" class="station-nav" aria-label="Missions"></nav>
+    <div id="mission" class="panel"></div>
+    <noscript>Active JavaScript pour faire les missions.</noscript>
+  </main>
+  <footer>© Prof Manuel</footer>
+  <script>
+    "use strict";
+    const titles = ["Le, la ou l’ ?", "Moi, mon, ma ou mes ?", "Les mots cachés", "Qui suis-je ?", "Une petite conversation", "Quatre personnes, neuf indices"];
+    const clues = [
+      "RAYÉES. Cherche les manches à rayures rouges sur la photo.",
+      "JAUNE. Cherche la personne qui porte un haut jaune.",
+      "SOMBRE. Cherche la personne qui a une barbe sombre.",
+      "Le grand-père. Cherche la personne qui a une barbe blanche.",
+      "Tom est le frère de Mila. Cherche le garçon assis par terre qui porte un haut bleu.",
+      "Sur la terrasse, c’est la grand-mère. Sur la photo, elle porte des lunettes rondes."
+    ];
+    const article = [
+      ["frère",["R","B","S"],0],["sœur",["P","A","V"],1],["oncle",["M","N","Y"],2],
+      ["tante",["K","É","I"],1],["père",["E","T","J"],0],["mère",["Q","S","O"],1]
+    ].map(([label,letters,answer]) => ({label, options:["le","la","l’"].map((item,i)=>item+" ("+letters[i]+")"),answer}));
+    const possessive = [
+      {label:"____, c’est Léo !",options:["Moi (J)","Mon (R)","Ma (C)"],answer:0},
+      {label:"Je vous présente ____ mère.",options:["mon (I)","ma (A)","mes (P)"],answer:1},
+      {label:"Voici ____ père.",options:["mon (U)","ma (RO)","mes (LU)"],answer:0},
+      {label:"Et voilà ____ grands-parents !",options:["mon (VE)","ma (IN)","mes (NE)"],answer:2}
+    ];
+    const rows = ["XMERESTB","PEREOZAN","JFREREMC","ISOEURBM","ONCLERVB","PTANTEEY"];
+    const words = ["MERE","PERE","FRERE","SOEUR","ONCLE","TANTE"];
+    const starts = rows.map((row,i)=>row.indexOf(words[i]));
+    const riddles = [
+      {label:"Qui est-ce ?",options:["Son oncle","Son grand-père","Son frère"],answer:1}
+    ];
+    const dialogue = [
+      {label:"Qui est Tom pour Mila ?",options:["Son cousin","Son père","Son frère"],answer:2},
+      {label:"Où est-il sur la photo ?",options:["Debout derrière le banc","Assis par terre","Assis sur le banc"],answer:1},
+      {label:"De quelle couleur est son haut ?",options:["Vert","Bleu","Jaune"],answer:1}
+    ];
+    const logicHints = [
+      "La grand-mère arrive à 16 h.","À 16 h, la personne porte des lunettes rondes.",
+      "La mère arrive une heure avant la grand-mère.","La sœur arrive après la grand-mère.",
+      "À 14 h, la personne porte une veste bleu foncé.","La première personne est près de la porte.",
+      "La mère est près de la table.","La sœur est sous le pommier.",
+      "Près de la table, la personne porte un haut jaune."
+    ];
+    const categories = [
+      ["Heure",["14 h","15 h","16 h","17 h"]],
+      ["Lieu",["la table","la porte","le pommier","la terrasse"]],
+      ["Sur la photo",["un haut jaune","une veste bleu foncé","un haut à rayures rouges","des lunettes rondes"]]
+    ];
+    const relatives = [
+      ["La mère",[1,0,0]],["Le père",[0,1,1]],["La sœur",[3,2,2]],["La grand-mère",[2,3,3]]
+    ];
+    const mission = document.getElementById("mission");
+    const nav = document.getElementById("nav");
+    const storageKey = "profmanuel-ma-famille-v1";
+    let completed = new Set();
+    try {
+      const prior = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(prior)) completed = new Set(prior.filter(i=>Number.isInteger(i)&&i>=0&&i<6));
+    } catch { /* The individual stations still work without browser storage. */ }
+    const optionMarkup = (options) => '<option value="">Choisis…</option>'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join("");
+    const selectRows = (items) => '<div class="rows">'+items.map((item,i)=>
+      '<label class="row"><span>'+item.label+'</span><select data-answer="'+item.answer+'" name="item-'+i+'">'+optionMarkup(item.options)+'</select></label>'
+    ).join("")+'</div>';
+    const radioRows = (items) => items.map((item,i)=>
+      '<fieldset data-correct="'+item.answer+'"><legend>'+item.label+'</legend><div class="options">'+
+      item.options.map((label,j)=>'<label><input type="radio" name="question-'+i+'" value="'+j+'">'+label+'</label>').join("")+'</div></fieldset>'
+    ).join("");
+    const footer = '<div id="feedback" class="feedback" role="status" aria-live="polite"></div>';
+    function showFeedback(message,error=false){
+      const target = document.getElementById("feedback");
+      target.textContent = message;
+      target.classList.toggle("error",error);
+    }
+    function drawNav(current){
+      nav.innerHTML = titles.map((title,i)=>'<a href="#mission-'+(i+1)+'" aria-label="Mission '+(i+1)+' · '+title+(completed.has(i)?' · réussie':'')+'"'+(i===current?' aria-current="page"':'')+(completed.has(i)?' class="done"':'')+'>'+(i+1)+'</a>').join("")+'<a href="#finale"'+(current===6?' aria-current="page"':'')+'>Finale</a>';
+    }
+    function solved(index){
+      completed.add(index);
+      try { localStorage.setItem(storageKey,JSON.stringify([...completed])); } catch {}
+      drawNav(index);
+      showFeedback("Indice • "+clues[index]+" Barre son numéro sur la fiche.");
+      let link = document.getElementById("next");
+      if(!link){
+        link = document.createElement("a");
+        link.id = "next";
+        link.className = "next";
+        link.href = index===5 ? "#finale" : "#mission-"+(index+2);
+        link.textContent = index===5 ? "Aller à la finale" : "Mission suivante";
+        mission.append(link);
+      }
+    }
+    function verify(form,index){
+      const controls = [...form.querySelectorAll("select")];
+      const groups = [...form.querySelectorAll("[data-correct]")];
+      let missing = false;
+      let wrong = false;
+      for(const field of controls){
+        const answered = field.value !== "";
+        const incorrect = answered && field.value !== field.dataset.answer;
+        missing ||= !answered;
+        wrong ||= incorrect;
+        if(incorrect) field.setAttribute("aria-invalid","true");
+        else field.removeAttribute("aria-invalid");
+      }
+      for(const group of groups){
+        const selected = group.querySelector("input:checked");
+        missing ||= !selected;
+        wrong ||= !!selected && selected.value !== group.dataset.correct;
+      }
+      if(missing || wrong){
+        document.getElementById("next")?.remove();
+        showFeedback(missing ? "Complète toutes les réponses." : "Il reste une erreur. Relis et réessaie.",true);
+        return;
+      }
+      solved(index);
+    }
+    function wordGrid(){
+      const found = new Set();
+      let first = null;
+      mission.insertAdjacentHTML("beforeend",'<p>Trouve les six mots de gauche à droite. Choisis leur première puis leur dernière lettre.</p><p><strong>MÈRE · PÈRE · FRÈRE · SŒUR · ONCLE · TANTE</strong></p><div class="grid" role="group" aria-label="Grille de mots"></div>'+footer);
+      const grid = mission.querySelector(".grid");
+      rows.forEach((row,r)=>[...row].forEach((letter,col)=>{
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.textContent = letter;
+        cell.dataset.row = r;
+        cell.dataset.col = col;
+        cell.setAttribute("aria-label",letter+", ligne "+(r+1)+", colonne "+(col+1));
+        cell.setAttribute("aria-pressed","false");
+        grid.append(cell);
+      }));
+      grid.addEventListener("click",event=>{
+        const cell = event.target.closest("button");
+        if(!cell) return;
+        const row = Number(cell.dataset.row), col = Number(cell.dataset.col);
+        if(found.has(row)){
+          if(found.size<rows.length) showFeedback("Ce mot est déjà trouvé.");
+          return;
+        }
+        if(!first){
+          first = cell;
+          cell.setAttribute("aria-pressed","true");
+          if(found.size<rows.length) showFeedback("Choisis maintenant la dernière lettre du mot.");
+          return;
+        }
+        const start = Number(first.dataset.col), fromRow = Number(first.dataset.row);
+        first.setAttribute("aria-pressed","false");
+        first = null;
+        if(fromRow!==row || start!==starts[row] || col!==starts[row]+words[row].length-1){
+          showFeedback("Ce mot ne correspond pas à la liste. Réessaie.",true);
+          return;
+        }
+        found.add(row);
+        grid.querySelectorAll('[data-row="'+row+'"]').forEach(button=>{
+          const i = Number(button.dataset.col);
+          button.classList.toggle("found",i>=start && i<=col);
+          button.classList.toggle("extract",i===col+1);
+        });
+        if(found.size===rows.length) solved(2);
+        else showFeedback(found.size+" mot"+(found.size>1?"s":"")+" sur "+rows.length+".");
+      });
+    }
+    function logic(){
+      return '<p>Chaque heure, chaque lieu et chaque détail apparaît une seule fois.</p><ol class="tips">'+logicHints.map(h=>'<li>'+h+'</li>').join("")+'</ol><div class="logic-grid">'+
+      relatives.map(([name,answers],person)=>'<fieldset><legend>'+name+'</legend>'+categories.map(([label,options],i)=>
+        '<label>'+label+'<select name="person-'+person+'-'+i+'" data-answer="'+answers[i]+'">'+optionMarkup(options)+'</select></label>'
+      ).join("")+'</fieldset>').join("")+'</div>'+radioRows([{label:"Qui est sur la terrasse ?",options:relatives.map(([name])=>name),answer:3}]);
+    }
+    function final(){
+      mission.innerHTML = '<h2>Qui a caché le cadeau ?</h2><p>Après les six missions, choisis le seul numéro qui reste sur ta fiche.</p><div class="numbers" role="group" aria-label="Numéros des personnes"></div>'+footer;
+      const numbers = mission.querySelector(".numbers");
+      for(let number=1;number<=7;number++){
+        const button = document.createElement("button");
+        button.className = "secondary";
+        button.type = "button";
+        button.textContent = number;
+        button.setAttribute("aria-label","Personne numéro "+number);
+        button.addEventListener("click",()=>{
+          const answer = number===7;
+          showFeedback(answer ? "Bravo ! C’est le père de Léo. Il a caché le cadeau derrière la porte du jardin." : "Ce numéro correspond à une personne à barrer. Reprends tes six indices.",!answer);
+        });
+        numbers.append(button);
+      }
+    }
+    function render(){
+      const hash = location.hash;
+      const match = hash.match(/^#mission-([1-6])$/);
+      const index = hash==="#finale" ? 6 : match ? Number(match[1])-1 : 0;
+      drawNav(index);
+      if(index===6){ final(); return; }
+      mission.innerHTML = '<p class="kicker">Mission '+(index+1)+' / 6</p><h2>'+titles[index]+'</h2>';
+      if(index===2){ wordGrid(); return; }
+      const forms = [
+        ()=>'<p>Choisis le bon article. Copie les lettres correspondantes de haut en bas.</p>'+selectRows(article),
+        ()=>'<p>Complète les phrases. Assemble les morceaux entre parenthèses.</p>'+selectRows(possessive),
+        null,
+        ()=>'<p>« Je suis le père de la mère de Léo. Qui suis-je ? »</p>'+radioRows(riddles),
+        ()=>'<p><strong>Léo</strong> « Tu as un frère ? »<br><strong>Mila</strong> « Oui, il s’appelle Tom. Il est assis par terre. Il porte un haut bleu. »</p>'+radioRows(dialogue),
+        logic
+      ];
+      mission.insertAdjacentHTML("beforeend",'<form>'+forms[index]()+'<button type="submit">Vérifier</button></form>'+footer);
+      const form = mission.querySelector("form");
+      form.addEventListener("submit",event=>{ event.preventDefault(); verify(form,index); });
+      form.addEventListener("change",event=>{
+        event.target.removeAttribute("aria-invalid");
+        document.getElementById("next")?.remove();
+        showFeedback("");
+      });
+    }
+    window.addEventListener("hashchange",render);
+    render();
+  </script>
+</body>
+</html>
