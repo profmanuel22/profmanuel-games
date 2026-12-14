@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma famille · Les aventures de Léo</title>
+<style>
+:root{color-scheme:light;--text:#263431;--accent:#245d55;--line:#b8c5b6;--cream:#fcf7ed}
+*{box-sizing:border-box}body{margin:0;background:#f3ebdd;color:var(--text);font:1.04rem/1.5 system-ui,sans-serif}
+header,footer{max-width:42rem;margin:auto;padding:1rem 1.25rem;color:#355852;font-weight:650}
+main{width:min(calc(100% - 1.5rem),42rem);margin:auto;background:var(--cream);padding:clamp(1rem,5vw,2.4rem);border-radius:1rem;border:1px solid #e0d2b9}
+h1,h2{font-family:Georgia,serif;line-height:1.12;margin:.25rem 0 .8rem}h1{font-size:clamp(2rem,7vw,3rem)}h2{font-size:1.85rem}
+p{margin:.3rem 0 .75rem}.de{color:#415750}.station{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:0 0 1.3rem}
+a,button{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:.5rem;padding:.55rem .65rem;background:white;color:var(--accent);text-align:center;min-height:44px}
+a[aria-current],button.correct{color:white;background:var(--accent);border-color:var(--accent)}a:hover,button:hover{border-color:var(--accent)}button{cursor:pointer}button:disabled{cursor:default}
+a:focus-visible,button:focus-visible{outline:3px solid #965232;outline-offset:3px}.person{display:grid;grid-template-columns:minmax(5.5rem,9rem) 1fr;gap:1rem;align-items:center;margin-bottom:1rem}
+.person img{width:100%;border-radius:.75rem;display:block}.context{font-size:1rem}.choices{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+.result{border-left:4px solid var(--accent);padding:.75rem 1rem;background:#e8f0df}.result strong{display:block;color:#1b534c}.message{min-height:1.5em}
+.clue{font-weight:650}.family-parents{display:flex;gap:.45rem}.family-parents span{display:grid;align-content:start;text-align:center;font-size:.81rem}.family-parents img{width:3.2rem}.family-list{font-size:.90rem}.note{font-size:.92rem}.skip{display:inline-block;margin:.5rem 1rem}footer{font-size:.82rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#activity">Zur Aufgabe</a>
+<header>Prof Manuel · Les aventures de Léo</header>
+<main>
+<h1 lang="fr">Ma famille</h1>
+<nav class="station" aria-label="Familienmitglieder"></nav>
+<section id="activity" aria-labelledby="activity-title" tabindex="-1"></section>
+<noscript>Active JavaScript. / Aktiviere JavaScript für die Aufgaben.</noscript>
+</main>
+<footer>© Prof Manuel</footer>
+<script>
+const people = [{"name": "Claire", "object": "le sac à main", "answer": "Mon objet préféré, c’est mon sac à main.", "image": "data:image/webp;base64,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"}, {"name": "Marc", "object": "l’appareil photo", "answer": "Mon objet préféré, c’est mon appareil photo.", "image": "data:image/webp;base64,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"}, {"name": "Tom", "object": "le ballon", "answer": "Mon objet préféré, c’est mon ballon.", "image": "data:image/webp;base64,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"}, {"name": "Mila", "object": "le carnet", "answer": "Mon objet préféré, c’est mon carnet.", "image": "data:image/webp;base64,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"}, {"name": "Mina", "object": "l’arrosoir", "answer": "Mon objet préféré, c’est mon arrosoir.", "image": "data:image/webp;base64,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"}, {"name": "Marcel", "object": "le vélo", "answer": "Mon objet préféré, c’est mon vélo.", "image": "data:image/webp;base64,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"}];
+const exercises = [
+  { fr:"Observe la famille de Léo. Qui est Claire ?", de:"Schau auf Léos Familie. Wer ist Claire?", tree:true, choices:["la sœur","la mère","la grand-mère"], correct:"la mère" },
+  { fr:"Observe la famille de Léo. Qui est Marc ?", de:"Schau auf Léos Familie. Wer ist Marc?", tree:true, choices:["le père","le frère","le grand-père"], correct:"le père" },
+  { fr:"Choisis le bon mot.", de:"Wähle das passende Wort.", clue:"Léo : « Voici Tom, ___ frère. »", choices:["ma","mes","mon"], correct:"mon" },
+  { fr:"Choisis le bon mot.", de:"Wähle das passende Wort.", clue:"Léo : « Voici Mila, ___ sœur. »", choices:["ma","mon","mes"], correct:"ma" },
+  { fr:"Choisis le bon article.", de:"Wähle den richtigen Artikel.", clue:"Mina, c’est ___ grand-mère de Léo.", choices:["le","la","l’"], correct:"la" },
+  { fr:"Choisis le bon article.", de:"Wähle den richtigen Artikel.", clue:"Marcel, c’est ___ grand-père de Léo.", choices:["l’","la","le"], correct:"le" }
+];
+
+const nav = document.querySelector("nav");
+const activity = document.querySelector("#activity");
+const completed = new Set();
+
+function element(tag, value, options = {}) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  for (const [key, val] of Object.entries(options)) node.setAttribute(key, val);
+  return node;
+}
+
+for (const person of people) {
+  nav.append(element("a", person.name, {href:"#" + person.name.toLowerCase()}));
+}
+
+function render() {
+  const id = location.hash.slice(1).toLowerCase();
+  const found = people.findIndex(person => person.name.toLowerCase() === id);
+  const index = found < 0 ? 0 : found;
+  const person = people[index];
+  const exercise = exercises[index];
+  Array.from(nav.children).forEach((link, i) => {
+    if (i === index) link.setAttribute("aria-current","true");
+    else link.removeAttribute("aria-current");
+  });
+
+  const portrait = element("div","",{class:"person"});
+  const image = element("img","",{src:person.image,alt:"Porträt von " + person.name,width:"144",height:"144"});
+  const intro = element("div","");
+  intro.append(element("h2",person.name,{id:"activity-title"}));
+  if (exercise.tree) {
+    const family = element("div","");
+    const parents = element("div","",{class:"family-parents"});
+    for (const parent of [people[1],people[0]]) {
+      const label = element("span","");
+      label.append(element("img","",{src:parent.image,alt:"",width:"50",height:"50"}),element("strong",parent.name));
+      parents.append(label);
+    }
+    family.append(parents,element("p","↓ Tom · Léo · Mila",{class:"family-list"}));
+    intro.append(family);
+  }
+  portrait.append(image,intro);
+
+  const choices = element("div","",{class:"choices"});
+  const message = element("p","",{role:"status",class:"message"});
+  const result = element("div","",{class:"result",hidden:""});
+  result.append(
+    element("strong",person.answer,{lang:"fr"}),
+    element("p",person.object,{lang:"fr"}),
+    element("p","Découpe et colle l’image. / Schneide das passende Bild aus und klebe es auf.",{class:"note"})
+  );
+
+  for (const choice of exercise.choices) {
+    const button = element("button",choice,{type:"button",lang:"fr"});
+    button.addEventListener("click",() => {
+      if (choice === exercise.correct) {
+        completed.add(index);
+        reveal();
+      } else {
+        message.textContent = "Essaie encore. / Versuch es noch einmal.";
+      }
+    });
+    choices.append(button);
+  }
+
+  function reveal() {
+    for (const button of choices.children) {
+      button.disabled = true;
+      if (button.textContent === exercise.correct) button.classList.add("correct");
+    }
+    message.textContent = "Bravo ! " + person.answer + " " + person.object;
+    result.hidden = false;
+  }
+
+  activity.replaceChildren(portrait,element("p",exercise.fr,{lang:"fr"}),element("p",exercise.de,{class:"de"}));
+  if (exercise.clue) activity.append(element("p",exercise.clue,{class:"clue",lang:"fr"}));
+  activity.append(choices,message,result);
+  if (completed.has(index)) reveal();
+}
+
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  activity.focus();
+});
+
+window.addEventListener("hashchange",() => {
+  render();
+  activity.focus();
+});
+render();
+</script>
+</body>
+</html>
