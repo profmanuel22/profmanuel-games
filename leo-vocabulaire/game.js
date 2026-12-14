@@ -113,9 +113,12 @@ function stationView(slug, topic, step) {
     return select;
   });
 
-  const message = element("p","",{role:"status",class:"status"});
+  const message = element("div","",{role:"status",class:"status"});
+  const nextLabel = active.worksheet_hint && step === 5
+    ? "Zum freiwilligen Bonus"
+    : "Zur nächsten Station";
   const next = step + 1 < topic.stations.length
-    ? topicLink(slug+"/"+(step+2),"Zur nächsten Station",{class:"button"})
+    ? topicLink(slug+"/"+(step+2),nextLabel,{class:"button"})
     : topicLink("","Zu den Wortschatzfeldern",{class:"button"});
   next.hidden = true;
   next.style.display = "none";
@@ -139,6 +142,14 @@ function stationView(slug, topic, step) {
       first.focus();
     } else {
       message.textContent = "Bravo ! Alle Antworten sind richtig.";
+      if (active.worksheet_hint) {
+        const hint = element("aside","",{class:"worksheet-hint"});
+        hint.append(
+          element("p","Indice pour ta fiche / Hinweis fürs Arbeitsblatt"),
+          element("strong",active.worksheet_hint,{lang:"fr"})
+        );
+        message.append(hint);
+      }
       next.hidden = false;
       next.style.removeProperty("display");
     }

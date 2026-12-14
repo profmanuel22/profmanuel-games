@@ -33,3 +33,7 @@ select{min-height:44px;max-width:100%;width:100%;color:var(--text);background:#f
 .map div:nth-child(5){background:#f2e3c9}
 .muted{color:var(--muted)}
 @media(max-width:460px){.topics,.questions{grid-template-columns:1fr}}
+
+.worksheet-hint{margin:.65rem 0 0;padding:.65rem .8rem;background:#edf3e8;border-left:4px solid var(--accent)}
+.worksheet-hint p{margin:0 0 .2rem;color:var(--muted);font-size:.9rem}
+.worksheet-hint strong{font-size:1.15rem}
