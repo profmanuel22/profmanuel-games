@@ -72,6 +72,82 @@ function moveBetweenStations(slug, topic, active) {
   return nav;
 }
 
+function pictureMatch(station, fields) {
+  const people = element("div","",{class:"match-people"});
+  const tray = element("div","",{class:"match-target match-tray"});
+  const live = element("p","",{class:"match-feedback","aria-live":"polite"});
+  let selected = null;
+
+  function choose(chip) {
+    if (selected) selected.setAttribute("aria-pressed","false");
+    selected = chip;
+    if (selected) selected.setAttribute("aria-pressed","true");
+  }
+
+  function enableDrop(zone, button, destination) {
+    function place(chip) {
+      if (!chip) return;
+      destination.append(chip);
+      chip.value = button.dataset.person;
+      chip.removeAttribute("aria-invalid");
+      choose(null);
+      live.textContent = chip.dataset.label + " · " + (chip.value || "Bilderbank");
+      chip.focus();
+    }
+    button.addEventListener("click",()=>place(selected));
+    zone.addEventListener("dragover",event=>{
+      if (selected) event.preventDefault();
+    });
+    zone.addEventListener("drop",event=>{
+      if (!selected) return;
+      event.preventDefault();
+      place(selected);
+    });
+  }
+
+  for (const person of station.match) {
+    const card = element("section","",{class:"match-target"});
+    const button = element("button",person.avatar + " " + person.name,{type:"button",class:"match-person"});
+    button.dataset.person = person.name;
+    const queue = element("div","",{class:"match-queue"});
+    card.append(button,element("p",person.text,{lang:"fr",class:"match-speech"}),queue);
+    people.append(card);
+    enableDrop(card,button,queue);
+  }
+
+  const reset = element("button","Zur Bilderbank zurück",{type:"button",class:"match-reset"});
+  reset.dataset.person = "";
+  const bank = element("div","",{class:"match-queue"});
+  tray.append(reset,bank);
+  enableDrop(tray,reset,bank);
+
+  const chips = station.rows.map(row=>{
+    const chip = element("button","",{type:"button",class:"match-chip",draggable:"true","aria-label":row.alt,"aria-pressed":"false"});
+    chip.value = "";
+    chip.dataset.label = row.alt;
+    if (row.visual === "eraser" || row.visual === "marker") {
+      chip.append(element("span","",{class:"match-drawing "+row.visual,"aria-hidden":"true"}));
+    } else {
+      chip.append(element("span",row.visual,{"aria-hidden":"true"}));
+    }
+    chip.addEventListener("click",()=>{
+      choose(selected === chip ? null : chip);
+      live.textContent = selected ? chip.dataset.label + " ausgewählt. Wähle eine Person." : "";
+    });
+    chip.addEventListener("dragstart",event=>{
+      choose(chip);
+      event.dataTransfer.setData("text/plain",row.alt);
+      event.dataTransfer.effectAllowed = "move";
+    });
+    chip.addEventListener("dragend",()=>choose(null));
+    bank.append(chip);
+    return chip;
+  });
+  fields.classList.add("match-layout");
+  fields.append(people,tray,live);
+  return chips;
+}
+
 function stationView(slug, topic, step) {
   const active = topic.stations[step];
   main.replaceChildren(
@@ -96,7 +172,7 @@ function stationView(slug, topic, step) {
 
   const form = element("form");
   const fields = element("div","",{class:"questions"});
-  const selects = active.rows.map((row,i) => {
+  const selects = active.match ? pictureMatch(active,fields) : active.rows.map((row,i) => {
     const id = "answer-" + i;
     const group = element("div","",{class:"question"});
     const label = row.prompt || "Image " + (i+1);
