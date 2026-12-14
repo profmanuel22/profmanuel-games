@@ -87,17 +87,30 @@ const stations = [
   ["bonus-2", "Trois ados parlent de leur famille", "Drei kurze Texte lesen und Fragen zuordnen", readingActivity]
 ];
 const stationCount = clues.length;
+const discovery = document.body.hasAttribute("data-discovery");
+const rewards = [
+  ["claire", "Claire", "mon sac à main", "Observe l’arbre généalogique et choisis le bon mot."],
+  ["marc", "Marc", "mon appareil photo", "Observe l’arbre généalogique et choisis le bon mot."],
+  ["tom", "Tom", "mon ballon", "Choisis le bon article pour chaque mot."],
+  ["mila", "Mila", "mon carnet", "Complète avec mon, ma ou mes."],
+  ["mina", "Mina", "mon arrosoir", "Remets les lettres dans le bon ordre et écris les mots."],
+  ["marcel", "Marcel", "mon vélo", "Lis les phrases et associe chaque personne à un aliment."]
+];
+
+function stationHash(index) {
+  return discovery && rewards[index] ? rewards[index][0] : stations[index][0];
+}
 const mission = document.getElementById("mission");
 const nav = document.getElementById("nav");
 const progress = document.getElementById("progress");
-const storageKey = "profmanuel-ma-famille-v4";
+const storageKey = discovery ? "profmanuel-ma-famille-decouverte" : "profmanuel-ma-famille-v4";
 const completed = new Set();
 const drafts = {};
 const optionPrompt = "Bitte wählen";
 
 try {
   const saved = localStorage.getItem(storageKey);
-  const prior = JSON.parse(saved ?? localStorage.getItem("profmanuel-ma-famille-v3") ?? "[]");
+  const prior = JSON.parse(saved ?? (discovery ? null : localStorage.getItem("profmanuel-ma-famille-v3")) ?? "[]");
   const unchanged = ["mission-3", "mission-4", "mission-5", "mission-6"];
   if (Array.isArray(prior)) {
     for (const id of prior) if (saved !== null || unchanged.includes(id)) completed.add(id);
@@ -204,7 +217,7 @@ function drawNav(id) {
       const isBonus = i >= stationCount;
       const label = isBonus ? "Bonus " + (i - stationCount + 1) : "Station " + (i + 1);
       const classes = [isBonus ? "bonus-link" : "", completed.has(slug) ? "done" : ""].join(" ").trim();
-      return '<a href="#' + slug + '" class="' + classes + '" aria-label="' + label + ' · ' + title +
+      return '<a href="#' + stationHash(i) + '" class="' + classes + '" aria-label="' + label + ' · ' + title +
         (completed.has(slug) ? ' · erledigt' : '') + '"' + (slug === id ? ' aria-current="page"' : '') + '>' +
         (isBonus ? label : i + 1) + '</a>';
     }).join("");
@@ -214,7 +227,7 @@ function drawNav(id) {
 
 function overview() {
   const items = entries => entries.map(([id, title, description]) =>
-    '<li><a href="#' + id + '" lang="fr">' + title + '</a><div>' + description + '</div></li>').join("");
+    '<li><a href="#' + stationHash(stations.findIndex(([slug]) => slug === id)) + '" lang="fr">' + title + '</a><div>' + description + '</div></li>').join("");
   mission.innerHTML = '<h2 id="mission-title">Aufgabenübersicht</h2>' +
     '<ol class="station-list">' + items(stations.slice(0, stationCount)) + '</ol>' +
     '<h3>Bonusaufgaben</h3><ul class="station-list">' + items(stations.slice(stationCount)) + '</ul>';
@@ -236,14 +249,24 @@ function markComplete(index) {
 function success(index) {
   markComplete(index);
   const isBonus = index >= stationCount;
-  setFeedback(isBonus ? "Bonusaufgabe gelöst!" :
-    "Station gelöst! Für das Arbeitsblatt: " + clues[index] + " Streiche die passende Nummer.");
+  if (discovery && !isBonus) {
+    const [, name, object] = rewards[index];
+    setFeedback(name + " · ");
+    const feedback = mission.querySelector(".feedback");
+    const phrase = document.createElement("strong");
+    phrase.lang = "fr";
+    phrase.textContent = "Mon objet préféré, c’est " + object + ".";
+    feedback.append(phrase, document.createElement("br"), "Schneide das passende Bild aus und klebe es neben das Porträt.");
+  } else {
+    setFeedback(isBonus ? "Bonusaufgabe gelöst!" :
+      "Station gelöst! Für das Arbeitsblatt: " + clues[index] + " Streiche die passende Nummer.");
+  }
   const action = mission.querySelector(".actions");
   if (!action.querySelector(".next")) {
     const next = document.createElement("a");
     next.className = "next";
     const nextStation = index === stationCount - 1 ? null : stations[index + 1];
-    next.href = nextStation ? "#" + nextStation[0] : "#aufgaben";
+    next.href = nextStation ? "#" + stationHash(index + 1) : "#aufgaben";
     next.textContent = nextStation ? (isBonus ? "Zur nächsten Bonusaufgabe" : "Zur nächsten Station") : "Zur Aufgabenübersicht";
     action.append(next);
   }
@@ -271,7 +294,7 @@ function verify(fields, index) {
 
 function render(focusHeading = false) {
   const slug = location.hash.slice(1);
-  const index = !slug ? 0 : stations.findIndex(([id]) => id === slug);
+  const index = !slug ? 0 : stations.findIndex(([id], i) => id === slug || stationHash(i) === slug);
   if (index < 0) {
     // The existing printed finale QR now opens the station list.
     drawNav("aufgaben");
@@ -280,8 +303,9 @@ function render(focusHeading = false) {
     const [id, title, , activity] = stations[index];
     drawNav(id);
     const label = index < stationCount ? "Station " + (index + 1) + " / " + stationCount : "Bonus " + (index - stationCount + 1);
+    const instruction = discovery && rewards[index] ? '<p lang="fr">' + rewards[index][3] + '</p>' : '';
     mission.innerHTML = '<p class="kicker">' + label + '</p><h2 id="mission-title" lang="fr">' + title + '</h2>' +
-      '<form>' + activity() + '<div class="actions"><button type="submit">Prüfen</button></div></form>' +
+      '<form>' + instruction + activity() + '<div class="actions"><button type="submit">Prüfen</button></div></form>' +
       '<div class="feedback" role="status" aria-live="polite"></div>';
     const form = mission.querySelector("form");
     const fields = [...form.querySelectorAll("[data-answer]")];
