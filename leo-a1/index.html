@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les aventures de Léo · QR-Stationen</title>
+<style>
+:root{color:#202f31;background:#f8f2e7;font:17px/1.53 system-ui,sans-serif;--accent:#2f6257}
+*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:920px;margin:auto;padding:16px clamp(15px,4vw,36px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d6cec0}header a,a{color:#294f48}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(36px,7vw,65px);margin:24px 0 10px}h2{font-size:clamp(24px,4vw,37px);margin:8px 0 14px}p{margin:.5rem 0 1rem}
+nav,.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,select,nav a,.topic{font:inherit;color:inherit;background:#fff;border:1px solid #8e9b91;border-radius:8px;min-height:44px;padding:.47rem .68rem}button,nav a{cursor:pointer}nav a{text-decoration:none;min-width:45px;text-align:center}nav a[aria-current],.primary{background:var(--accent);border-color:var(--accent);color:white}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #895925;outline-offset:3px}.panel{background:#fffcf6;border:1px solid #d6cec0;border-radius:16px;padding:clamp(12px,4vw,29px)}.intro{color:#4d5e59}.cards,.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.topic{display:block;text-decoration:none;padding:15px}.topic strong,.topic span{display:block}.topic strong{color:var(--accent)}.card,.person{background:white;border:1px solid #d6cec0;border-radius:10px;padding:10px;display:grid;align-content:space-between;gap:8px}.icon{min-height:70px;font-size:43px;display:grid;place-items:center}.icon img{width:63px;height:63px}.chip .icon{min-height:36px;font-size:30px}.chip img{width:39px;height:39px}.chip{padding:4px 8px;cursor:grab}.chip[aria-pressed=true]{background:#f9e1a8;outline:2px solid #76511d}.person>button{width:100%;font-weight:700}.person p{margin:0;min-height:3.3em}.person .buttons{margin:0}.reading,.hint,.bank{padding:14px 18px;background:#edf2e8;border-radius:10px;margin:12px 0}.hint{border-left:5px solid var(--accent)}.hint p:last-child{margin-bottom:0}.q{display:grid;gap:5px;margin:10px 0}.q select{max-width:340px}.snake{display:flex;flex-wrap:wrap;gap:3px;padding:12px 0}.snake span{display:inline-flex;align-items:center;font-size:1.3rem}.snake button{padding:0;width:19px;min-height:44px;border:0;border-bottom:2px solid #aeb8ac;border-radius:0;background:#f2f4ef;color:#62584a}.snake button[aria-pressed=true]{border-bottom-color:#b65729;background:#f8dfbe;color:#6b391c}.status{min-height:28px;margin-top:8px}.error{border-color:#a51d31;outline:1px solid #a51d31}summary{cursor:pointer;padding:7px 0}.bank ul{columns:2;padding-left:22px}.toolbar{margin-top:16px}footer{font-size:.87rem;color:#4d5e59}@media(max-width:620px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:1fr}.person p{min-height:0}}@media(max-width:370px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="#" lang="fr">Les aventures de Léo</a><span>Prof Manuel</span></header>
+<main id="main"></main>
+<footer>© Prof Manuel · Die Übungen laufen im Browser und brauchen kein Konto.</footer>
+<script>
+const topics = {"couleurs": {"slug": "couleurs", "title": "Les couleurs", "de": "Farben", "accent": "#a94e37", "vocab": [{"icon": "🔴", "fr": "rouge", "de": "rot", "art": ""}, {"icon": "🔵", "fr": "bleu", "de": "blau", "art": ""}, {"icon": "🟢", "fr": "vert", "de": "grün", "art": ""}, {"icon": "🟡", "fr": "jaune", "de": "gelb", "art": ""}, {"icon": "🟠", "fr": "orange", "de": "orange", "art": ""}, {"icon": "🟣", "fr": "violet", "de": "lila", "art": ""}, {"icon": "⚫", "fr": "noir", "de": "schwarz", "art": ""}, {"icon": "⚪", "fr": "blanc", "de": "weiß", "art": ""}, {"icon": "🟤", "fr": "marron", "de": "braun", "art": ""}, {"icon": "🩷", "fr": "rose", "de": "rosa", "art": ""}, {"icon": "🩶", "fr": "gris", "de": "grau", "art": ""}, {"icon": "🟦", "fr": "bleu clair", "de": "hellblau", "art": ""}], "speech": ["J’ai un crayon rouge.", "J’ai un crayon bleu.", "J’ai un crayon vert."], "groups": [[0], [1], [2]], "reading": "Léo est à la maison. Il a trois crayons. Son crayon préféré est rouge. Sur la table, il y a un sac jaune et un livre vert. Le livre est à Mila. Léo fait un dessin. Dans son dessin, le ciel est bleu.", "questions": [["De quelle couleur est le sac ?", "jaune"], ["De quelle couleur est le livre ?", "vert"], ["De quelle couleur est le ciel ?", "bleu"]], "logic_rule": "Eine Taschenfarbe pro Person.", "logic_options": ["rouge", "bleu", "vert"], "story": "C’est la fête à l’école. Il y a trois sacs sur une table. Chaque sac a une couleur. Léo a le sac vert. Mila dit : « Mon sac n’est pas rouge. » Samir est à côté de Mila. Dans son sac, il y a un livre.", "facts": ["Léo a le sac vert.", "Le sac de Mila n’est pas rouge."], "phrases": [["C’est de quelle couleur ?", "Welche Farbe ist das?"], ["Le sac est rouge.", "Die Tasche ist rot."]], "help": "un sac = eine Tasche · un dessin = eine Zeichnung · le ciel = der Himmel", "hints": ["Spalte A", "Zeile 1", "Spalte B", "Zeile 2", "Spalte D", "Zeile 4"], "order": [2, 0, 9, 5, 3, 2, 10, 10, 0, 8, 1, 4, 11, 7, 3, 6], "row": 2, "col": 2, "target": 1, "snake": ["jaune", "rouge", "noir", "vert"]}, "vetements": {"slug": "vetements", "title": "Les vêtements", "de": "Kleidung", "accent": "#785365", "vocab": [{"icon": "👕", "fr": "un tee-shirt", "de": "ein T-Shirt", "art": ""}, {"icon": "👖", "fr": "un pantalon", "de": "eine Hose", "art": ""}, {"icon": "🧥", "fr": "une veste", "de": "eine Jacke", "art": ""}, {"icon": "👗", "fr": "une robe", "de": "ein Kleid", "art": ""}, {"icon": "🧢", "fr": "une casquette", "de": "eine Kappe", "art": ""}, {"icon": "👟", "fr": "des baskets", "de": "Turnschuhe", "art": ""}, {"icon": "🧦", "fr": "des chaussettes", "de": "Socken", "art": ""}, {"icon": "🧣", "fr": "une écharpe", "de": "ein Schal", "art": ""}, {"icon": "🩳", "fr": "un short", "de": "eine kurze Hose", "art": ""}, {"icon": "🧤", "fr": "des gants", "de": "Handschuhe", "art": ""}, {"icon": "🥾", "fr": "des bottes", "de": "Stiefel", "art": ""}, {"icon": "👓", "fr": "des lunettes", "de": "eine Brille", "art": ""}], "speech": ["Je porte un tee-shirt.", "Je porte une robe.", "Je porte une casquette."], "groups": [[0], [1], [2]], "reading": "Léo et Mila sont dans la cour. Léo porte un tee-shirt et un pantalon. Son tee-shirt est bleu. Mila porte une robe rouge. Elle a aussi des baskets. À côté de Mila, Samir a une casquette verte.", "questions": [["Quel vêtement est bleu ?", "un tee-shirt"], ["Quel vêtement est rouge ?", "une robe"], ["Qu’est-ce que Samir a ?", "une casquette"]], "logic_rule": "Eine Kleidungskarte pro Person.", "logic_options": ["une veste", "une casquette", "des baskets"], "story": "Léo, Mila et Samir jouent en classe. Il y a trois cartes sur la table. Sur chaque carte, il y a un vêtement. Léo a la carte avec les baskets. Mila n’a pas la carte avec la veste. Samir regarde sa carte. Il dit : « C’est à moi ! »", "facts": ["Léo a la carte avec les baskets.", "Mila n’a pas la carte avec la veste."], "phrases": [["Je porte une veste.", "Ich trage eine Jacke."], ["Tu portes une casquette ?", "Trägst du eine Kappe?"]], "help": "je porte = ich trage · la carte = die Karte · dans la cour = auf dem Schulhof", "hints": ["Spalte C", "Zeile 4", "Spalte B", "Zeile 3", "Spalte A", "Zeile 1"], "order": [1, 7, 3, 6, 5, 2, 2, 4, 0, 3, 10, 1, 8, 9, 11, 0], "row": 1, "col": 3, "target": 4, "snake": ["robe", "tee-shirt", "chaussettes", "veste"]}, "ecole": {"slug": "ecole", "title": "À l’école", "de": "Schulsachen", "accent": "#2d6c77", "vocab": [{"icon": "✏️", "fr": "un crayon", "de": "ein Bleistift", "art": ""}, {"icon": "🖊️", "fr": "un stylo", "de": "ein Stift", "art": ""}, {"icon": "📏", "fr": "une règle", "de": "ein Lineal", "art": ""}, {"icon": "🧽", "fr": "une gomme", "de": "ein Radiergummi", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAA4qEECAAAPIUlEQVR4nO2bfXAc5XnAf+/u7d3u3p2k04clYwthSQSwHYMtbCyQMQm25HyQtJATAkrbaWYymWnSprUmmU6GYcikadOe02TSdDqdTtuZTFKbC02GQoOEjQ1yBCGQQAMYY52MP7Fky5buYz9u7/btH2cIYSjWxwoDud+/0j377HO/e+7d930OqlSpUqVKlSpVqlSpUqVKlSpVqlSpUqVKlSpV3ucoAEmS6sVO5HcRZTGDi8UM/l5joCf5BwK+KZHfAXE3kl8ogu/9cH/62cW+9u9Eoft7PjOgIrbHjPi1pXIJp+QSj5jkXQsjbFAqe7he8YfA93fuTz+yefPm0OOPP14KMocPdKHv2NR/m5RyMG7ENrqlIk7R5Yxl0VZXh1sqMe040pey1BSNaUbEYKaQ+znSu2vX6E8yQefygSz07dff9mmhKIMxI9bjlTzsosMZy2J5TQ19nZfTv2o1M47Dc6deY8/hcZ45eZIl0ShlCY3xek5nz3x91/70PUHm9IEq9EB38hOobI/psY94ZQ/HczljFWiJxenr6KSv83KWJBK4lkWxXCau62BGmTo9yfMTp7hv316/tbZOKfv+qdfUidYg20coqEAXk9uvv61XUZRBU49uLftlck6eM5bFkmiUu9dcQ29HJ0sbGijaNlahAICqKBRcF1yXaDjMpkvbWLt0qXJ0ZoamWF2LsOQg8LdB5fi+NnqgO/lRVAajevRjZb+Mc75F1BsGfZ2X09fRybLGRoq2Tcn33zGWaZj89MCLpEZ/xtJ4DWW/PFUu0Zp+Km0Hkev70uj+7ltvVFV1uxExPyWlpOAUOGNZ1Ok6/atW09d5OZc2NeG9yeALYdkWvR2d7B4fZ/zcWZriiYacld8OfD2InN9XRt9xfbJbKgxGQvqtvu/j+UWmbJt4OExvRye9HZ2saG6m5DgUy+U5xzcNg+GDL/PN/SMsjccp+3LG8p3WB0cfzC009/eF0f3d/etVlcFwKNw/NWWhNXpcsaaFnz7yIndedzV9HZfT0dJC2XFmbfDbYdk2W9s72D2e4ZWpKZbEE7VUevW9C72H97TRA923rUVVtodDkbvOnbWI14Xo7VtJb+9KlnYt58j3XqbNb8D3XZxSMAsE0zDY/cpB/mbkCVricXzfLyhYrT/c//C5hcR9Txrd392/WlUZ1ELaH02fc5Axl9/7zGp6+1ay/IpmnKkCM0fOsOTqBNZjOYgGt01h2TZbzlt94PRpmmvqozlLDAJfXUjc95TRd3TfeqVU1UFN1T6bnSkSNiRbe1fS27eStpUtuGctPO83vVfqAmWPhTjpQSS4Ypu6wd6xQ/z1yD6ao3F8KYtu2Wv98ZM/npxvzPeE0cmNyc5QSGxXVfXz+ZkSXsThY7dcRW/fSlasvoTiOYv8xNt8H0mQnRrimBdoPpZj85H2dnaPZ3hhcoLmmkRYVFYgX5lvzItq9J3dt7b5qjqoKuoXrFwZ1BJbeisF7lyzjOK0TbH4zr1X6gJlr4U4HrTVOk+MZ/ja4/tojkbxpfTx3dadow+enE+8i2J0cmNymRJiEKF8qViQlIXDlt4r6e1byYfWtuLN2OQnZ7mikiA7NMSRoK12uHFFO92ZDM9PvEZLTb2SdeQg8JfzifeuGj1w3S3NaPp2YNCzFVH0HW7eciW9fVdxVVcbpayD48y9YNI4b/VRD/Rgrd5/eJz79u2lKRoFoOTLtvTP0kfnGutdMTq5MVmvhBgEBhU/rM3ks3x0S8Xg1evbKOfd2Rv8dpQXz+qeFe3cMJ7h2ZMnaamtp+DkB4E/m2usRTX6rg3basrh2CCI7XEjblpuARmCr917Cx0fvgS/UMSyioFcSxoCZZ9VKXaQVkciPHnkCPfue4xG00QRCqWS0znXPetFOSf7ZNcnzds3Je8ph+PH4kbNPYqimBPZs5zK54gXQsTcENlcPrAiA1CWyM5wcPHOY7ku3ZddxqZL28i6LkbYQKja9rnGCdToz3V1aVlzxSBSGYwbsfqCW6BQLJJzXTYsW05fZyc3tbZDg0ruRhW8YBOQ5nmrD3tgBGv108eOcs9je2gwTVRFxfVKV6ZH0wdnGyOoHi1u35QczEm21+jx5oJrcTp3jqzr0nXJJfR1XM7N7R2gqliODYd9xDIDeUUYbBlQCoBXsVq8GnCvdl02tF3GjW2XMXrsKMsTTXil7LeBj802xkIKrQD+wKb+v0LypzVGbFnBsTidn2bGcVi7dCm9HZ1sbe9EaCEs24bX7z8iEBkP2a4hCc5q4YFcHkK2hxGZYqBWUy5zyxVXsO/VwzJrZSWCfa9fFrigLQsptH9HT3Jzc+2Sb5zJTXEmN82047CmuZm+rmvZ2t6JGtYqBS69xTBNIF4rVYp95SJY3aFV2oeUIBb+NkopybsuH2poZEUiIYQaFjNWLvb6n2cTY96FHrgh+fsSvnRyepKJfNZf09yi/MnadfR2dKJFdCzbAvsdnup0gRgrLo7Vy0LIdg0xVgQjmMixWIzdLx/gxclJf0WiXhHQROVTLVkkoxXAF4Iv1Jo1NxbcAvfddLOycflyIoaBZVl4tnXhKCGBmCgjxjzkqjBYAVpdlJU9kACtplxmz/g4TaYp62MJTp098z3gnc/H3sR8mpgPEDfjH52xc5y1bdYvW4YELGsWBX4zuqj0UlvO7vM3S0QJ5CUVq4NoS76UnMvnGTs7RZ1hqqezZ0rpp9K/nkuMeX1bDPQkt7lekcl8wbuxrQ0zkaB8gcPPtyUkEJPlSrHNgJ+d3IrVaKJi9TwxNY14bS0vTE5SLJcp+T5CiJ0wtyHJORV68+bNr7eaL5bKJeKRsLa1vRNvZmYuYX4bvbICwVoEq5eGkB3zs9rUNEwzyguTk3xr7x6+MfK4NMM6ITWEL8u7ANKkZ30wOace/aaBkpsjIQ0pfdoTCZxSCVWZ51IqJBCnK1bLD0eC7dWuRHaEEeOz79VGKISIRDhw4gRDmTH2jGfwfJ96wxCaquK62WW75rFVOtfqnP9/8d2CV2R5TS21tbXzL/LrGAIx5iEKfvBWt6gVqy/wBuqhEGY0yqGzU3x35Am+snuYR8ZeIRYOs6y2nkgoTLFUfMLxFLerq0ubcy5zfcG2zm2R+ktqHVUonMjO8OUbeui78qrKenkh5H38DTpyTQQRoNVSBZH1UYYLFU3eYnVEVVF1nbFTpxjOHGI4k8H2POoNAzNiIqWPXXR24fupnaMPPDPfPOb1DXR7T/KrtUb865O5c6xIJPi7rX3zmqP4LcoSaSjIXhOpCkSAasuoQHnSQbzovnGQG1ZVQrrO4YkJhjJjDGfGyBeLNBgGRsQAwHbtB8o+O9Kj6ScXmsO8Cr2tc1ukbmnNMVUoTa/lsmy//gY+vnLV3Jd3byXv41+rI9dGEIWArc5VrNZCKpphcPT0JENjYwxlxsi6Dg2GWdmZE4KCaz2I76d2jT4wElQO815TDfT0f7nGjH3zdG6a1ppa/r6374LzbRekLJG6QG6NIrVgrfajgppf+RwdmeDRU+MMZ8Y4a9s0miZ6WK8MPTrW//i+SN0/ev/e4K5cYd6FvheUgz3J4yFVXXoim+UvNl7PLatXB2N1l45cF6zVIiTQlRB3/+G/M5HP0xSNYoR1VEWl4BSGpe/v2DX6wHBgF3wL814u3Ae+hJQZMUnoOkOZQ9iWtfA9C7OyByKmfWRAzzCxxhjCh5H9hwhHQqxoaCSuR3GKzt6cZX1i5/5032IWGQLYyxnY1H8kpKiXnsjO8OfXbeTTH14TiNVyXQS/S1+Q1bHGKM60zaPDBxgeeolDB6doWVKHW7ZH8EntHE0/uLBEZ8/CN/6l3GFGjO/UG0WGMmNsae9AEWJh62FTwJiHaA8jdYGYY+uPNUQp5lwe/tGvGB4+wCsHTrOksZZEg/6k7eV33D/6Xw8sJL35EMiHc6AnmQmpofYT2Rm+sOE6bl1zDZY1/6lOoGL1NRH89bO3OlYfpWQX2X3e4JdemKC5qQ7Xd57BJ7VrNL1rYUnNn0COsiSkzLDxTw1GkaGxQ2xp7yCsqvgL2MzBFJDxEO0a0lTe0epYwsR3Sww/9L88OnSAXz//Gksa60g06M85JTt1/+iPfjD/RIIhsC2zgRuSBzVN+9CJmWk+f+16kmvXLWhWGYCCj1wTwd/w9lbHEiZ4Zfbsfpnh4Zd4/pcnWdJQh4fzgvTZsWs0/R8LSyA4ghugEaR0Tf+XesN4o1cbmrZgq8VYsWJ19DdWx+oM8CX7zreIXz5znKaGWhIN+sGSsFM7R370r8HcVHAEugl8R0/yhVBIW3ViZprPdV3L7eu6ArHaXBcju06lJqQD8MTegwwPvcQzTx+lMVFHWbgZBKmdI+l/DuA2FoVAR8LKyB0xTf+3BtN8w+pYOEx5nlabhoGvevz0kRe5oWMVTx8c5+GHfs3Pn3qVhrpaEvXGEV+4qZ0j6X8M8j4Wg8BHwgZ6ks+FQ+Grj8+c47Pruriz69o5W20aBpRKPJqp7EXsOZBh/cpWXs2cpTFRh68WTwpI7dyf/oeg818sFmPIMRXRIt9vNM03ViB1uj6rfRBT16Hss+eVVxjKHOLZkyepiURY1dqC8DQaGs1JRDG1aySdYpbH/O8VFmXIcaAn+UxYC3cdnz7HH1+zlrvXbyCfz6P8Pyccpq6D77Pv8DhDY2P84uRxYuEI0XCYaCRKzs6fRZAqT8kd6ZfSAQ7svXssytiuj0xFQuH/bDRNhjNj3LXmakKKgh4OY7suJd9HVRTMiA5IRsYzDGXGeOr4caKaRnMsfr7AuVzezqXytp166NmHFvhcf3FZtLHdgZ7kczE9dvWx6TO0JxJcWltHb0cH6y69DPzKIcHPDh9mKHOIJ48dw9A04uEIUT1Kzs7bQEotaqkfPP2D7GLl+G6ymIXeBnzGCOuftYuOlMCr0+dYFq8R3a2teGWfxw6Po4dCxCMRYpUCewJStuvt+MkvfjK1WLldDBb9pxUDPcmHgZsa4vWmXbTJ2gVPU0Na1nVkTSQiYnqUvFNASj+F56Z2/vy/JxY7p4vBu/EbFgXw7+zp31JGflHAxwVCgHw5btasylnZb5dKpNJPpU+8C7l8oFE288bgDZ+6/lNxzr/Bd3bf2nbRsvqg8/oY1XxmI6pUqVKlSpUqVapUqVKlSpUqVapUqVKlSpUq78z/AYn3gfEF2XlqAAAAAElFTkSuQmCC"}, {"icon": "✂️", "fr": "des ciseaux", "de": "eine Schere", "art": ""}, {"icon": "🖍️", "fr": "un feutre", "de": "ein Filzstift", "art": "data:image/png;base64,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"}, {"icon": "🎒", "fr": "un sac à dos", "de": "ein Rucksack", "art": ""}, {"icon": "📓", "fr": "un cahier", "de": "ein Heft", "art": ""}, {"icon": "📕", "fr": "un livre", "de": "ein Buch", "art": ""}, {"icon": "📎", "fr": "un trombone", "de": "eine Büroklammer", "art": ""}, {"icon": "💻", "fr": "un ordinateur", "de": "ein Computer", "art": ""}, {"icon": "🖌️", "fr": "un pinceau", "de": "ein Pinsel", "art": ""}], "speech": ["Dans ma trousse, il y a un crayon et une gomme.", "Dans ma trousse, il y a un stylo et des ciseaux.", "Dans ma trousse, il y a une règle et un feutre."], "groups": [[0, 3], [1, 4], [2, 5]], "reading": "Léo est en classe. Son sac à dos est sous la table. Sur la table, il y a un cahier bleu et un stylo noir. Mila a une règle. Samir a un livre. Le livre est rouge. La trousse de Léo est dans son sac.", "questions": [["Qu’est-ce qui est sous la table ?", "un sac à dos"], ["Qu’est-ce que Mila a ?", "une règle"], ["Qu’est-ce qui est rouge ?", "un livre"]], "logic_rule": "Ein Fundstück pro Person.", "logic_options": ["un stylo", "une règle", "un livre"], "story": "Léo, Mila et Samir sont à l’école. Sur la table, il y a un stylo, une règle et un livre. Chaque objet est à un élève. Le livre est à Léo. La règle n’est pas à Mila. Mila est à côté de Samir. Elle montre la table.", "facts": ["Le livre est à Léo.", "La règle n’est pas à Mila."], "phrases": [["Dans ma trousse, il y a un crayon.", "In meinem Mäppchen ist ein Bleistift."], ["C’est à moi.", "Das gehört mir."]], "help": "une trousse = ein Mäppchen · sous = unter · à côté de = neben", "hints": ["Spalte A", "Zeile 4", "Spalte C", "Zeile 2", "Spalte D", "Zeile 1"], "order": [1, 1, 11, 3, 6, 7, 5, 9, 10, 2, 0, 8, 8, 4, 0, 3], "row": 2, "col": 1, "target": 2, "snake": ["gomme", "crayon", "sac à dos", "règle"]}, "ville": {"slug": "ville", "title": "En ville", "de": "Orte in der Stadt", "accent": "#367267", "vocab": [{"icon": "🥖", "fr": "la boulangerie", "de": "die Bäckerei", "art": ""}, {"icon": "🏫", "fr": "l’école", "de": "die Schule", "art": ""}, {"icon": "🌳", "fr": "le parc", "de": "der Park", "art": ""}, {"icon": "📚", "fr": "la bibliothèque", "de": "die Bibliothek", "art": ""}, {"icon": "🎬", "fr": "le cinéma", "de": "das Kino", "art": ""}, {"icon": "🏊", "fr": "la piscine", "de": "das Schwimmbad", "art": ""}, {"icon": "🚉", "fr": "la gare", "de": "der Bahnhof", "art": ""}, {"icon": "🛒", "fr": "le supermarché", "de": "der Supermarkt", "art": ""}, {"icon": "💊", "fr": "la pharmacie", "de": "die Apotheke", "art": ""}, {"icon": "🏛️", "fr": "le musée", "de": "das Museum", "art": ""}, {"icon": "⛲", "fr": "la place", "de": "der Platz", "art": ""}, {"icon": "☕", "fr": "le café", "de": "das Café", "art": ""}], "speech": ["Je vais à la boulangerie.", "Je vais à l’école.", "Je vais au parc."], "groups": [[0], [1], [2]], "reading": "Léo est en ville avec son père. Ils sont sur la place. Son père va à la boulangerie. Léo a un livre. Il va à la bibliothèque avec Mila. Samir est au parc. Il joue avec Tom.", "questions": [["Où est Léo au début ?", "la place"], ["Où va le père de Léo ?", "la boulangerie"], ["Où est Samir ?", "le parc"]], "logic_rule": "Ein Treffpunkt pro Person.", "logic_options": ["le parc", "le cinéma", "la gare"], "story": "Samedi, Léo, Mila et Samir sont en ville. Il y a trois lieux sur leurs cartes. Léo va à la gare. Mila ne va pas au parc. Samir est avec son frère. Ils ont un sac bleu. Après, les trois amis vont à la place.", "facts": ["Léo va à la gare.", "Mila ne va pas au parc."], "phrases": [["Je vais au parc.", "Ich gehe in den Park."], ["Je vais à la gare.", "Ich gehe zum Bahnhof."]], "help": "je vais = ich gehe · au début = am Anfang · le lieu = der Ort", "hints": ["Spalte D", "Zeile 1", "Spalte C", "Zeile 2", "Spalte B", "Zeile 3"], "order": [3, 6, 1, 11, 8, 10, 5, 4, 3, 1, 7, 11, 2, 0, 9, 0], "row": 3, "col": 0, "target": 2, "snake": ["bibliothèque", "boulangerie", "gare", "parc"]}, "animaux": {"slug": "animaux", "title": "Les animaux", "de": "Tiere", "accent": "#427047", "vocab": [{"icon": "🐶", "fr": "un chien", "de": "ein Hund", "art": ""}, {"icon": "🐱", "fr": "un chat", "de": "eine Katze", "art": ""}, {"icon": "🐰", "fr": "un lapin", "de": "ein Kaninchen", "art": ""}, {"icon": "🐢", "fr": "une tortue", "de": "eine Schildkröte", "art": ""}, {"icon": "🐟", "fr": "un poisson", "de": "ein Fisch", "art": ""}, {"icon": "🐦", "fr": "un oiseau", "de": "ein Vogel", "art": ""}, {"icon": "🐴", "fr": "un cheval", "de": "ein Pferd", "art": ""}, {"icon": "🐮", "fr": "une vache", "de": "eine Kuh", "art": ""}, {"icon": "🐷", "fr": "un cochon", "de": "ein Schwein", "art": ""}, {"icon": "🦆", "fr": "un canard", "de": "eine Ente", "art": ""}, {"icon": "🐑", "fr": "un mouton", "de": "ein Schaf", "art": ""}, {"icon": "🐔", "fr": "une poule", "de": "ein Huhn", "art": ""}], "speech": ["J’ai un chien.", "J’ai un chat.", "J’ai un lapin."], "groups": [[0], [1], [2]], "reading": "Léo est dans le jardin de Mila. Il y a un petit chat sous la chaise. Le chien de Mila est à côté de la porte. Il est noir. Samir a une tortue. Elle est dans une boîte. Léo aime les animaux.", "questions": [["Quel animal est sous la chaise ?", "un chat"], ["Quel animal est noir ?", "un chien"], ["Quel animal est à Samir ?", "une tortue"]], "logic_rule": "Ein Lieblingstier pro Person.", "logic_options": ["un chien", "un chat", "un lapin"], "story": "En classe, Léo, Mila et Samir parlent des animaux. Il y a trois photos sur la table : un chien, un chat et un lapin. Léo dit : « Mon animal préféré, c’est le lapin. » Mila dit : « Mon animal préféré, ce n’est pas le chien. » Samir prend une photo. Il sourit.", "facts": ["L’animal préféré de Léo, c’est le lapin.", "L’animal préféré de Mila, ce n’est pas le chien."], "phrases": [["J’ai un chat.", "Ich habe eine Katze."], ["Mon animal préféré, c’est le lapin.", "Mein Lieblingstier ist das Kaninchen."]], "help": "sous = unter · la boîte = die Schachtel · préféré = Lieblings-", "hints": ["Spalte A", "Zeile 4", "Spalte B", "Zeile 3", "Spalte D", "Zeile 2"], "order": [6, 8, 3, 10, 9, 1, 2, 1, 0, 0, 11, 5, 4, 7, 2, 11], "row": 0, "col": 2, "target": 3, "snake": ["tortue", "chien", "cheval", "lapin"]}, "sport": {"slug": "sport", "title": "Le sport", "de": "Sportarten", "accent": "#a14c35", "vocab": [{"icon": "⚽", "fr": "le football", "de": "Fußball", "art": ""}, {"icon": "🏀", "fr": "le basket", "de": "Basketball", "art": ""}, {"icon": "🎾", "fr": "le tennis", "de": "Tennis", "art": ""}, {"icon": "🏊", "fr": "la natation", "de": "Schwimmen", "art": ""}, {"icon": "🚴", "fr": "le vélo", "de": "Radfahren", "art": ""}, {"icon": "💃", "fr": "la danse", "de": "Tanzen", "art": ""}, {"icon": "🏐", "fr": "le volley", "de": "Volleyball", "art": ""}, {"icon": "🏓", "fr": "le ping-pong", "de": "Tischtennis", "art": ""}, {"icon": "🥋", "fr": "le judo", "de": "Judo", "art": ""}, {"icon": "🏸", "fr": "le badminton", "de": "Badminton", "art": ""}, {"icon": "🤾", "fr": "le handball", "de": "Handball", "art": ""}, {"icon": "🏃", "fr": "la course", "de": "Laufen", "art": ""}], "speech": ["Je joue au football.", "Je joue au basket.", "Je joue au tennis."], "groups": [[0], [1], [2]], "reading": "C’est mercredi. Léo joue au football à l’école. Mila fait de la danse avec Inès. Samir est à la piscine. Il fait de la natation. Après le sport, les trois amis mangent une pomme. Léo a aussi une bouteille d’eau.", "questions": [["Quel sport fait Léo ?", "le football"], ["Quel sport fait Mila ?", "la danse"], ["Quel sport fait Samir ?", "la natation"]], "logic_rule": "Ein Sport pro Person.", "logic_options": ["le football", "le basket", "le tennis"], "story": "Aujourd’hui, il y a trois sports à l’école. Léo, Mila et Samir ont un sport par personne. Léo joue au tennis. Mila ne joue pas au football. Samir a un tee-shirt bleu. Les trois amis aiment le sport. Après, ils sont dans la cour.", "facts": ["Léo joue au tennis.", "Mila ne joue pas au football."], "phrases": [["Je joue au basket.", "Ich spiele Basketball."], ["Je fais de la danse.", "Ich tanze."]], "help": "je joue = ich spiele · je fais = ich mache · après = nach", "hints": ["Spalte C", "Zeile 4", "Spalte B", "Zeile 2", "Spalte A", "Zeile 1"], "order": [10, 7, 0, 3, 4, 8, 9, 6, 1, 11, 2, 5, 2, 0, 1, 3], "row": 2, "col": 3, "target": 5, "snake": ["natation", "football", "volley", "tennis"]}, "matieres": {"slug": "matieres", "title": "Les matières scolaires", "de": "Schulfächer", "accent": "#3c647e", "vocab": [{"icon": "🇫🇷", "fr": "le français", "de": "Französisch", "art": ""}, {"icon": "🔢", "fr": "les maths", "de": "Mathe", "art": ""}, {"icon": "🇬🇧", "fr": "l’anglais", "de": "Englisch", "art": ""}, {"icon": "🧪", "fr": "les sciences", "de": "Naturwissenschaften", "art": ""}, {"icon": "🗺️", "fr": "la géographie", "de": "Erdkunde", "art": ""}, {"icon": "🏰", "fr": "l’histoire", "de": "Geschichte", "art": ""}, {"icon": "🎵", "fr": "la musique", "de": "Musik", "art": ""}, {"icon": "🎨", "fr": "les arts plastiques", "de": "Kunst", "art": ""}, {"icon": "🏃", "fr": "le sport", "de": "Sport", "art": ""}, {"icon": "💻", "fr": "l’informatique", "de": "Informatik", "art": ""}, {"icon": "🇩🇪", "fr": "l’allemand", "de": "Deutsch", "art": ""}, {"icon": "🇪🇸", "fr": "l’espagnol", "de": "Spanisch", "art": ""}], "speech": ["Aujourd’hui, j’ai français.", "Aujourd’hui, j’ai maths.", "Aujourd’hui, j’ai anglais."], "groups": [[0], [1], [2]], "reading": "C’est lundi. À huit heures, Léo a maths. À neuf heures, il a français. Mila aime le français. À dix heures, la classe a musique. Léo aime aussi la musique. À midi, Léo et Mila sont à la cantine.", "questions": [["Quel cours est à huit heures ?", "les maths"], ["Quel cours est à neuf heures ?", "le français"], ["Quel cours est à dix heures ?", "la musique"]], "logic_rule": "Ein Lieblingsfach pro Person.", "logic_options": ["le français", "les maths", "la musique"], "story": "Léo, Mila et Samir sont en classe. Sur la table, il y a trois cartes : français, maths et musique. Les élèves prennent la carte de leur matière préférée. Léo dit : « Ma matière préférée, c’est la musique. » Mila dit : « Ma matière préférée, ce ne sont pas les maths. » Samir a sa carte dans la main.", "facts": ["La matière préférée de Léo, c’est la musique.", "La matière préférée de Mila, ce ne sont pas les maths."], "phrases": [["J’ai maths à huit heures.", "Ich habe um acht Uhr Mathe."], ["J’aime la musique.", "Ich mag Musik."]], "help": "à huit heures = um acht Uhr · le cours = die Stunde · préféré = Lieblings-", "hints": ["Spalte B", "Zeile 1", "Spalte C", "Zeile 3", "Spalte D", "Zeile 4"], "order": [5, 3, 10, 1, 7, 4, 3, 9, 0, 6, 2, 11, 1, 8, 0, 2], "row": 1, "col": 0, "target": 7, "snake": ["sciences", "français", "musique", "anglais"]}, "maison": {"slug": "maison", "title": "Chez moi et dans mon quartier", "de": "Zuhause und im Viertel", "accent": "#79623d", "vocab": [{"icon": "🛋️", "fr": "le salon", "de": "das Wohnzimmer", "art": ""}, {"icon": "🍳", "fr": "la cuisine", "de": "die Küche", "art": ""}, {"icon": "🛏️", "fr": "la chambre", "de": "das Zimmer", "art": ""}, {"icon": "🛁", "fr": "la salle de bains", "de": "das Badezimmer", "art": ""}, {"icon": "🌷", "fr": "le jardin", "de": "der Garten", "art": ""}, {"icon": "🚪", "fr": "la porte", "de": "die Tür", "art": ""}, {"icon": "🪟", "fr": "la fenêtre", "de": "das Fenster", "art": ""}, {"icon": "🪑", "fr": "la chaise", "de": "der Stuhl", "art": ""}, {"icon": "🛗", "fr": "l’ascenseur", "de": "der Aufzug", "art": ""}, {"icon": "🚌", "fr": "l’arrêt de bus", "de": "die Bushaltestelle", "art": ""}, {"icon": "🏢", "fr": "l’immeuble", "de": "das Mehrfamilienhaus", "art": ""}, {"icon": "🚲", "fr": "le vélo", "de": "das Fahrrad", "art": ""}], "speech": ["Je suis dans le salon.", "Je suis dans la cuisine.", "Je suis dans la chambre."], "groups": [[0], [1], [2]], "reading": "Aujourd’hui, Mila est chez Léo. Léo montre sa chambre. Dans sa chambre, il y a un lit et une chaise. La mère de Léo est dans la cuisine. Le chat est dans le salon. Dans le jardin, il y a un vélo bleu.", "questions": [["Où est la chaise ?", "la chambre"], ["Où est la mère de Léo ?", "la cuisine"], ["Où est le vélo ?", "le jardin"]], "logic_rule": "Ein Raum pro Person.", "logic_options": ["le salon", "la cuisine", "la chambre"], "story": "Léo, Mila et Samir sont chez Léo. Ils jouent dans trois pièces. Léo est dans la chambre. Mila n’est pas dans le salon. Samir a une carte avec une photo. Sur la photo, il y a le chat de Léo. Tout le monde cherche le chat.", "facts": ["Léo est dans la chambre.", "Mila n’est pas dans le salon."], "phrases": [["Je suis dans la cuisine.", "Ich bin in der Küche."], ["Le vélo est dans le jardin.", "Das Fahrrad steht im Garten."]], "help": "chez moi = bei mir zu Hause · une pièce = ein Raum · chercher = suchen", "hints": ["Spalte D", "Zeile 3", "Spalte C", "Zeile 2", "Spalte A", "Zeile 1"], "order": [3, 3, 9, 6, 1, 2, 10, 4, 11, 5, 8, 7, 8, 0, 2, 1], "row": 3, "col": 1, "target": 0, "snake": ["salle de bains", "salon", "fenêtre", "chambre"]}};
+const names = ['Léo','Mila','Samir'];
+const titles = ['Bilder und Wörter I','Bilder und Wörter II','Wer sagt was?','Die Wortschlange','Lies und finde die Antwort','Lies und sammle die Logikhinweise'];
+const main = document.querySelector('#main');
+function node(tag,text='',attrs={}){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  for(const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+  return element;
+}
+function add(parent,tag,text='',attrs={}){
+  const element=node(tag,text,attrs); parent.append(element); return element;
+}
+function icon(parent,word){
+  const box=add(parent,'span',word.art?'':word.icon,{class:'icon',role:'img','aria-label':word.de});
+  if(word.art) add(box,'img','',{src:word.art,alt:''});
+}
+function choice(parent,options,label,answers){
+  const select=add(parent,'select','',{'aria-label':label});
+  add(select,'option','Bitte wählen …',{value:''});
+  options.forEach(word=>add(select,'option',word,{value:word}));
+  answers.push(select);
+}
+function optionsFor(vocab,correct,key){
+  const pool = vocab.filter(x=>x!==correct);
+  const items = [pool[(key*3+1)%pool.length],pool[(key*3+4)%pool.length]];
+  items.splice(key%3,0,correct);
+  return items;
+}
+function wordBank(parent,topic){
+  const details=add(parent,'details','',{class:'bank'});
+  add(details,'summary','Wortbank öffnen');
+  add(details,'p',topic.help);
+  const list=add(details,'ul');
+  topic.vocab.forEach(w=>add(list,'li',w.fr+' · '+w.de));
+}
+function matching(parent,topic){
+  add(parent,'p','Ziehe die Bilder zu den Kindern. Du kannst auch ein Bild und danach den Namen antippen.');
+  const owners=new Map();
+  topic.groups.forEach((g,i)=>g.forEach(k=>owners.set(k,i)));
+  const assigned=new Map();
+  const containers=[];
+  let current=null;
+  const board=add(parent,'div','',{class:'people'});
+  const chips=new Map();
+  let active;
+  function select(key){
+    current=key;
+    chips.forEach((chip,k)=>chip.setAttribute('aria-pressed',String(key===k)));
+  }
+  function place(key,person){
+    if(!chips.has(key)) return;
+    if(person===null){assigned.delete(key); active.append(chips.get(key));}
+    else {assigned.set(key,person);containers[person].append(chips.get(key));}
+    select(null);
+    chips.get(key).focus();
+  }
+  function dragTarget(el,person){
+    el.addEventListener('dragover',event=>event.preventDefault());
+    el.addEventListener('drop',event=>{
+      event.preventDefault();
+      const value=event.dataTransfer.getData('text/plain');
+      if(value!=='') place(Number(value),person);
+    });
+  }
+  names.forEach((name,i)=>{
+    const card=add(board,'div','',{class:'person'});
+    add(card,'button',name,{type:'button'}).onclick=()=>place(current,i);
+    add(card,'p',topic.speech[i],{lang:'fr'});
+    containers.push(add(card,'div','',{class:'buttons'}));
+    dragTarget(card,i);
+  });
+  active=add(parent,'div','',{class:'buttons','aria-label':'Bildkarten'});
+  dragTarget(active,null);
+  [...owners.keys()].reverse().sort((a,b)=>(a*5%7)-(b*5%7)).forEach(key=>{
+    const word=topic.vocab[key];
+    const chip=add(active,'button','',{type:'button',draggable:'true',class:'chip','aria-pressed':'false','aria-label':word.de});
+    icon(chip,word);
+    chip.onclick=()=>select(current===key?null:key);
+    chip.ondragstart=event=>event.dataTransfer.setData('text/plain',String(key));
+    chips.set(key,chip);
+  });
+  add(parent,'button','Gewähltes Bild zurücklegen',{type:'button'}).onclick=()=>place(current,null);
+  return ()=>[...owners].every(([key,owner])=>assigned.get(key)===owner);
+}
+function snake(parent,words){
+  add(parent,'p','Tippe auf die Lücken nach jedem Begriff. Setze drei Trennstriche. Die Artikel und Leerzeichen fehlen.');
+  const wrap=add(parent,'div','',{class:'snake'});
+  const text=words.map(w=>w.replaceAll(' ','')).join('');
+  const cuts=new Set();
+  const expected=[];
+  words.slice(0,-1).reduce((n,w)=>{const end=n+w.replaceAll(' ','').length;expected.push(end);return end},0);
+  Array.from(text).forEach((letter,i)=>{
+    add(wrap,'span',letter);
+    if(i===text.length-1) return;
+    const button=add(wrap,'button','·',{type:'button','aria-label':'Trennstelle nach Buchstabe '+(i+1),'aria-pressed':'false'});
+    button.onclick=()=>{
+      if(cuts.has(i+1)) cuts.delete(i+1); else cuts.add(i+1);
+      const marked=cuts.has(i+1);
+      button.textContent=marked?'|':'·';
+      button.setAttribute('aria-pressed',String(marked));
+    };
+  });
+  return ()=>cuts.size===expected.length&&expected.every(i=>cuts.has(i));
+}
+function render(){
+  const [slug,raw]=location.hash.slice(1).split('/');
+  const topic=topics[slug];
+  const station=Number(raw);
+  main.replaceChildren();
+  if(!topic||!Number.isInteger(station)||station<1||station>6){
+    add(main,'h1','Les aventures de Léo',{lang:'fr',tabindex:'-1'});
+    add(main,'p','Wähle das Thema auf deinem Arbeitsblatt.');
+    const board=add(main,'div','',{class:'cards'});
+    Object.values(topics).forEach(t=>{
+      const a=add(board,'a','',{class:'topic',href:'#'+t.slug+'/1'});
+      add(a,'strong',t.title,{lang:'fr'});add(a,'span',t.de);
+    });
+    return;
+  }
+  document.documentElement.style.setProperty('--accent',topic.accent);
+  const title=add(main,'h1',topic.title,{lang:'fr',tabindex:'-1'});
+  const nav=add(main,'nav','',{'aria-label':'Stationen'});
+  titles.forEach((name,i)=>{
+    const link=add(nav,'a',String(i+1),{href:'#'+slug+'/'+(i+1),'aria-label':name});
+    if(i+1===station) link.setAttribute('aria-current','page');
+  });
+  const panel=add(main,'section','',{class:'panel'});
+  add(panel,'h2',titles[station-1]);
+  const answers=[];
+  let correct=[];
+  let validate;
+  if(station<=2){
+    add(panel,'p','Wähle zu jedem Bild das passende französische Wort.');
+    const grid=add(panel,'div','',{class:'cards'});
+    const words=topic.vocab.slice((station-1)*6,station*6);
+    words.forEach((word,i)=>{
+      const card=add(grid,'div','',{class:'card'});
+      icon(card,word);
+      choice(card,optionsFor(words.map(w=>w.fr),word.fr,i+station),'Bild '+(i+1),answers);
+      correct.push(word.fr);
+    });
+  }
+  if(station===3) validate=matching(panel,topic);
+  if(station===4) validate=snake(panel,topic.snake);
+  if(station>=5){
+    add(panel,'div',station===5?topic.reading:topic.story,{class:'reading',lang:'fr'});
+    const prompts=station===5?topic.questions:[
+      ['Léo',topic.logic_options[2]],['Mila',topic.logic_options[1]],['Samir',topic.logic_options[0]]
+    ];
+    add(panel,'p',station===5?'Lies den Text und beantworte die drei Fragen.':'Lies den Text und nutze das Kreuzraster auf Seite 2 und überprüfe dann hier, was zu jeder Person passt.');
+    prompts.forEach(([question,solution],i)=>{
+      const label=add(panel,'label',question,{class:'q',lang:'fr'});
+      const pool=station===5?topic.vocab.map(w=>w.fr):topic.logic_options;
+      choice(label,station===5?optionsFor(pool,solution,i+station):pool,question,answers);
+      correct.push(solution);
+    });
+  }
+  wordBank(panel,topic);
+  const toolbar=add(panel,'div','',{class:'toolbar'});
+  const check=add(toolbar,'button','Prüfen',{type:'button',class:'primary'});
+  const status=add(toolbar,'p','',{class:'status',role:'status'});
+  const hint=add(toolbar,'div','',{class:'hint'});
+  hint.hidden=true;
+  check.onclick=()=>{
+    const ok=validate?validate():answers.map((answer,i)=>{
+      const right=answer.value===correct[i];
+      answer.classList.toggle('error',!right);
+      answer.setAttribute('aria-invalid',String(!right));
+      return right;
+    }).every(Boolean);
+    status.textContent=ok?'Richtig! Übertrage den Hinweis.':'Schau noch einmal hin und versuche es erneut.';
+    hint.hidden=!ok;
+    hint.replaceChildren();
+    if(ok){
+      add(hint,'strong',topic.hints[station-1]+' streichen.');
+      if(station<6) add(hint,'p','Markiere den Hinweis im Suchraster auf deinem Arbeitsblatt.');
+      else add(hint,'p','Das letzte freie Feld ist Léos Fundstück. Schreib das französische Wort auf.');
+    }
+  };
+  if(station===6){
+    const support=add(panel,'details','',{class:'bank'});
+    add(support,'summary','Zwei Sätze aus dem Text für dein Kreuzraster');
+    topic.facts.forEach(f=>add(support,'p',f,{lang:'fr'}));
+  }
+  title.focus();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
